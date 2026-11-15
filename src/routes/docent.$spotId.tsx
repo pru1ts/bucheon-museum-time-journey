@@ -102,8 +102,8 @@ function StepGuide({ spot, level, onNext }: { spot: Spot; level: Level; onNext: 
         <Placeholder className="aspect-square" label={art ? `${tt("유물 이미지", "Artifact image")}: ${t(art.name)}` : `${tt("공간 이미지", "Space image")}: ${t(spot.short)}`} />
         {n > 1 && (
           <>
-            <button onClick={() => { setI((i - 1 + n) % n); setDetail(false); }} aria-label={tt("이전 유물", "Previous")} className="btn-big btn-primary absolute left-2 top-1/2 size-14 -translate-y-1/2 rounded-full p-0"><ChevronLeft className="size-8" /></button>
-            <button onClick={() => { setI((i + 1) % n); setDetail(false); }} aria-label={tt("다음 유물", "Next")} className="btn-big btn-primary absolute right-2 top-1/2 size-14 -translate-y-1/2 rounded-full p-0"><ChevronRight className="size-8" /></button>
+            <button onClick={() => { setI((i - 1 + n) % n); setDetail(false); }} aria-label={tt("이전 유물", "Previous")} className="btn-primary absolute left-2 top-1/2 flex size-14 -translate-y-1/2 items-center justify-center rounded-full"><ChevronLeft className="size-8" /></button>
+            <button onClick={() => { setI((i + 1) % n); setDetail(false); }} aria-label={tt("다음 유물", "Next")} className="btn-primary absolute right-2 top-1/2 flex size-14 -translate-y-1/2 items-center justify-center rounded-full"><ChevronRight className="size-8" /></button>
           </>
         )}
       </div>
