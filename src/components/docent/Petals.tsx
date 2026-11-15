@@ -1,0 +1,1 @@
+export function Petals(){return <div className="petals" aria-hidden>{[8,26,47,68,86].map((l,i)=><span key={l} style={{left:`${l}%`,animationDelay:`${i*2.6}s`,animationDuration:`${14+i*2}s`}}/>)}</div>;}

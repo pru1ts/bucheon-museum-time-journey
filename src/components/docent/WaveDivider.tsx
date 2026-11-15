@@ -1,0 +1,1 @@
+export function WaveDivider({className=''}:{className?:string}){return <svg className={`wave-divider ${className}`} viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden><path d="M0 6 Q10 0 20 6 T40 6 T60 6 T80 6 T100 6 T120 6 T140 6 T160 6 T180 6 T200 6 T220 6 T240 6"/></svg>;}
