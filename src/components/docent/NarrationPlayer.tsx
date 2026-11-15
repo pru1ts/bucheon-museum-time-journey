@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { captionDuration } from '@/data/museum';
 import { useLang } from '@/lib/i18n';
 import { useExperience } from '@/lib/experience';
-export function NarrationPlayer({lines,audioSrc,cues=[]}:{lines:string[];audioSrc?:string;cues?:number[]}) {
+export function NarrationPlayer({lines,audioSrc,cues=[]}:{lines:string[];audioSrc?:string | undefined;cues?:number[]}) {
  const {tt}=useLang(); const {started,muted,toggleMute}=useExperience();
  const [index,setIndex]=useState(0); const [failed,setFailed]=useState(false); const audio=useRef<HTMLAudioElement|null>(null);
  const lineKey=lines.join('\n');

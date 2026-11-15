@@ -81,11 +81,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  validateSearch: (search: Record<string, unknown>): { kiosk?: number; lang?: string; step?: number; target?: string } => ({
-    kiosk: Number(search.kiosk) === 1 ? 1 : undefined,
-    lang: search.lang === "ko" || search.lang === "en" ? search.lang : undefined,
-    step: Number(search.step) >= 1 && Number(search.step) <= 5 ? Number(search.step) : undefined,
-    target: typeof search.target === "string" ? search.target : undefined,
+  validateSearch: (search: Record<string, unknown>): { kiosk?: number | undefined; lang?: string | undefined; step?: number | undefined; target?: string | undefined } => ({
+    kiosk: Number(search['kiosk']) === 1 ? 1 : undefined,
+    lang: search['lang'] === "ko" || search['lang'] === "en" ? search['lang'] : undefined,
+    step: Number(search['step']) >= 1 && Number(search['step']) <= 5 ? Number(search['step']) : undefined,
+    target: typeof search['target'] === "string" ? search['target'] : undefined,
   }),
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.

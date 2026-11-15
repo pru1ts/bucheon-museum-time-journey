@@ -10,4 +10,4 @@ export function ExperienceProvider({children}:{children:ReactNode}) {
  return <Context.Provider value={{kiosk,started,muted,start:()=>setStarted(true),toggleMute:()=>setMuted(m=>!m)}}>{children}</Context.Provider>;
 }
 export const useExperience = () => useContext(Context);
-export function useKioskSearch() { const {kiosk}=useExperience(); return {kiosk:kiosk?1:undefined}; }
+export function useKioskSearch(): {kiosk?:number} { const {kiosk}=useExperience(); return kiosk ? {kiosk:1} : {}; }
