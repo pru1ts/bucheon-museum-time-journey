@@ -1,59 +1,10 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Clock, CalendarX, Ticket, MapPin, Phone, Train, QrCode, type LucideIcon } from "lucide-react";
-import { museum } from "@/data/museum";
-import { useLang } from "@/lib/i18n";
-import { TopBar } from "@/components/docent/TopBar";
-
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "부천 타임라이드 — 부천활박물관 디지털 도슨트" },
-      { name: "description", content: "부천활박물관의 시간여행 어트랙션과 QR 도슨트를 앱 설치 없이 브라우저에서 체험하세요." },
-      { property: "og:title", content: "부천 타임라이드" },
-      { property: "og:description", content: "부천활박물관 시간여행 어트랙션과 QR 도슨트" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
-  component: Home,
-});
-
-function Home() {
-  const { t, tt } = useLang();
-  const info: [LucideIcon, string, string][] = [
-    [Clock, tt("운영시간", "Hours"), t(museum.hours)],
-    [CalendarX, tt("휴관일", "Closed"), t(museum.closed)],
-    [Ticket, tt("관람료", "Admission"), t(museum.fee)],
-    [MapPin, tt("주소", "Address"), t(museum.address)],
-    [Phone, tt("문의", "Contact"), museum.phone],
-  ];
-  return (
-    <main className="mx-auto max-w-md px-5 pb-10">
-      <TopBar />
-      <section className="py-8">
-        <p className="text-base font-bold text-gold">{t(museum.name)}</p>
-        <h1 className="mt-1 text-5xl text-primary">{t(museum.serviceName)}</h1>
-        <p className="mt-3 text-lg">{t(museum.tagline)}</p>
-      </section>
-      <div className="flex flex-col gap-4">
-        <Link to="/ride" className="btn-big btn-primary min-h-20"><Train className="size-8" />{tt("시간여행 어트랙션 타기", "Ride the Time Attraction")}</Link>
-        <Link to="/docent/$spotId" params={{ spotId: "exhibit" }} className="btn-big btn-gold min-h-20"><QrCode className="size-8" />{tt("QR 도슨트 체험하기", "Try the QR Docent")}</Link>
-      </div>
-      <section className="card-hanji mt-8 p-5">
-        <h2 className="text-2xl text-primary">{tt("방문 안내", "Visitor Info")}</h2>
-        <dl className="mt-3 divide-y divide-border">
-          {info.map(([Icon, k, v]) => (
-            <div key={k} className="flex gap-3 py-3">
-              <Icon className="mt-1 size-6 shrink-0 text-primary" aria-hidden />
-              <div><dt className="text-base font-bold">{k}</dt><dd className="text-lg">{k === tt("문의", "Contact") ? <a className="underline" href={`tel:${v}`}>{v}</a> : v}</dd></div>
-            </div>
-          ))}
-        </dl>
-      </section>
-      <nav className="mt-6 flex justify-center gap-6 text-base underline">
-        <Link to="/feedback">{tt("의견 남기기", "Feedback")}</Link>
-        <Link to="/qr">{tt("QR 인쇄", "Print QR")}</Link>
-      </nav>
-    </main>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { Clock, CalendarX, Ticket, MapPin, TrainFront, QrCode, ArrowUpRight } from 'lucide-react';
+import { museum } from '@/data/museum';
+import { useLang } from '@/lib/i18n';
+import { useKioskSearch } from '@/lib/experience';
+import { TopBar } from '@/components/docent/TopBar';
+import { Placeholder } from '@/components/docent/Placeholder';
+import { Button } from '@/components/ui/button';
+export const Route=createFileRoute('/')({head:()=>({meta:[{title:'부천 타임라이드 — 부천시립박물관'},{name:'description',content:'부천시립박물관 시간여행 어트랙션과 전시실 QR 도슨트.'},{property:'og:title',content:'부천 타임라이드 — 부천시립박물관'},{property:'og:description',content:'시간여행과 전시실 해설을 만나는 디지털 도슨트'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary'}]}),component:Home});
+function Home(){const {t,tt}=useLang();const search=useKioskSearch();const info=[[Clock,tt('운영시간','Hours'),t(museum.hours)],[CalendarX,tt('휴관일','Closed'),t(museum.closed)],[Ticket,tt('관람료','Admission'),t(museum.fee)],[MapPin,tt('주소','Address'),t(museum.address)]] as const;return <div className="page-shell"><TopBar/><main><section className="home-intro"><p className="eyebrow">{t(museum.name)} · {tt('디지털 도슨트','Digital Docent')}</p><h1>{t(museum.serviceName)}</h1><p className="mt-4 text-xl">{t(museum.tagline)}</p></section><div className="home-experiences"><section className="experience-choice"><div className="flex items-center gap-3 text-primary"><TrainFront className="size-9"/><span className="eyebrow">01 · {tt('시간여행','Time Travel')}</span></div><Placeholder className="mt-5 aspect-[16/7]" label={tt('어트랙션 미리보기','Attraction preview')}/><Button asChild size="lg" className="mt-5 w-full"><Link to="/ride" search={search}><TrainFront/>{tt('시간여행 어트랙션 타기','Ride the Time Attraction')}<ArrowUpRight/></Link></Button></section><section className="experience-choice"><div className="flex items-center gap-3 text-primary"><QrCode className="size-9"/><span className="eyebrow">02 · {tt('전시실에서','In the Gallery')}</span></div><Placeholder className="mt-5 aspect-[16/7]" label={tt('전시실 미리보기','Gallery preview')}/><Button asChild size="lg" variant="secondary" className="mt-5 w-full"><Link to="/docent/$spotId" params={{spotId:'hall'}} search={search}><QrCode/>{tt('QR 도슨트 체험하기','Try the QR Docent')}<ArrowUpRight/></Link></Button></section></div><section className="visitor-info"><h2 className="text-2xl text-primary">{tt('방문 안내','Visitor Information')}</h2><dl className="info-grid">{info.map(([Icon,label,value])=><div key={label} className="flex items-start gap-3"><Icon className="mt-1 size-6 shrink-0 text-primary"/><div><dt className="font-bold">{label}</dt><dd>{value}</dd></div></div>)}</dl></section></main><footer className="page-footer"><span>{t(museum.name)}</span><nav className="flex gap-3"><Button asChild variant="ghost"><Link to="/feedback" search={search}>{tt('의견 남기기','Feedback')}</Link></Button><Button asChild variant="ghost"><Link to="/qr" search={search}>{tt('QR 인쇄','Print QR')}</Link></Button></nav></footer></div>;}
