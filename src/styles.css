@@ -142,4 +142,3 @@
 @keyframes pulse-ring { 0% { r: 10; opacity: .8 } 100% { r: 26; opacity: 0 } }
 @utility animate-ring { animation: pulse-ring 1.4s ease-out infinite; }
 @media print { .no-print { display: none !important; } body { background: white; } }
-}
