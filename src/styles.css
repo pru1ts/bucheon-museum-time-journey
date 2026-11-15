@@ -306,3 +306,8 @@ main[data-spot=porcelain]::before { top:0; left:-12px; } main[data-spot=porcelai
 .step-done { border-color:var(--gold); background:var(--card); color:var(--foreground); }
 .progress-fill { background:var(--spot); }
 .pin-target { fill:var(--spot); } .pin-other { fill:var(--card); stroke:var(--spot); }
+.arch-frame { padding-top:56px; }
+.arch-frame .placeholder-tag { top:auto; bottom:12px; }
+.arch-frame > span:last-child { margin-bottom:36px; }
+main[data-spot=porcelain]::after { bottom:auto; top:0; right:-12px; transform:scaleX(-1); }
+main[data-spot=porcelain]::before { top:0; }
