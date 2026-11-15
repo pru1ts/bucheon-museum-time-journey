@@ -31,3 +31,7 @@ use the editor.
 
 - All museum facts live in src/data/museum.ts (no backend); UI must not state facts absent there.
 - KO/EN via LangProvider in src/lib/i18n.tsx; every string uses t()/tt() so the toggle covers all screens.
+
+- Shared ExperienceProvider controls kiosk and narration state, while validated URL search stores screen step and destination so handoff QR resumes the same screen.
+- Keep NarrationPlayer audio and timer lifecycles local to mounted players so leaving a screen immediately stops playback; audio availability and cue arrays belong to museum data.
+- GameSlot is the attraction integration boundary and completes via onComplete; do not put game logic in the ride route.

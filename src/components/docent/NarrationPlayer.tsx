@@ -12,7 +12,7 @@ export function NarrationPlayer({lines,audioSrc,cues=[]}:{lines:string[];audioSr
  useEffect(()=>{
   if(!started||!audioSrc||failed)return;
   const player = new Audio(audioSrc); audio.current=player; player.muted=muted;
-  const sync=()=>{if(cues.length)setIndex(Math.max(0,cues.findLastIndex(c=>c<=player.currentTime)));};
+  const sync=()=>{if(cues.length)setIndex(Math.max(0,cues.reduce((found,c,i)=>c<=player.currentTime?i:found,0)));};
   const fail=()=>setFailed(true); player.addEventListener('timeupdate',sync);player.addEventListener('error',fail);
   void player.play().catch(fail);
   return ()=>{player.pause();player.removeEventListener('timeupdate',sync);player.removeEventListener('error',fail);player.removeAttribute('src');player.load();audio.current=null;};
