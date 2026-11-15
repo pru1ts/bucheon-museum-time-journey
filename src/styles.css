@@ -246,3 +246,68 @@ button, a, select { touch-action: manipulation; }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }
 @media print { .topbar,.page-footer {display:none!important} .page-shell {padding:0} .card-hanji {break-inside:avoid} }
+
+/* Hanji museum catalogue (도록) system */
+:root {
+ --background:#F4EFE3; --card:#FBF8F0; --popover:#FBF8F0; --foreground:#26231F; --card-foreground:#26231F; --popover-foreground:#26231F;
+ --primary:#4B3426; --primary-foreground:#FBF8F0; --secondary:#EDE5D3; --secondary-foreground:#26231F;
+ --muted:#E9E2D2; --muted-foreground:#5A534A; --gold:#B08A4A; --gold-text:#8A6A32; --gold-foreground:#26231F;
+ --accent:#EDE5D3; --accent-foreground:#26231F; --blossom:#EBC7C0; --seal:#B23A2E;
+ --border:#26231F59; --input:#26231F59; --ring:#B08A4A; --radius:1rem;
+ --placeholder:#E4E2DC; --placeholder-foreground:#3F3B36; --overlay:#26231FD9; --caption-bar:#26231FD9;
+ --font-serif-title:"Noto Serif KR", serif; --spot:var(--primary);
+}
+[data-spot=hall]{--spot:#A5573A} [data-spot=edu]{--spot:#2F5D50} [data-spot=onggi]{--spot:#4B3426}
+[data-spot=stone]{--spot:#4A4F4C} [data-spot=porcelain]{--spot:#27408B} [data-spot=story]{--spot:#8A6A32}
+body { font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif; font-size:18px;
+ background-color:var(--background);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .06' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .15 0 0 0 0 .13 0 0 0 0 .1 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+h1,h2,h3,.page-title,.home-intro h1 { font-family:var(--font-serif-title); font-weight:700; }
+.card-hanji,.docent-bubble,.spot-card,.destination-select { border:.5px solid var(--border); box-shadow:none; }
+button,a[class] { border-radius:16px; }
+.btn-big { border-radius:16px; }
+.eyebrow { color:var(--primary); }
+.spot-card { position:relative; overflow:hidden; border-radius:16px; padding-top:22px; }
+.spot-card::before { content:""; position:absolute; inset:0 0 auto; height:6px; background:var(--spot); }
+.spot-badge { display:flex; align-items:center; justify-content:center; width:52px; height:52px; flex-shrink:0; border-radius:50%; background:var(--spot); color:#FBF8F0; }
+.spot-badge svg { width:28px!important; height:28px!important; }
+.spot-active { border:2px solid var(--spot); background:var(--card); }
+.location-label { border-left-color:var(--spot); }
+[data-spot] .progress-footer, .progress-footer { }
+main[data-spot] .page-title { color:var(--spot); }
+main[data-spot] .direction-list li span { background:var(--spot); }
+main[data-spot] .animate-path { stroke:var(--spot); }
+.arch-frame { border-radius:999px 999px 8px 8px / 220px 220px 8px 8px; overflow:hidden; }
+.arch-frame .placeholder-tag { left:50%; transform:translateX(-50%); top:28px; }
+.silhouette { width:96px; height:96px; fill:#9A968D; }
+.docent-avatar { border:2px solid var(--gold); background:var(--placeholder); }
+.docent-bubble { border-left:3px solid var(--spot); border-radius:4px 16px 16px 16px; }
+.seal-badge { display:inline-block; padding:4px 10px; border:2px solid var(--seal); outline:1px solid var(--gold); outline-offset:2px; border-radius:4px; color:var(--seal); background:var(--card); font-family:var(--font-serif-title); font-weight:700; font-size:18px; line-height:1.3; }
+.narration { border:none; }
+.caption { background:var(--caption-bar); color:#FFFFFF; font-weight:700; padding:20px 24px; border-radius:16px; margin-top:12px; }
+.wave-divider { display:block; width:100%; height:12px; margin-top:40px; }
+.wave-divider path { fill:none; stroke:var(--gold); stroke-width:1.2; vector-effect:non-scaling-stroke; }
+.visitor-info { border-top:none; margin-top:8px; }
+.home-intro { position:relative; overflow:hidden; }
+.petals { position:absolute; inset:0; pointer-events:none; }
+.petals span { position:absolute; top:-20px; width:12px; height:9px; background:var(--blossom); border-radius:70% 0 70% 0; opacity:.8; animation:petal-fall linear infinite; }
+@keyframes petal-fall { 0%{transform:translate(0,-20px) rotate(0)} 100%{transform:translate(60px,420px) rotate(260deg); opacity:0} }
+main[data-spot=porcelain] { position:relative; }
+main[data-spot=porcelain]::before, main[data-spot=porcelain]::after { content:""; position:absolute; width:120px; height:120px; pointer-events:none; opacity:.55;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%2327408B' stroke-width='1.6'%3E%3Cpath d='M4 4C40 10 30 40 60 44S90 80 116 116'/%3E%3Cpath d='M30 20c8-8 18-4 16 6M60 44c10-8 22-2 18 10M84 78c10-6 20 2 14 12'/%3E%3Ccircle cx='46' cy='26' r='3'/%3E%3Ccircle cx='78' cy='54' r='3'/%3E%3C/svg%3E") no-repeat; }
+main[data-spot=porcelain]::before { top:0; left:-12px; } main[data-spot=porcelain]::after { bottom:0; right:-12px; transform:rotate(180deg); }
+.ride-stage .game-slot { border-radius:999px 999px 16px 16px / 260px 260px 16px 16px; border:.5px solid var(--border); }
+.fade-in { animation:fade .3s ease-out; }
+@keyframes fade { from{opacity:0} to{opacity:1} }
+.language-toggle { border-radius:16px; border:.5px solid var(--primary); }
+.kiosk .seal-badge { font-size:22.5px; }
+@media (prefers-reduced-motion:reduce){ .petals span{ animation:none!important; top:30%; } }
+.step-current { border-color:var(--spot); background:var(--spot); color:#FBF8F0; }
+.step-done { border-color:var(--gold); background:var(--card); color:var(--foreground); }
+.progress-fill { background:var(--spot); }
+.pin-target { fill:var(--spot); } .pin-other { fill:var(--card); stroke:var(--spot); }
+.arch-frame { padding-top:56px; }
+.arch-frame .placeholder-tag { top:auto; bottom:12px; }
+.arch-frame > span:last-child { margin-bottom:36px; }
+main[data-spot=porcelain]::after { bottom:auto; top:0; right:-12px; transform:scaleX(-1); }
+main[data-spot=porcelain]::before { top:0; }
