@@ -35,4 +35,3 @@ use the editor.
 - Shared ExperienceProvider controls kiosk and narration state, while validated URL search stores screen step and destination so handoff QR resumes the same screen.
 - Keep NarrationPlayer audio and timer lifecycles local to mounted players so leaving a screen immediately stops playback; audio availability and cue arrays belong to museum data.
 - GameSlot is the attraction integration boundary and completes via onComplete; do not put game logic in the ride route.
-- Keep gallery presentation in inherited data-spot semantic CSS tokens and generic silhouette/decor components; RideStage wraps GameSlot without owning game logic, so presentation cannot change museum facts or attraction integration.
