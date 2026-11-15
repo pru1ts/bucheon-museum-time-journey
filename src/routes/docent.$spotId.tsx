@@ -12,6 +12,7 @@ import { Placeholder } from '@/components/docent/Placeholder';
 import { FloorPlan } from '@/components/docent/FloorPlan';
 import { NarrationPlayer } from '@/components/docent/NarrationPlayer';
 import { Button } from '@/components/ui/button';
+import { PorcelainVine } from '@/components/docent/CatalogueDecor';
 export const Route=createFileRoute('/docent/$spotId')({loader:({params})=>{if(!getSpot(params.spotId))throw notFound();},head:({params})=>{const spot=getSpot(params.spotId);const title=`${spot?.name.ko??'QR 도슨트'} — 부천 타임라이드`;return {meta:[{title},{name:'description',content:'부천시립박물관 전시실 자동 자막과 QR 도슨트.'},{property:'og:title',content:title},{property:'og:description',content:'전시실에서 만나는 부천의 이야기'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary'}]};},component:Docent});
 function Docent(){const {spotId}=Route.useParams();const here=getSpot(spotId);const {tt,t,lang}=useLang();const {start,started}=useExperience();const search=Route.useSearch();const kioskSearch=useKioskSearch();const navigate=Route.useNavigate();const raw=search.step??1;const step=raw>=1&&raw<=5?raw:1;const target=getSpot(search.target??spotId)??here;const [routing,setRouting]=useState(false);
  useEffect(()=>{setRouting(false);window.scrollTo(0,0);},[step,spotId,search.target]);

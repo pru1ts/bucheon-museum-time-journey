@@ -4,7 +4,7 @@ import { useLang } from '@/lib/i18n';
 import { useExperience, useKioskSearch } from '@/lib/experience';
 import { TopBar } from '@/components/docent/TopBar';
 import { Placeholder } from '@/components/docent/Placeholder';
-import { GameSlot } from '@/components/docent/GameSlot';
+import { RideStage } from '@/components/docent/RideStage';
 import { QrImage } from '@/components/docent/QrImage';
 import { StepDots } from '@/components/docent/ProgressBar';
 import { Button } from '@/components/ui/button';
