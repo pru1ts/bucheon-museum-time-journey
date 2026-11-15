@@ -246,3 +246,66 @@ button, a, select { touch-action: manipulation; }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }
 @media print { .topbar,.page-footer {display:none!important} .page-shell {padding:0} .card-hanji {break-inside:avoid} }
+
+/* ===== 한지 도록 디자인 시스템 ===== */
+:root {
+ --background:#F4EFE3; --card:#FBF8F0; --popover:#FBF8F0; --foreground:#26231F; --card-foreground:#26231F; --popover-foreground:#26231F;
+ --primary:#4B3426; --primary-foreground:#FBF8F0; --secondary:#EDE5D3; --secondary-foreground:#26231F;
+ --muted:#EAE3D4; --muted-foreground:#5A5248; --border:#26231F; --input:#26231F; --ring:#B08A4A;
+ --gold:#B08A4A; --gold-foreground:#26231F; --gold-text:#8A6A32; --peach:#EBC7C0; --seal:#B23A2E; --seal-foreground:#FBF8F0;
+ --accent:#EDE5D3; --accent-foreground:#26231F;
+ --placeholder:#E6DFD0; --placeholder-foreground:#3F3A33; --caption-bar:#26231FD9; --caption-text:#FFFFFF;
+ --spot-hall:#A5573A; --spot-edu:#2F5D50; --spot-onggi:#4B3426; --spot-stone:#4A4F4C; --spot-porcelain:#27408B; --spot-story:#8A6A32;
+ --spot:var(--primary);
+ --font-sans:"Pretendard","Noto Sans KR",system-ui,sans-serif; --font-serif:"Noto Serif KR",serif;
+ --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5' fill='none' stroke='%234B3426' stroke-width='1' opacity='.55'/%3E%3C/svg%3E");
+}
+.spot-theme-hall{--spot:var(--spot-hall)} .spot-theme-edu{--spot:var(--spot-edu)} .spot-theme-onggi{--spot:var(--spot-onggi)}
+.spot-theme-stone{--spot:var(--spot-stone)} .spot-theme-porcelain{--spot:var(--spot-porcelain)} .spot-theme-story{--spot:var(--spot-story)}
+body { font-family:var(--font-sans); background-color:var(--background); position:relative; }
+body::before { content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.045;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .15 0 0 0 0 .13 0 0 0 0 .1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+body > * { position:relative; z-index:1; }
+h1,h2,h3,.page-title,.home-intro h1 { font-family:var(--font-serif); font-weight:700; }
+* { border-color:color-mix(in oklab, var(--border) 35%, transparent); }
+.card-hanji,.spot-card,.docent-bubble,.destination-select { border:.5px solid var(--border); box-shadow:none; }
+.btn-big, button[data-slot="button"], a[data-slot="button"] { border-radius:16px; }
+.text-gold-ink { color:var(--gold-text); }
+.wave-divider,.topbar,.visitor-info,.page-footer,.progress-footer { border:0; background-image:var(--wave); background-repeat:repeat-x; }
+.topbar { background-position:bottom; } .visitor-info,.page-footer,.progress-footer { background-position:top; }
+.wave-divider { height:10px; margin:28px 0; }
+/* 아치형 이미지 프레임 */
+.placeholder-box,.floor-plan { border-radius:999px 999px 16px 16px / 160px 160px 16px 16px; border:.5px solid var(--border); background:var(--placeholder); }
+.placeholder-box { padding-top:72px; }
+.placeholder-tag { left:50%; transform:translateX(-50%); top:24px; background:var(--foreground); color:var(--card); }
+.silhouette { width:120px; height:120px; color:var(--spot); opacity:.8; }
+/* 원형 배지 */
+.round-badge { display:flex; align-items:center; justify-content:center; flex-shrink:0; width:56px; height:56px; border-radius:50%; background:var(--spot); color:#FFFFFF; outline:1px solid var(--gold); outline-offset:2px; }
+.round-badge svg { width:28px!important; height:28px!important; }
+.spot-card { position:relative; overflow:hidden; border-radius:16px; padding-top:22px; }
+.spot-card::before { content:""; position:absolute; inset:0 0 auto; height:6px; background:var(--spot); }
+.spot-active { border:2px solid var(--spot); background:var(--card); }
+.location-label { border-left-color:var(--spot); }
+.direction-list li span { background:var(--spot); color:#FFFFFF; }
+.eyebrow { color:var(--primary); }
+/* 낙관 도슨트 배지 */
+.seal-badge { display:inline-flex; align-items:center; justify-content:center; min-width:64px; padding:6px 8px; font-family:var(--font-serif); font-weight:700; font-size:18px; color:var(--seal-foreground); background:var(--seal); border-radius:6px; outline:1.5px solid var(--seal); outline-offset:2px; transform:rotate(-3deg); }
+.docent-avatar { border:2px solid var(--gold); background:var(--placeholder); }
+.docent-bubble { border-left:3px solid var(--spot); border-radius:4px 16px 16px 16px; }
+/* 자막 바 */
+.narration { border:0; }
+.caption { background:var(--caption-bar); color:var(--caption-text); font-family:var(--font-sans); font-weight:700; padding:20px 24px; border-radius:16px; margin-top:12px; }
+/* 유럽자기 청화 덩굴선 모서리 */
+.blue-vine { position:relative; }
+.blue-vine::before,.blue-vine::after { content:""; position:absolute; width:96px; height:96px; pointer-events:none; opacity:.7;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%2327408B' stroke-width='1.6'%3E%3Cpath d='M4 92 C4 40 40 4 92 4'/%3E%3Cpath d='M20 50 q12 -4 14 -18 M50 20 q-4 12 -18 14'/%3E%3Ccircle cx='34' cy='32' r='4'/%3E%3Cpath d='M10 70 q10 0 12 -10 M70 10 q0 10 -10 12'/%3E%3C/g%3E%3C/svg%3E") no-repeat; }
+.blue-vine::before { top:8px; left:-8px; } .blue-vine::after { bottom:-8px; right:-8px; transform:rotate(180deg); }
+/* 복사꽃잎 */
+.home-intro { position:relative; overflow:hidden; }
+.petal { position:absolute; top:-20px; width:14px; height:12px; background:var(--peach); border-radius:80% 0 80% 0; opacity:.75; animation:petal-fall 14s linear infinite; pointer-events:none; }
+@keyframes petal-fall { 0%{transform:translate(0,-10px) rotate(0)} 100%{transform:translate(60px,320px) rotate(300deg); opacity:0} }
+/* 0.3초 페이드 */
+@keyframes fade-in { from{opacity:0} to{opacity:1} }
+.experience-main > *, .home-intro, .game-slot { animation:fade-in .3s ease-out; }
+.game-slot { border-radius:200px 200px 16px 16px / 120px 120px 16px 16px; border:.5px solid var(--border); }
+@media (prefers-reduced-motion:reduce){ .petal{animation:none!important} }
