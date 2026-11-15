@@ -83,8 +83,8 @@ function Running({ onDone }: { onDone: () => void }) {
         <div className="transition-transform duration-500" style={{ width: "160%", transform: `translateX(${-18.75 - view * 9}%)` }}>
           <Placeholder className="aspect-[32/9]" label={`${tt("와이드 파노라마 장면", "Wide panorama scene")} ${cut + 1} — ${t(rideCuts[cut].title)}`} />
         </div>
-        <button onClick={() => setView((v) => Math.max(-2, v - 1))} aria-label={tt("시점 왼쪽", "Look left")} className="btn-big btn-primary absolute left-2 top-1/2 w-auto size-16 -translate-y-1/2 rounded-full p-0"><ChevronLeft className="size-9" /></button>
-        <button onClick={() => setView((v) => Math.min(2, v + 1))} aria-label={tt("시점 오른쪽", "Look right")} className="btn-big btn-primary absolute right-2 top-1/2 w-auto size-16 -translate-y-1/2 rounded-full p-0"><ChevronRight className="size-9" /></button>
+        <button onClick={() => setView((v) => Math.max(-2, v - 1))} aria-label={tt("시점 왼쪽", "Look left")} className="btn-big btn-primary absolute left-2 top-1/2 size-16 -translate-y-1/2 rounded-full p-0"><ChevronLeft className="size-9" /></button>
+        <button onClick={() => setView((v) => Math.min(2, v + 1))} aria-label={tt("시점 오른쪽", "Look right")} className="btn-big btn-primary absolute right-2 top-1/2 size-16 -translate-y-1/2 rounded-full p-0"><ChevronRight className="size-9" /></button>
       </div>
       <p className="mt-2 text-center text-base text-muted-foreground">{tt("좌/우로 시점만 돌릴 수 있어요 · 이동은 자동", "Turn left/right to look · Movement is automatic")}</p>
       <div className="mt-4 rounded-2xl bg-foreground p-5 text-center text-xl font-medium text-background" aria-live="polite">{t(rideCuts[cut].line)}</div>
