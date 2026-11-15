@@ -17,5 +17,5 @@ export function KioskIdleGuard({onReset}:{onReset:()=>void}) {
   return ()=>{clearInterval(timer);events.forEach(e=>window.removeEventListener(e,activity));document.removeEventListener('contextmenu',prevent);document.removeEventListener('selectstart',prevent);document.removeEventListener('touchstart',touch);};
  },[kiosk]);
  if(remaining===null)return null;
- return <div className="idle-overlay"><section role="alertdialog" aria-modal="true" aria-labelledby="idle-title" className="idle-dialog"><Clock className="mx-auto size-14 text-gold"/><h2 id="idle-title" className="mt-4 text-3xl">{tt('계속 보시겠어요?','Would you like to continue?')}</h2><p className="my-5">{tt(`${remaining}초 뒤 처음 화면으로 돌아갑니다.`,`Returning home in ${remaining} seconds.`)}</p><Button autoFocus onClick={resume}><ArrowRight/>{tt('계속 보기','Continue')}</Button></section></div>;
+ return <div className="idle-overlay"><section role="alertdialog" aria-modal="true" aria-labelledby="idle-title" className="idle-dialog"><Clock className="mx-auto size-14 text-primary"/><h2 id="idle-title" className="mt-4 text-3xl">{tt('계속 보시겠어요?','Would you like to continue?')}</h2><p className="my-5">{tt(`${remaining}초 뒤 처음 화면으로 돌아갑니다.`,`Returning home in ${remaining} seconds.`)}</p><Button autoFocus onClick={resume}><ArrowRight/>{tt('계속 보기','Continue')}</Button></section></div>;
 }

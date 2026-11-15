@@ -214,12 +214,12 @@ button,a,select { touch-action:manipulation; }
 .porcelain-vine { position:absolute; right:0; top:0; width:64px; height:90px; fill:none; stroke:var(--porcelain); stroke-width:1.5; opacity:.28; pointer-events:none; }
 .porcelain-screen .eyebrow { padding-right:65px; }
 .floor-plan { background:var(--card); border:.5px solid var(--border); }
-.floor-plan svg { min-height:260px; }
+.floor-plan > svg { min-height:260px; }
 .map-pin { fill:var(--gallery); stroke:var(--card); stroke-width:2; }
 .map-icon { color:var(--gallery-foreground); }
 .map-legend { display:flex; flex-wrap:wrap; gap:12px 20px; margin-top:16px; }
 .map-legend > span { display:flex; align-items:center; gap:8px; }
-.map-legend svg { color:var(--gallery); width:24px; height:24px; }
+.map-legend svg { color:var(--gallery); width:24px; height:24px; min-height:0; flex-shrink:0; }
 .map-route { stroke:var(--gallery); fill:none; stroke-width:5; }
 .ride-stage .game-slot { border-radius:0; border-block:.5px solid var(--border); background:var(--placeholder); }
 .ride-stage .collection-silhouette { width:260px; height:220px; }
@@ -232,6 +232,6 @@ button,a,select { touch-action:manipulation; }
 .blossom-petals span:nth-child(3) { left:88%; animation-delay:-12s; }
 .blossom-petals span:nth-child(4) { left:95%; animation-delay:-5s; width:8px; height:14px; }
 @keyframes petal-fall { from { transform:translate(0,-12px) rotate(0deg); } to { transform:translate(-65px,290px) rotate(140deg); } }
-@media(max-width:767px) { .home-intro h1 { font-size:36px; } .home-experiences { gap:32px; } .experience-choice .placeholder-box { min-height:235px; } .docent-message { gap:12px; } .docent-bubble { padding:0 0 0 12px; } .spot-card { gap:12px; padding-inline:12px; } .caption { padding:18px; } .progress-footer ol span:last-child { font-size:18px; } .page-footer nav { flex-wrap:wrap; justify-content:center; } }
+@media(max-width:767px) { .home-intro h1 { font-size:36px; } .home-experiences { gap:32px; } .experience-choice .placeholder-box { min-height:270px; aspect-ratio:auto; } .docent-message { gap:12px; } .docent-bubble { padding:0 0 0 12px; } .spot-card { gap:12px; padding-inline:12px; } .caption { padding:18px; } .progress-footer ol span:last-child { font-size:18px; } .page-footer nav { flex-wrap:wrap; justify-content:center; } }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } .blossom-petals span { top:35%; transform:rotate(30deg); } .blossom-petals span:nth-child(2) { top:60%; } .blossom-petals span:nth-child(3) { top:20%; } }
 @media print { body { background:var(--card); } body::before { display:none; } }
