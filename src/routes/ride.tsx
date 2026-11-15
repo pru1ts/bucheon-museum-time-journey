@@ -65,15 +65,16 @@ function Running({ onDone }: { onDone: () => void }) {
   }, []);
   useEffect(() => { if (elapsed >= total) { stopSpeak(); onDone(); } }, [elapsed, total, onDone]);
   useEffect(() => {
-    if (muted) stopSpeak(); else speak(t(rideCuts[cut].line), lang);
+    if (muted) stopSpeak(); else speak(t(scene.line), lang);
   }, [cut, muted, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const scene = rideCuts[cut]!;
   const skip = () => setElapsed((cut + 1) * CUT_SECONDS);
 
   return (
     <section>
       <div className="mb-3 flex items-center justify-between gap-3">
-        <p className="text-lg font-bold">{tt("컷", "Scene")} {cut + 1}/6 · {t(rideCuts[cut].title)}</p>
+        <p className="text-lg font-bold">{tt("컷", "Scene")} {cut + 1}/6 · {t(scene.title)}</p>
         <button onClick={() => setMuted((m) => !m)} aria-label={muted ? tt("소리 켜기", "Unmute") : tt("음소거", "Mute")} className="btn-big btn-outline w-auto min-h-14">
           {muted ? <VolumeX className="size-7" /> : <Volume2 className="size-7" />}
         </button>
@@ -81,13 +82,13 @@ function Running({ onDone }: { onDone: () => void }) {
       <ProgressBar value={elapsed / total} />
       <div className="relative mt-4 overflow-hidden rounded-2xl">
         <div className="transition-transform duration-500" style={{ width: "160%", transform: `translateX(${-18.75 - view * 9}%)` }}>
-          <Placeholder className="aspect-[32/9]" label={`${tt("와이드 파노라마 장면", "Wide panorama scene")} ${cut + 1} — ${t(rideCuts[cut].title)}`} />
+          <Placeholder className="aspect-[32/9]" label={`${tt("와이드 파노라마 장면", "Wide panorama scene")} ${cut + 1} — ${t(scene.title)}`} />
         </div>
         <button onClick={() => setView((v) => Math.max(-2, v - 1))} aria-label={tt("시점 왼쪽", "Look left")} className="btn-primary absolute left-2 top-1/2 flex size-16 -translate-y-1/2 items-center justify-center rounded-full"><ChevronLeft className="size-9" /></button>
         <button onClick={() => setView((v) => Math.min(2, v + 1))} aria-label={tt("시점 오른쪽", "Look right")} className="btn-primary absolute right-2 top-1/2 flex size-16 -translate-y-1/2 items-center justify-center rounded-full"><ChevronRight className="size-9" /></button>
       </div>
       <p className="mt-2 text-center text-base text-muted-foreground">{tt("좌/우로 시점만 돌릴 수 있어요 · 이동은 자동", "Turn left/right to look · Movement is automatic")}</p>
-      <div className="mt-4 rounded-2xl bg-foreground p-5 text-center text-xl font-medium text-background" aria-live="polite">{t(rideCuts[cut].line)}</div>
+      <div className="mt-4 rounded-2xl bg-foreground p-5 text-center text-xl font-medium text-background" aria-live="polite">{t(scene.line)}</div>
       <div className="mt-4 flex justify-end">
         <button onClick={skip} className="btn-big btn-outline w-auto min-h-14 text-lg"><SkipForward className="size-6" />{tt("다음 컷", "Next scene")}</button>
       </div>
