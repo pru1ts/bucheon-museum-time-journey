@@ -18,7 +18,7 @@ export function buildRideTimeline(list: Spot[] = rideSpots()): RideSegment[] {
   push({ kind: 'outro' }, RIDE_OUTRO_SECONDS);
   return out;
 }
-export const rideTotalSeconds = (tl: RideSegment[]) => tl[tl.length - 1].end;
-export const segmentAt = (tl: RideSegment[], t: number) => tl.find(s => t < s.end) ?? tl[tl.length - 1];
+export const rideTotalSeconds = (tl: RideSegment[]) => tl[tl.length - 1]?.end ?? 0;
+export const segmentAt = (tl: RideSegment[], t: number): RideSegment => tl.find(s => t < s.end) ?? tl[tl.length - 1]!;
 export const YAW_LIMIT = 1;
 export const clampYaw = (y: number) => Math.max(-YAW_LIMIT, Math.min(YAW_LIMIT, y));

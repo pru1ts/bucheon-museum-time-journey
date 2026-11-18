@@ -25,7 +25,7 @@ export function TimeRide({ onComplete }: { onComplete: () => void }) {
   if (seg.kind === 'intro') caption = tt('부천 타임라이드에 오신 것을 환영합니다. 부천시립박물관의 전시실을 차례로 여행합니다.', 'Welcome to Bucheon TimeRide. We will travel through the galleries of Bucheon Museum.');
   else if (seg.kind === 'outro') caption = tt('시간여행이 끝났습니다. 이제 실제 전시실을 만나보세요.', 'The time journey is over. Now meet the real galleries.');
   else if (seg.kind === 'travel') caption = tt(`다음은 ${spot!.name.ko}입니다.`, `Next: ${spot!.name.en}.`);
-  else { const lines = spot!.lines[lang]; caption = lines[idx % lines.length]; }
+  else { const lines = spot!.lines[lang]; caption = lines[idx % lines.length] ?? ''; }
   const left = Math.ceil(total - t); const mm = Math.floor(left / 60); const ss = String(left % 60).padStart(2, '0');
   return <div className="time-ride" data-spot={spot?.id ?? 'story'} data-kind={seg.kind}
     onPointerDown={e => { drag.current = e.clientX; }} onPointerUp={() => { drag.current = null; }} onPointerLeave={() => { drag.current = null; }}
@@ -45,7 +45,7 @@ export function TimeRide({ onComplete }: { onComplete: () => void }) {
       {spot && <span className="ride-room"><span className="spot-badge" />{spot.name[lang]}{seg.kind === 'artifact' && ` · ${idx + 1}/${n}`}</span>}
       <span className="ride-time">{mm}:{ss}</span>
     </div>
-    {seg.kind === 'artifact' && <div className="ride-artifact-name">{spot!.artifacts[idx].name[lang]}</div>}
+    {seg.kind === 'artifact' && <div className="ride-artifact-name">{spot!.artifacts[idx]?.name[lang]}</div>}
     <button className="ride-turn left" aria-label={tt('왼쪽 보기', 'Look left')} onClick={() => turn(-0.35)}><ChevronLeft /></button>
     <button className="ride-turn right" aria-label={tt('오른쪽 보기', 'Look right')} onClick={() => turn(0.35)}><ChevronRight /></button>
     <div className="ride-bottom">
