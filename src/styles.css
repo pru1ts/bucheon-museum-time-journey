@@ -314,3 +314,37 @@ main[data-spot=porcelain]::before { top:0; left:-12px; } main[data-spot=porcelai
 .arch-frame > span:last-child { margin-bottom:36px; }
 main[data-spot=porcelain]::after { bottom:auto; top:0; right:-12px; transform:scaleX(-1); }
 main[data-spot=porcelain]::before { top:0; }
+
+/* Time ride (first-person auto ride) */
+.time-ride { position:relative; width:100%; height:min(78dvh,720px); min-height:520px; overflow:hidden; border-radius:16px; background:#1d1712; color:#FFFFFF; touch-action:pan-y; user-select:none; }
+.time-ride .placeholder-tag { position:absolute; top:12px; left:50%; transform:translateX(-50%); z-index:5; }
+.ride-world { position:absolute; inset:0; }
+.ride-pano { position:absolute; left:-50%; width:200%; top:0; height:62%; transition:transform .9s ease-out; }
+.ride-wall { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--spot) 70%, #000) 0%, #120e0b 75%); }
+.ride-wall::after { content:''; position:absolute; left:0; right:0; bottom:0; height:30%; background:repeating-linear-gradient(90deg, #0004 0 2px, transparent 2px 120px); }
+.ride-case { position:absolute; bottom:6%; transform:translateX(-50%); width:110px; height:150px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:6px; border:1px solid #fff3; border-radius:60px 60px 10px 10px; background:#ffffff10; opacity:.45; transition:opacity .6s, box-shadow .6s, transform .6s; }
+.ride-case svg { width:76px; height:76px; fill:#E9DCC4; }
+.ride-case span { font-weight:700; font-size:18px; }
+.ride-case.is-on { opacity:1; transform:translateX(-50%) scale(1.25); box-shadow:0 0 0 2px var(--gold, #B08A4A), 0 0 50px color-mix(in srgb, var(--spot) 80%, #fff); }
+.ride-floor { position:absolute; left:0; right:0; bottom:0; height:38%; perspective:300px; overflow:hidden; background:linear-gradient(#2a211a,#3b2e24); }
+.ride-rails { position:absolute; left:30%; right:30%; top:-50%; height:200%; transform:rotateX(60deg); transform-origin:top; background-image:linear-gradient(90deg,transparent 18%,#8a6a32 18% 22%,transparent 22% 78%,#8a6a32 78% 82%,transparent 82%),repeating-linear-gradient(#0000 0 30px,#5a4330 30px 40px); }
+.ride-tunnel { position:absolute; left:50%; top:45%; width:80%; aspect-ratio:1; margin-left:-40%; margin-top:-40%; border-radius:50%; border:60px solid color-mix(in srgb, var(--spot) 60%, #6b3b1f); box-shadow:inset 0 0 60px #ff9a3c88, 0 0 0 4000px #120e0bcc; pointer-events:none; }
+.ride-cart { position:absolute; left:15%; right:15%; bottom:-10px; height:40px; border-radius:20px 20px 0 0; background:#0d0a08; border-top:3px solid #3a2c22; }
+.ride-hud { position:absolute; top:52px; left:16px; right:16px; display:flex; justify-content:space-between; gap:8px; z-index:4; font-size:18px; font-weight:700; }
+.ride-room { display:inline-flex; align-items:center; gap:8px; background:var(--caption-bar); padding:8px 14px; border-radius:999px; }
+.ride-room .spot-badge { width:14px; height:14px; border-radius:50%; background:var(--spot); border:1px solid #fff; }
+.ride-time { background:var(--caption-bar); padding:8px 14px; border-radius:999px; }
+.ride-artifact-name { position:absolute; top:110px; left:50%; transform:translateX(-50%); z-index:4; background:#FBF8F0; color:#26231F; font-weight:700; font-size:20px; padding:8px 18px; border-radius:12px; border-left:6px solid var(--spot); max-width:90%; text-align:center; }
+.ride-turn { position:absolute; top:38%; z-index:4; width:64px; height:64px; border-radius:50%; background:#26231Fcc; color:#fff; display:grid; place-items:center; border:1px solid #fff5; }
+.ride-turn svg { width:34px; height:34px; } .ride-turn.left { left:10px; } .ride-turn.right { right:10px; }
+.ride-bottom { position:absolute; left:12px; right:12px; bottom:12px; z-index:4; display:flex; flex-direction:column; gap:8px; }
+.ride-caption { display:flex; gap:10px; align-items:flex-start; background:var(--caption-bar); padding:14px 16px; border-radius:16px; font-size:19px; font-weight:700; line-height:1.5; min-height:84px; }
+.ride-caption svg { flex:none; width:24px; height:24px; margin-top:3px; }
+.ride-progress { height:8px; background:#ffffff33; border-radius:8px; overflow:hidden; } .ride-progress div { height:100%; background:#B08A4A; }
+.ride-controls { display:flex; align-items:center; gap:8px; font-size:16px; } .ride-controls span { flex:1; background:var(--caption-bar); padding:6px 10px; border-radius:10px; }
+.ride-controls button { width:56px; height:56px; border-radius:16px; background:#26231Fcc; border:1px solid #fff5; display:grid; place-items:center; }
+.ride-stage:has(.time-ride) .game-slot { padding:0; min-height:0; border-radius:16px; background:none; }
+@media (prefers-reduced-motion: reduce) { .ride-pano, .ride-case { transition:none; } }
+.time-ride .placeholder-tag { white-space:nowrap; font-size:14px; top:10px; }
+.ride-hud { top:56px; }
+.ride-artifact-name { top:112px; }
