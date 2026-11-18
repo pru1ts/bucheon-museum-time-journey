@@ -15,7 +15,7 @@ export function TimeRide({ onComplete }: { onComplete: () => void }) {
   const { tt, lang } = useLang();
   const stations = useMemo(() => buildRideStations(), []);
   const [i, setI] = useState(0); const [yaw, setYaw] = useState(0); const [open, setOpen] = useState(false); const [moving, setMoving] = useState(false);
-  const st = stations[i]; const spot = st.spot;
+  const st = stations[i]!; const spot = st.spot;
   const side = yaw < 0 ? st.left : yaw > 0 ? st.right : undefined;
   const focus = spot && side !== undefined ? spot.artifacts[side] : undefined;
   const turn = (d: number) => { setOpen(false); setYaw(y => clampYaw(y + d)); };
@@ -34,8 +34,8 @@ export function TimeRide({ onComplete }: { onComplete: () => void }) {
   else { const lines = spot!.lines[lang]; caption = lines[(st.left ?? 0) / 2 % lines.length] ?? ''; }
   const centerLabel = focus ? (open ? tt('닫기', 'Close') : tt('유물 보기', 'View')) : st.kind === 'outro' ? tt('QR 받기', 'Get QR') : st.kind === 'intro' ? tt('출발', 'Depart') : tt('앞으로', 'Forward');
   const roomStations = spot ? stations.filter(s => s.spot?.id === spot.id) : []; const ri = roomStations.indexOf(st);
-  const Pedestal = ({ idx, pos }: { idx?: number; pos: 'l' | 'r' }) => idx === undefined || !spot ? null :
-    <div className={`ride-ped ${pos} ${side === idx ? 'is-on' : ''}`}><Silhouettes kind={spotSilhouette[spot.id]} /><span>{spot.artifacts[idx].name[lang]}</span></div>;
+  const Pedestal = ({ idx, pos }: { idx?: number | undefined; pos: 'l' | 'r' }) => idx === undefined || !spot ? null :
+    <div className={`ride-ped ${pos} ${side === idx ? 'is-on' : ''}`}><Silhouettes kind={spotSilhouette[spot.id]} /><span>{spot.artifacts[idx]?.name[lang]}</span></div>;
   return <div className="time-ride" data-spot={spot?.id ?? 'story'} data-theme={spot?.id ?? 'intro'}>
     <div className={`ride-world ${moving ? 'is-moving' : ''}`} key={i} aria-hidden>
       <div className="ride-pano" style={{ transform: `translateX(${-yaw * 20}%)` }}>

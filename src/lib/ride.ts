@@ -1,6 +1,6 @@
 import { spots, type Spot } from '@/data/museum';
 // Rider-driven ride: no timer. Each station places up to two artifacts, one on each side of the track.
-export type RideStation = { kind: 'intro' | 'room' | 'outro'; spot?: Spot; left?: number; right?: number };
+export type RideStation = { kind: 'intro' | 'room' | 'outro'; spot?: Spot; left?: number | undefined; right?: number | undefined };
 export const rideSpots = () => spots.filter(s => s.building && !s.closed);
 export function buildRideStations(list: Spot[] = rideSpots()): RideStation[] {
   const out: RideStation[] = [{ kind: 'intro' }];
