@@ -369,3 +369,4 @@ main[data-spot=porcelain]::before { top:0; }
 .highlight-thumb { width:96px; height:96px; flex:none; }
 .highlight-thumb .placeholder-tag { font-size:12px; }
 .highlight-thumb > :not(.placeholder-tag):not(svg) { display:none; } .highlight-thumb svg { width:56px; height:56px; }
+.highlight-photo { width:112px; height:112px; flex:none; object-fit:cover; border-radius:56px 56px 10px 10px; border:.5px solid var(--border); background:var(--card); }
