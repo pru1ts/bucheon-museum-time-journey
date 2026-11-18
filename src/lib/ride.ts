@@ -1,24 +1,14 @@
 import { spots, type Spot } from '@/data/museum';
-// Ride timeline: pure data so timing rules can be tested. Narration/artifacts come from museum data.
-export const RIDE_INTRO_SECONDS = 12;
-export const RIDE_TRAVEL_SECONDS = 6;
-export const RIDE_SCENE_SECONDS = 40;
-export const RIDE_OUTRO_SECONDS = 10;
-export type RideSegment = { kind: 'intro' | 'travel' | 'artifact' | 'outro'; start: number; end: number; spot?: Spot; artifactIndex?: number };
+// Rider-driven ride: no timer. Each station places up to two artifacts, one on each side of the track.
+export type RideStation = { kind: 'intro' | 'room' | 'outro'; spot?: Spot; left?: number; right?: number };
 export const rideSpots = () => spots.filter(s => s.building && !s.closed);
-export function buildRideTimeline(list: Spot[] = rideSpots()): RideSegment[] {
-  const out: RideSegment[] = []; let t = 0;
-  const push = (s: Omit<RideSegment, 'start' | 'end'>, d: number) => { out.push({ ...s, start: t, end: t + d }); t += d; };
-  push({ kind: 'intro' }, RIDE_INTRO_SECONDS);
-  for (const spot of list) {
-    push({ kind: 'travel', spot }, RIDE_TRAVEL_SECONDS);
-    const n = Math.max(1, spot.artifacts.length);
-    for (let i = 0; i < n; i++) push({ kind: 'artifact', spot, artifactIndex: i }, RIDE_SCENE_SECONDS / n);
-  }
-  push({ kind: 'outro' }, RIDE_OUTRO_SECONDS);
+export function buildRideStations(list: Spot[] = rideSpots()): RideStation[] {
+  const out: RideStation[] = [{ kind: 'intro' }];
+  for (const spot of list) for (let i = 0; i < spot.artifacts.length; i += 2)
+    out.push({ kind: 'room', spot, left: i, right: i + 1 < spot.artifacts.length ? i + 1 : undefined });
+  out.push({ kind: 'outro' });
   return out;
 }
-export const rideTotalSeconds = (tl: RideSegment[]) => tl[tl.length - 1]?.end ?? 0;
-export const segmentAt = (tl: RideSegment[], t: number): RideSegment => tl.find(s => t < s.end) ?? tl[tl.length - 1]!;
+// View only turns: -1 left, 0 front, 1 right.
 export const YAW_LIMIT = 1;
-export const clampYaw = (y: number) => Math.max(-YAW_LIMIT, Math.min(YAW_LIMIT, y));
+export const clampYaw = (y: number) => Math.max(-YAW_LIMIT, Math.min(YAW_LIMIT, Math.round(y)));

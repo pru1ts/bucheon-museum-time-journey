@@ -1,60 +1,63 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Volume2, SkipForward, Pause, Play } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { ChevronLeft, ChevronRight, ChevronUp, Eye, Volume2, X } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
-import { buildRideTimeline, rideTotalSeconds, segmentAt, clampYaw } from '@/lib/ride';
+import { buildRideStations, clampYaw } from '@/lib/ride';
 import { spotSilhouette } from './Placeholder';
 import { Silhouettes } from './Silhouettes';
-// First-person auto-moving ride. Position is automatic; the rider can only turn left/right.
+// Visual scene theme per gallery (decor only, not museum facts).
+const themes: Record<string, { ko: string; en: string }> = {
+  hall: { ko: '황토 가마', en: 'Clay kiln' }, edu: { ko: '옛 교실', en: 'Old classroom' },
+  onggi: { ko: '옹기 가마', en: 'Onggi kiln' }, stone: { ko: '먹빛 돌 동굴', en: 'Ink-stone cave' },
+  porcelain: { ko: '청화 회랑', en: 'Blue-and-white hall' },
+};
+// First-person 1-seat ride. Rider presses Left / Press / Right; view turns left-right only; no timer.
 export function TimeRide({ onComplete }: { onComplete: () => void }) {
   const { tt, lang } = useLang();
-  const tl = useMemo(() => buildRideTimeline(), []);
-  const total = rideTotalSeconds(tl);
-  const [t, setT] = useState(0); const [paused, setPaused] = useState(false); const [userYaw, setUserYaw] = useState(0);
-  const done = useRef(false); const drag = useRef<number | null>(null);
-  useEffect(() => { if (paused) return; const id = setInterval(() => setT(v => Math.min(total, v + 0.1)), 100); return () => clearInterval(id); }, [paused, total]);
-  useEffect(() => { if (t >= total && !done.current) { done.current = true; onComplete(); } }, [t, total, onComplete]);
-  const seg = segmentAt(tl, t); const spot = seg.spot;
-  useEffect(() => setUserYaw(0), [seg.start]);
-  const turn = (d: number) => setUserYaw(y => clampYaw(y + d));
-  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'ArrowLeft') turn(-0.35); if (e.key === 'ArrowRight') turn(0.35); }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, []);
-  const n = spot?.artifacts.length ?? 1; const idx = seg.artifactIndex ?? 0;
-  const autoYaw = seg.kind === 'artifact' ? (n === 1 ? 0 : (idx / (n - 1)) * 2 - 1) * 0.8 : 0;
-  const yaw = clampYaw(autoYaw + userYaw);
-  const p = (t - seg.start) / (seg.end - seg.start);
+  const stations = useMemo(() => buildRideStations(), []);
+  const [i, setI] = useState(0); const [yaw, setYaw] = useState(0); const [open, setOpen] = useState(false); const [moving, setMoving] = useState(false);
+  const st = stations[i]; const spot = st.spot;
+  const side = yaw < 0 ? st.left : yaw > 0 ? st.right : undefined;
+  const focus = spot && side !== undefined ? spot.artifacts[side] : undefined;
+  const turn = (d: number) => { setOpen(false); setYaw(y => clampYaw(y + d)); };
+  const press = () => {
+    if (moving) return;
+    if (focus) { setOpen(v => !v); return; }
+    if (i === stations.length - 1) { onComplete(); return; }
+    setMoving(true); setOpen(false);
+    setTimeout(() => { setI(v => v + 1); setYaw(0); setMoving(false); }, 900);
+  };
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'ArrowLeft') turn(-1); if (e.key === 'ArrowRight') turn(1); if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); press(); } }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); });
   let caption = '';
-  if (seg.kind === 'intro') caption = tt('부천 타임라이드에 오신 것을 환영합니다. 부천시립박물관의 전시실을 차례로 여행합니다.', 'Welcome to Bucheon TimeRide. We will travel through the galleries of Bucheon Museum.');
-  else if (seg.kind === 'outro') caption = tt('시간여행이 끝났습니다. 이제 실제 전시실을 만나보세요.', 'The time journey is over. Now meet the real galleries.');
-  else if (seg.kind === 'travel') caption = tt(`다음은 ${spot!.name.ko}입니다.`, `Next: ${spot!.name.en}.`);
-  else { const lines = spot!.lines[lang]; caption = lines[idx % lines.length] ?? ''; }
-  const left = Math.ceil(total - t); const mm = Math.floor(left / 60); const ss = String(left % 60).padStart(2, '0');
-  return <div className="time-ride" data-spot={spot?.id ?? 'story'} data-kind={seg.kind}
-    onPointerDown={e => { drag.current = e.clientX; }} onPointerUp={() => { drag.current = null; }} onPointerLeave={() => { drag.current = null; }}
-    onPointerMove={e => { if (drag.current === null) return; const dx = e.clientX - drag.current; drag.current = e.clientX; setUserYaw(y => clampYaw(y - dx / 300)); }}>
-    <div className="ride-world" aria-hidden>
-      <div className="ride-pano" style={{ transform: `translateX(${-yaw * 33.3}%)` }}>
-        <div className="ride-wall" />
-        {seg.kind === 'artifact' && spot!.artifacts.map((a, i) => <div key={a.id} className={`ride-case ${i === idx ? 'is-on' : ''}`} style={{ left: `${n === 1 ? 50 : 15 + (i / (n - 1)) * 70}%` }}>
-          <Silhouettes kind={spotSilhouette[spot!.id]} /><span>{i + 1}</span></div>)}
+  if (st.kind === 'intro') caption = tt('1인 타임라이드에 탑승했어요. 가운데 버튼을 누르면 출발합니다.', 'You are seated in the 1-person TimeRide. Press the center button to depart.');
+  else if (st.kind === 'outro') caption = tt('시간여행이 끝났습니다. 가운데 버튼을 누르면 QR 도슨트가 나와요.', 'The journey is over. Press the center button for the QR docent.');
+  else if (focus) caption = open ? focus.details[lang] : tt(`${focus.name.ko} — 가운데 버튼으로 자세히 보기`, `${focus.name.en} — press center to see more`);
+  else { const lines = spot!.lines[lang]; caption = lines[(st.left ?? 0) / 2 % lines.length] ?? ''; }
+  const centerLabel = focus ? (open ? tt('닫기', 'Close') : tt('유물 보기', 'View')) : st.kind === 'outro' ? tt('QR 받기', 'Get QR') : st.kind === 'intro' ? tt('출발', 'Depart') : tt('앞으로', 'Forward');
+  const roomStations = spot ? stations.filter(s => s.spot?.id === spot.id) : []; const ri = roomStations.indexOf(st);
+  const Pedestal = ({ idx, pos }: { idx?: number; pos: 'l' | 'r' }) => idx === undefined || !spot ? null :
+    <div className={`ride-ped ${pos} ${side === idx ? 'is-on' : ''}`}><Silhouettes kind={spotSilhouette[spot.id]} /><span>{spot.artifacts[idx].name[lang]}</span></div>;
+  return <div className="time-ride" data-spot={spot?.id ?? 'story'} data-theme={spot?.id ?? 'intro'}>
+    <div className={`ride-world ${moving ? 'is-moving' : ''}`} key={i} aria-hidden>
+      <div className="ride-pano" style={{ transform: `translateX(${-yaw * 20}%)` }}>
+        <div className="ride-bg" />
+        <div className="ride-arch"><div className="ride-arch-inner" /></div>
+        <div className="ride-side l" /><div className="ride-side r" />
+        <Pedestal idx={st.left} pos="l" /><Pedestal idx={st.right} pos="r" />
+        <div className="ride-track" />
       </div>
-      <div className="ride-floor"><div className="ride-rails" style={{ backgroundPositionY: `${t * 60}px` }} /></div>
-      {seg.kind === 'travel' && <div className="ride-tunnel" style={{ transform: `scale(${0.4 + p * 3})`, opacity: 1 - Math.max(0, p - 0.7) / 0.3 }} />}
-      <div className="ride-cart" />
+      <div className="ride-cart"><div className="ride-bar" /></div>
     </div>
     <span className="placeholder-tag">{tt('공간·유물·음성 교체 예정', 'Space, artifacts, voice: TBD')}</span>
     <div className="ride-hud">
-      {spot && <span className="ride-room"><span className="spot-badge" />{spot.name[lang]}{seg.kind === 'artifact' && ` · ${idx + 1}/${n}`}</span>}
-      <span className="ride-time">{mm}:{ss}</span>
+      <span className="ride-room"><span className="spot-badge" />{spot ? `${spot.name[lang]} · ${tt(themes[spot.id]?.ko ?? '', themes[spot.id]?.en ?? '')}` : tt('탑승장', 'Boarding')}</span>
+      {spot && <span className="ride-time">{ri + 1}/{roomStations.length}</span>}
     </div>
-    {seg.kind === 'artifact' && <div className="ride-artifact-name">{spot!.artifacts[idx]?.name[lang]}</div>}
-    <button className="ride-turn left" aria-label={tt('왼쪽 보기', 'Look left')} onClick={() => turn(-0.35)}><ChevronLeft /></button>
-    <button className="ride-turn right" aria-label={tt('오른쪽 보기', 'Look right')} onClick={() => turn(0.35)}><ChevronRight /></button>
     <div className="ride-bottom">
-      <p className="ride-caption" aria-live="polite"><Volume2 aria-hidden />{caption}</p>
-      <div className="ride-progress"><div style={{ width: `${(t / total) * 100}%` }} /></div>
-      <div className="ride-controls">
-        <span>{tt('이동은 자동 · 시점만 좌우 조작', 'Moves automatically · turn left/right only')}</span>
-        <button onClick={() => setPaused(v => !v)} aria-label={paused ? tt('계속', 'Resume') : tt('일시정지', 'Pause')}>{paused ? <Play /> : <Pause />}</button>
-        <button onClick={() => setT(total)} aria-label={tt('건너뛰기(임시)', 'Skip (temporary)')}><SkipForward /></button>
+      <p className="ride-caption" aria-live="polite">{open ? <X aria-hidden /> : <Volume2 aria-hidden />}{caption}</p>
+      <div className="ride-pad">
+        <button onClick={() => turn(-1)} disabled={yaw <= -1} aria-label={tt('왼쪽 보기', 'Look left')}><ChevronLeft /><span>{tt('왼쪽', 'Left')}</span></button>
+        <button className="press" onClick={press} disabled={moving}>{focus ? <Eye /> : <ChevronUp />}<span>{centerLabel}</span></button>
+        <button onClick={() => turn(1)} disabled={yaw >= 1} aria-label={tt('오른쪽 보기', 'Look right')}><ChevronRight /><span>{tt('오른쪽', 'Right')}</span></button>
       </div>
     </div>
   </div>;
