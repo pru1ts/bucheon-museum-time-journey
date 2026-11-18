@@ -365,3 +365,7 @@ main[data-spot=porcelain]::before { top:0; }
 .ride-pad button:disabled { opacity:.45; }
 .ride-stage:has(.time-ride) .game-slot { padding:0; min-height:0; border-radius:16px; background:none; }
 @media (prefers-reduced-motion: reduce) { .ride-pano { transition:none; } .ride-world.is-moving .ride-pano { animation:none; } }
+.highlight-card { padding:14px 14px 14px; }
+.highlight-thumb { width:96px; height:96px; flex:none; }
+.highlight-thumb .placeholder-tag { font-size:12px; }
+.highlight-thumb > :not(.placeholder-tag):not(svg) { display:none; } .highlight-thumb svg { width:56px; height:56px; }
