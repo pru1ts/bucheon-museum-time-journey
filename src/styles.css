@@ -184,7 +184,7 @@ button, a, select { touch-action: manipulation; }
 .location-label { display:flex; align-items:center; gap:16px; border-left:4px solid var(--gold); background:var(--secondary); padding:18px; }
 .media-panel { width:100%; min-height:300px; }
 .progress-footer { max-width:900px; margin:24px auto 0; border-top:1px solid var(--border); padding:24px 0; }
-.progress-footer ol span:last-child { font-size:18px; text-align:center; }
+.progress-footer ol span:last-child { font-size:18px; text-align:center; line-height:1.35; }
 .docent-avatar { width:72px; height:72px; display:flex; align-items:center; justify-content:center; border:2px dashed var(--muted-foreground); background:var(--placeholder); border-radius:50%; }
 .docent-bubble { flex:1; min-width:0; padding:18px; border-left:3px solid var(--primary); background:var(--card); font-size:18px; }
 .narration { border-block:1px solid var(--border); padding:20px 0; margin-top:24px; }
@@ -214,7 +214,8 @@ button, a, select { touch-action: manipulation; }
 .kiosk button, .kiosk a[class], .kiosk select { min-height:72px; font-size:22.5px; }
 .kiosk .page-title { font-size:45px; }
 .kiosk .home-intro h1 { font-size:65px; }
-.kiosk .text-lg, .kiosk .eyebrow, .kiosk .docent-bubble, .kiosk .placeholder-tag, .kiosk .progress-footer ol span:last-child { font-size:22.5px; }
+.kiosk .text-lg, .kiosk .eyebrow, .kiosk .docent-bubble, .kiosk .placeholder-tag { font-size:22.5px; }
+.kiosk .progress-footer ol span:last-child { font-size:20px; }
 .kiosk .text-xl { font-size:25px; }
 .kiosk .text-2xl, .kiosk .caption { font-size:30px; }
 @media (min-width:1200px) { .page-shell { padding-inline:48px; } .home-intro { padding-top:40px; } }
@@ -272,6 +273,8 @@ button,a[class] { border-radius:16px; }
 .spot-badge { display:flex; align-items:center; justify-content:center; width:52px; height:52px; flex-shrink:0; border-radius:50%; background:var(--spot); color:#FBF8F0; }
 .spot-badge svg { width:28px!important; height:28px!important; }
 .spot-active { border:2px solid var(--spot); background:var(--card); }
+.spot-current { display:inline-flex; align-items:center; gap:8px; margin-top:10px; padding:5px 14px; border-radius:999px; background:var(--spot); color:#FBF8F0; font-size:18px; font-weight:700; }
+.spot-card .spot-current svg { width:20px; height:20px; }
 .location-label { border-left-color:var(--spot); }
 [data-spot] .progress-footer, .progress-footer { }
 main[data-spot] .page-title { color:var(--spot); }

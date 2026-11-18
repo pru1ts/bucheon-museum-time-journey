@@ -17,7 +17,7 @@ export function StepDots({ step, total, labels }: { step: number; total: number;
           <span className={`step-dot flex size-9 items-center justify-center rounded-full border-2 text-sm font-bold ${i + 1 === step ? "step-current" : i + 1 < step ? "step-done" : "border-border bg-card text-muted-foreground"}`}>
             {String(i + 1).padStart(2, "0")}
           </span>
-          <span className={`text-xs ${i + 1 === step ? "font-bold text-foreground" : "text-muted-foreground"}`}>{labels[i]}</span>
+          <span className={`w-full text-center text-xs ${i + 1 === step ? "font-bold text-foreground" : "text-muted-foreground"}`}>{labels[i]}</span>
         </li>
       ))}
     </ol>
