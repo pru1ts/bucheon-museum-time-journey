@@ -4,7 +4,7 @@ describe('Supplied municipal museum rules',()=>{
  it('uses the supplied museum and address',()=>{expect(museum.name.ko).toBe('부천시립박물관');expect(museum.address.ko).toBe('경기도 부천시 오정구 소사로 638');});
  it('uses supplied last admission and free admission',()=>{expect(museum.hours.ko).toBe('화~일 09:30~18:00 (입장 마감 17:00)');expect(museum.fee.ko).toBe('무료');});
  it('has five open galleries and a separate epilogue',()=>{expect(spots.filter(s=>s.building).map(s=>s.id)).toEqual(['hall','edu','onggi','stone','porcelain']);expect(spots.every(s=>s.closed===false)).toBe(true);expect(spots.find(s=>s.id==='story')?.building).toBeUndefined();});
- it('has one provisional artifact in each gallery',()=>{expect(spots.filter(s=>s.building).map(s=>s.artifacts.length)).toEqual([1,1,1,1,1]);});
+ it('lists the official permanent-exhibit sections per gallery',()=>{expect(spots.filter(s=>s.building).map(s=>s.artifacts.length)).toEqual([2,11,9,9,12]);});
  it('provides no fabricated audio files or cues',()=>{expect(spots.every(s=>!s.audio.available&&s.audio.cues.ko.length===0&&s.audio.cues.en.length===0)).toBe(true);expect(audioPath('hall','en')).toBe('/audio/hall_en.mp3');});
  it('times captions at approximately six characters per second',()=>{expect(captionDuration('가나다라마바사아자차카타')).toBe(2);});
  it('requires outdoor travel between buildings',()=>{const here=spots.find(s=>s.id==='hall');const target=spots.find(s=>s.id==='edu');if(!here||!target)throw new Error('Missing gallery');expect(directionLines(here,target,'ko')).toEqual(['야외로 이동해 통합관으로 가세요.','2층으로 엘리베이터 또는 계단을 이용하세요.','교육전시실으로 이동하세요.']);});
