@@ -1,7 +1,22 @@
 // Single source of museum facts supplied for the classroom prototype.
 import hallIntroductionAudio from '@/assets/audio/hall-introduction.wav.asset.json';
-import buildingReference from '@/assets/building/museum-reference.png.asset.json';
-export const buildingPreview = { image:buildingReference.url, alt:{ko:'사용자가 제공한 박물관 건물 구조 도면',en:'Museum building drawing supplied by the user'}, note:{ko:'제공 도면 기반 · 실측 모형 아님',en:'Based on supplied drawing · Not to scale'} };
+import buildingReference from '@/assets/building/museum-annotated.png.asset.json';
+export const buildingPreview = { image:buildingReference.url, alt:{ko:'사용자가 제공한 박물관 건물 구조 도면',en:'Museum building drawing supplied by the user'} };
+// Positions are approximate drawing anchors, not verified real-world room coordinates.
+export const buildingMarkers: {kind:string;label:{ko:string;en:string};position:[number,number,number]}[] = [
+ ...[1,2,3,4,5,6].map((n,i)=>({kind:'warm',label:{ko:String(n),en:String(n)},position:[[-4.6,-4.1,-3.6,.1,.4,-5.7][i]??0,1.6,[1.9,2,2.1,.9,.4,-.5][i]??0] as [number,number,number]})),
+ ...[1,2,3,4,5,6,7].map((n,i)=>({kind:'blue',label:{ko:String(n),en:String(n)},position:[[4.3,5,6,1.8,4.2,6.3,2.6][i]??0,[2.1,2.1,2,1.2,3.4,2.7,1.5][i]??0,[-1.1,-1.5,-1.7,.9,-3.1,-3.4,.2][i]??0] as [number,number,number]})),
+ {kind:'red',label:{ko:'9',en:'9'},position:[-1,2,-.3]},{kind:'red',label:{ko:'10',en:'10'},position:[.7,2.4,-1.5]},
+ {kind:'red',label:{ko:'P',en:'P'},position:[3,3.2,-4]},
+ {kind:'name',label:{ko:'통합관',en:'Integrated Building'},position:[-.5,.8,2.4]},
+ {kind:'name',label:{ko:'옹기관',en:'Onggi Building'},position:[7,1.4,-1.4]},
+ {kind:'here',label:{ko:'현위치',en:'You are here'},position:[3.7,2.2,-.6]},
+ {kind:'toilet',label:{ko:'화장실',en:'Restroom'},position:[-2.3,2.6,-1]},
+ {kind:'toilet',label:{ko:'화장실',en:'Restroom'},position:[3.3,2.9,-2]},
+ {kind:'toilet',label:{ko:'화장실',en:'Restroom'},position:[3.4,1.1,1.8]},
+ {kind:'lift',label:{ko:'엘리베이터',en:'Elevator'},position:[-1.8,2.3,-.1]},
+ {kind:'lift',label:{ko:'엘리베이터',en:'Elevator'},position:[4,2.8,-2.1]},
+ ];
 export type Lang = 'ko' | 'en';
 export type L10n = Record<Lang, string>;
 export type SpotId = 'hall' | 'edu' | 'onggi' | 'stone' | 'porcelain' | 'story';

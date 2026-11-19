@@ -461,7 +461,16 @@ main[data-spot=porcelain]::before,main[data-spot=porcelain]::after { display:non
 .building-reference { width:100%; height:100%; object-fit:contain; }
 .building-viewport canvas { touch-action:none; }
 .building-label { position:absolute; left:14px; top:14px; padding:4px 10px; border-radius:999px; background:var(--primary); color:var(--primary-foreground); font-size:14px; pointer-events:none; }
-.building-tools { display:flex; align-items:center; justify-content:space-between; gap:2px; margin-top:8px; }
+.building-tools { display:flex; align-items:center; justify-content:flex-end; gap:8px; margin-top:8px; }
 .building-tools button { min-width:44px; min-height:56px; padding:8px; }
 .building-note { margin-top:4px; color:var(--muted-foreground); font-size:14px; }
 @media(max-width:400px){ .building-tools button{min-width:40px; padding:6px;} }
+:root { --marker-warm:oklch(.55 .14 40); --marker-blue:oklch(.35 .12 265); --marker-red:oklch(.48 .14 20); }
+.building-marker { display:flex; align-items:center; justify-content:center; min-width:18px; height:18px; font:700 11px/1 sans-serif; border-radius:50%; background:var(--marker-blue); color:var(--primary-foreground); pointer-events:none; white-space:nowrap; }
+.marker-warm { background:var(--marker-warm); }.marker-red { background:var(--marker-red); }
+.marker-name { background:var(--primary); border-radius:2px; padding:4px 6px; height:auto; }
+.marker-here { color:var(--marker-red); background:var(--card); border:1px solid var(--marker-red); border-radius:2px; padding:3px; height:auto; }
+.marker-toilet,.marker-lift { background:var(--card); color:var(--primary); border:1px solid var(--primary); border-radius:2px; padding:2px; height:22px; }
+.building-marker svg { width:24px; height:18px; }
+.building-marker-layer { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.building-marker-layer .building-marker { position:absolute; top:0; left:0; }

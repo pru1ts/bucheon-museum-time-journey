@@ -1,4 +1,5 @@
 # Tasks
+- [x] Convert building preview to lines, retain drag orbit, show only zoom/reset, and add supplied map annotations at approximate 3D anchors.
 - [x] Add an interactive 3D schematic and original drawing to the home gallery preview.
 - [x] Verify rotation, zoom, reset, original-image fallback and mobile/desktop rendering.
 - [x] Modernize all pages with a dark-and-white palette while preserving structure and functionality.
