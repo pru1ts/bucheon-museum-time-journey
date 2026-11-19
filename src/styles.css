@@ -493,6 +493,12 @@ main[data-spot=porcelain]::before,main[data-spot=porcelain]::after { display:non
 /* Illustrated epilogue, within the existing monochrome guide. */
 .museum-story { max-width:1200px; margin:auto; }
 .story-heading { margin-bottom:32px; max-width:800px; }
+.story-title-row { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:10px; }
+.story-title-row .page-title { margin:0; }
+.story-narration-toggle { flex:0 0 auto; min-height:56px; font-size:18px; }
+.story-narration-toggle svg { width:22px; height:22px; }
+.story-narration-note { display:flex; align-items:center; gap:12px; margin-top:18px; padding:16px 18px; border:1px solid var(--border); border-radius:16px; background:var(--secondary); font-size:18px; font-weight:600; }
+.story-narration-note svg { width:22px; height:22px; flex:0 0 auto; }
 .story-intro { font-size:20px; color:var(--muted-foreground); margin-top:18px; }
 .story-chapter { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; align-items:start; max-width:800px; margin-inline:auto; }
 .story-figure { min-width:0; }

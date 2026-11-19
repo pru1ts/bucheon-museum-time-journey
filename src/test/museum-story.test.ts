@@ -12,4 +12,7 @@ describe('Supplied museum origin chronology',()=>{
   expect(getSpot('story')?.building).toBeUndefined();
   expect(getSpot('story')?.audio.available).toBe(false);
  });
+ it('marks the story narration as not produced yet',()=>{
+  expect(museumStory.narration.available).toBe(false);
+ });
 });
