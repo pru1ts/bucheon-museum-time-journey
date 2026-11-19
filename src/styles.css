@@ -453,3 +453,15 @@ main[data-spot=porcelain]::before,main[data-spot=porcelain]::after { display:non
  .experience-choice { padding:18px; }
  .kiosk .home-intro h1 { font-size:48px; }
 }
+
+/* Supplied building drawing: interactive architectural schematic */
+:root { --model-surface:oklch(.93 0 0); --model-edge:oklch(.37 0 0); --model-background:oklch(.974 0 0); }
+.building-preview { width:100%; }
+.building-viewport { position:relative; width:100%; aspect-ratio:4/3; max-height:360px; overflow:hidden; background:var(--model-background); border:1px solid var(--border); border-radius:20px; touch-action:none; }
+.building-reference { width:100%; height:100%; object-fit:contain; }
+.building-viewport canvas { touch-action:none; }
+.building-label { position:absolute; left:14px; top:14px; padding:4px 10px; border-radius:999px; background:var(--primary); color:var(--primary-foreground); font-size:14px; pointer-events:none; }
+.building-tools { display:flex; align-items:center; justify-content:space-between; gap:2px; margin-top:8px; }
+.building-tools button { min-width:44px; min-height:56px; padding:8px; }
+.building-note { margin-top:4px; color:var(--muted-foreground); font-size:14px; }
+@media(max-width:400px){ .building-tools button{min-width:40px; padding:6px;} }

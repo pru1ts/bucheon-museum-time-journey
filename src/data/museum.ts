@@ -1,5 +1,7 @@
 // Single source of museum facts supplied for the classroom prototype.
 import hallIntroductionAudio from '@/assets/audio/hall-introduction.wav.asset.json';
+import buildingReference from '@/assets/building/museum-reference.png.asset.json';
+export const buildingPreview = { image:buildingReference.url, alt:{ko:'사용자가 제공한 박물관 건물 구조 도면',en:'Museum building drawing supplied by the user'}, note:{ko:'제공 도면 기반 · 실측 모형 아님',en:'Based on supplied drawing · Not to scale'} };
 export type Lang = 'ko' | 'en';
 export type L10n = Record<Lang, string>;
 export type SpotId = 'hall' | 'edu' | 'onggi' | 'stone' | 'porcelain' | 'story';
