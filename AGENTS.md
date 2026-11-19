@@ -36,3 +36,4 @@ use the editor.
 - Keep NarrationPlayer audio and timer lifecycles local to mounted players so leaving a screen immediately stops playback; audio availability and cue arrays belong to museum data.
 - Recorded narration uses the media playback clock and shared bilingual cue boundaries; subtitle language is independent of UI language so changing captions never restarts the recording.
 - GameSlot is the attraction integration boundary and completes via onComplete; do not put game logic in the ride route.
+- Shared visual styling is controlled by semantic tokens and the final theme section in src/styles.css so presentation updates do not alter route or experience logic.

@@ -375,3 +375,81 @@ main[data-spot=porcelain]::before { top:0; }
 .caption { font-size:20px; line-height:1.55; min-height:104px; padding:16px 20px; }
 @media (max-width:767px){ .caption { font-size:19px; min-height:118px; } }
 .kiosk .caption { font-size:25px; }
+
+/* Modern monochrome system: dark & white, overrides earlier catalogue styling */
+:root {
+ --background:oklch(1 0 0); --foreground:oklch(.18 0 0); --card:var(--primary-foreground); --card-foreground:var(--primary); --popover:var(--primary-foreground); --popover-foreground:var(--primary);
+ --primary:oklch(.18 0 0); --primary-foreground:oklch(1 0 0); --secondary:oklch(.961 0 0); --secondary-foreground:var(--primary);
+ --muted:var(--secondary); --muted-foreground:oklch(.472 0 0); --accent:var(--secondary); --accent-foreground:var(--primary);
+ --gold:var(--primary); --gold-text:var(--primary); --gold-foreground:var(--primary-foreground); --blossom:transparent; --seal:var(--primary);
+ --border:oklch(.91 0 0); --input:oklch(.858 0 0); --ring:var(--primary); --radius:.75rem;
+ --placeholder:oklch(.967 0 0); --placeholder-foreground:oklch(.409 0 0); --overlay:oklch(0 0 0 / .85); --caption-bar:oklch(0.18 0 0 / .92);
+ --font-serif-title:"Noto Sans KR",system-ui,sans-serif; --spot:var(--primary);
+ --header-surface:oklch(1 0 0 / .9); --dark-surface:oklch(.16 0 0); --inverse-muted:oklch(.796 0 0); --silhouette-fill:oklch(.686 0 0); --ride-surface:oklch(.145 0 0); --ride-control-border:oklch(1 0 0 / .25); --ride-control-surface:oklch(.18 0 0 / .9);
+}
+[data-spot]{--spot:var(--primary)}
+body { background:var(--primary-foreground); background-image:none; font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+h1,h2,h3,.page-title,.home-intro h1 { font-family:var(--font-serif-title); font-weight:700; letter-spacing:0; }
+.topbar { position:sticky; top:0; z-index:20; min-height:80px; background:var(--header-surface); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+.brand-label span:first-child { color:var(--foreground); letter-spacing:0; }
+.language-toggle { border:1px solid var(--border); border-radius:999px; padding:4px; }
+.language-toggle button { border-radius:999px; }
+button,a[class],.btn-big { border-radius:12px; }
+.eyebrow { color:var(--muted-foreground); font-size:18px; font-weight:600; letter-spacing:0; text-transform:uppercase; }
+.home-intro { margin:32px 0 40px; padding:72px 56px; border-radius:24px; background:var(--dark-surface); color:var(--primary-foreground); }
+.home-intro h1 { color:var(--primary-foreground); font-size:64px; line-height:1.08; }
+.home-intro .eyebrow { color:var(--inverse-muted); }
+.petals,.wave-divider { display:none; }
+.experience-choice { padding:24px; border:1px solid var(--border); border-radius:20px; transition:border-color .3s; }
+.experience-choice:hover { border-color:var(--primary); }
+.experience-choice .text-primary { color:var(--foreground); }
+.visitor-info { margin-top:40px; padding:40px 0; border-top:1px solid var(--border); }
+.page-title { color:var(--foreground)!important; font-size:44px; line-height:1.15; }
+main[data-spot] .page-title { color:var(--foreground); }
+.placeholder-box,.detail-placeholder,.floor-plan { background:var(--placeholder); border:1px solid var(--border); border-radius:20px; }
+.placeholder-tag { background:var(--primary); color:var(--primary-foreground); border-radius:999px; font-weight:600; }
+.arch-frame { border-radius:20px; }
+.silhouette { fill:var(--silhouette-fill); }
+.card-hanji,.docent-bubble,.spot-card,.destination-select { border:1px solid var(--border); box-shadow:none; }
+.spot-card { border-radius:16px; background:var(--card); transition:border-color .3s, background-color .3s; }
+.spot-card::before { display:none; }
+.spot-card:hover { border-color:var(--primary); }
+.spot-badge { background:var(--primary); color:var(--primary-foreground); }
+.spot-active { border:2px solid var(--primary); background:var(--secondary); }
+.spot-current { background:var(--primary); color:var(--primary-foreground); }
+.location-label { background:var(--secondary); border-left-color:var(--primary); border-radius:12px; }
+.docent-avatar { border:1px solid var(--border); background:var(--secondary); }
+.docent-bubble { border-left:3px solid var(--primary); border-radius:4px 16px 16px 16px; background:var(--secondary); }
+.seal-badge { border:1px solid var(--primary); outline:none; border-radius:999px; color:var(--primary-foreground); background:var(--primary); font-family:inherit; padding:4px 12px; }
+.caption { background:var(--caption-bar); color:var(--primary-foreground); border-radius:16px; }
+.step-current { border-color:var(--primary); background:var(--primary); color:var(--primary-foreground); }
+.step-done { border-color:var(--primary); background:var(--primary-foreground); color:var(--primary); }
+.progress-fill { background:var(--primary); }
+.pin-target { fill:var(--primary); } .pin-other { fill:var(--primary-foreground); stroke:var(--primary); }
+main[data-spot] .direction-list li span,.direction-list li span { background:var(--primary); color:var(--primary-foreground); }
+main[data-spot] .animate-path { stroke:var(--primary); }
+main[data-spot=porcelain]::before,main[data-spot=porcelain]::after { display:none; }
+.progress-footer { border-top:1px solid var(--border); }
+.page-footer { color:var(--muted-foreground); }
+.idle-dialog { border-radius:24px; background:var(--primary-foreground); }
+.highlight-photo { border-radius:12px; border:1px solid var(--border); }
+.btn-primary { background:var(--primary); color:var(--primary-foreground); box-shadow:none; }
+.btn-gold { background:var(--primary); color:var(--primary-foreground); box-shadow:none; }
+.btn-outline { background:var(--primary-foreground); color:var(--primary); border:1px solid var(--primary); }
+.ride-stage .game-slot { border-radius:24px; border:1px solid var(--border); }
+.time-ride { border-radius:24px; background:var(--ride-surface); }
+.ride-world { filter:grayscale(1) contrast(1.05); }
+.ride-ped span { background:var(--primary-foreground); color:var(--primary); }
+.ride-ped.is-on span { box-shadow:0 0 0 2px var(--primary-foreground); }
+.ride-pad button { background:var(--ride-control-surface); border-color:var(--ride-control-border); }
+.ride-pad button.press { background:var(--primary-foreground); color:var(--primary); border-color:var(--primary-foreground); }
+.ride-room .spot-badge { background:var(--primary-foreground); }
+.kiosk .home-intro h1 { font-size:72px; }
+@media (max-width:767px){
+ .topbar { min-height:72px; }
+ .home-intro { margin:20px 0 28px; padding:40px 24px; border-radius:20px; }
+ .home-intro h1 { font-size:40px; }
+ .page-title { font-size:32px; }
+ .experience-choice { padding:18px; }
+ .kiosk .home-intro h1 { font-size:48px; }
+}
