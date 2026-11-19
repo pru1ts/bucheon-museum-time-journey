@@ -370,3 +370,8 @@ main[data-spot=porcelain]::before { top:0; }
 .highlight-thumb .placeholder-tag { font-size:12px; }
 .highlight-thumb > :not(.placeholder-tag):not(svg) { display:none; } .highlight-thumb svg { width:56px; height:56px; }
 .highlight-photo { width:112px; height:112px; flex:none; object-fit:cover; border-radius:56px 56px 10px 10px; border:.5px solid var(--border); background:var(--card); }
+
+.caption-language { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+.caption { font-size:20px; line-height:1.55; min-height:104px; padding:16px 20px; }
+@media (max-width:767px){ .caption { font-size:19px; min-height:118px; } }
+.kiosk .caption { font-size:25px; }

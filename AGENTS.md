@@ -34,4 +34,5 @@ use the editor.
 
 - Shared ExperienceProvider controls kiosk and narration state, while validated URL search stores screen step and destination so handoff QR resumes the same screen.
 - Keep NarrationPlayer audio and timer lifecycles local to mounted players so leaving a screen immediately stops playback; audio availability and cue arrays belong to museum data.
+- Recorded narration uses the media playback clock and shared bilingual cue boundaries; subtitle language is independent of UI language so changing captions never restarts the recording.
 - GameSlot is the attraction integration boundary and completes via onComplete; do not put game logic in the ride route.
