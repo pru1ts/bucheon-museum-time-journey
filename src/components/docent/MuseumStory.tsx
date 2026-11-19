@@ -13,7 +13,7 @@ export function MuseumStory({onNext}:{onNext:()=>void}) {
  return <section className="museum-story" aria-label={tt('박물관이 만들어진 이야기','How the Museum Began')}>
   <header className="story-heading"><p className="eyebrow">02 · {tt('박물관 이야기','Museum Story')}</p><h1 className="page-title">{tt('박물관이 만들어진 이야기','How the Museum Began')}</h1><p className="story-intro">{t(museumStory.summary)}</p></header>
   <div className="story-chapter" key={chapter.id}>
-   <figure className="story-figure"><img src={chapter.image} alt={t(chapter.alt)}/><figcaption>{tt('이야기 이해를 돕는 상상 그림 · 실제 인물·현장 재현이 아닙니다.','Illustration for the story · Not a reconstruction of actual people or places.')}</figcaption></figure>
+   <figure className="story-figure"><img src={chapter.image} alt={t(chapter.alt)}/></figure>
    <div className="story-copy"><p className="eyebrow">{t(chapter.era)}</p><h2>{t(chapter.title)}</h2><p className="story-text">{t(chapter.text)}</p><DocentBubble text={t(chapter.docent)}/>
     <div className="story-controls"><Button variant="outline" size="icon" disabled={index===0} aria-label={tt('이전 이야기','Previous story')} onClick={()=>setIndex(i=>i-1)}><ChevronLeft/></Button><span aria-live="polite">{index+1} / {museumStory.chapters.length}</span><Button variant="outline" size="icon" disabled={index===museumStory.chapters.length-1} aria-label={tt('다음 이야기','Next story')} onClick={()=>setIndex(i=>i+1)}><ChevronRight/></Button></div>
    </div>
