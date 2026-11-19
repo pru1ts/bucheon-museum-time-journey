@@ -2,11 +2,24 @@
 import hallIntroductionAudio from '@/assets/audio/hall-introduction.wav.asset.json';
 import buildingReference from '@/assets/building/museum-annotated.png.asset.json';
 export const buildingPreview = { image:buildingReference.url, alt:{ko:'사용자가 제공한 박물관 건물 구조 도면',en:'Museum building drawing supplied by the user'} };
+export const facilitySource = 'https://www.bcmuseum.or.kr/ko/pages/facility';
+export const facilityDirectory = [
+ {building:'onggi', floors:[
+  {floor:1,rooms:[{number:1,name:{ko:'부천향토역사관',en:'Bucheon Local History Gallery'}},{number:2,name:{ko:'매표소',en:'Ticket office'}},{number:3,name:{ko:'다목적실',en:'Multipurpose room'}},{number:4,name:{ko:'움찬배움터',en:'Umchan Learning Space'}}]},
+  {floor:2,rooms:[{number:5,name:{ko:'기획전시실 1',en:'Special Exhibition Gallery 1'}},{number:6,name:{ko:'옹기 1전시실',en:'Onggi Gallery 1'}},{number:7,name:{ko:'옹기 2전시실',en:'Onggi Gallery 2'}}]}
+ ]},
+ {building:'integrated',floors:[
+  {floor:1,rooms:[{number:1,name:{ko:'어울림강당',en:'Eoullim Auditorium'}},{number:2,name:{ko:'기획전시실 2',en:'Special Exhibition Gallery 2'}},{number:3,name:{ko:'도담도담 배움터',en:'Dodam Dodam Learning Space'}},{number:4,name:{ko:'라온휴게공간',en:'Raon Lounge'}},{number:5,name:{ko:'유아휴게실',en:'Infant lounge'}}]},
+  {floor:2,rooms:[{number:6,name:{ko:'유럽자기 전시실',en:'European Porcelain Gallery'}},{number:7,name:{ko:'교육전시실',en:'Education Gallery'}},{number:8,name:{ko:'수석전시실',en:'Viewing Stone Gallery'}},{number:9,name:{ko:'가온누리배움터',en:'Gaonnuri Learning Space'}},{number:10,name:{ko:'사무실',en:'Office'}}]}
+ ]}
+] satisfies {building:'onggi'|'integrated';floors:{floor:number;rooms:{number:number;name:{ko:string;en:string}}[]}[]}[];
 // Positions are approximate drawing anchors, not verified real-world room coordinates.
 export const buildingMarkers: {kind:string;label:{ko:string;en:string};position:[number,number,number]}[] = [
  ...[1,2,3,4,5,6].map((n,i)=>({kind:'warm',label:{ko:String(n),en:String(n)},position:[[-4.6,-4.1,-3.6,.1,.4,-5.7][i]??0,1.6,[1.9,2,2.1,.9,.4,-.5][i]??0] as [number,number,number]})),
  ...[1,2,3,4,5,6,7].map((n,i)=>({kind:'blue',label:{ko:String(n),en:String(n)},position:[[4.3,5,6,1.8,4.2,6.3,2.6][i]??0,[2.1,2.1,2,1.2,3.4,2.7,1.5][i]??0,[-1.1,-1.5,-1.7,.9,-3.1,-3.4,.2][i]??0] as [number,number,number]})),
  {kind:'red',label:{ko:'9',en:'9'},position:[-1,2,-.3]},{kind:'red',label:{ko:'10',en:'10'},position:[.7,2.4,-1.5]},
+ {kind:'warm',label:{ko:'7',en:'7'},position:[-3.1,2.1,-1.4]},
+ {kind:'warm',label:{ko:'8',en:'8'},position:[-2.3,2.1,-1.5]},
  {kind:'red',label:{ko:'P',en:'P'},position:[3,3.2,-4]},
  {kind:'name',label:{ko:'통합관',en:'Integrated Building'},position:[-.5,.8,2.4]},
  {kind:'name',label:{ko:'옹기관',en:'Onggi Building'},position:[7,1.4,-1.4]},
