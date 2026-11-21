@@ -12,7 +12,9 @@ describe('Supplied museum origin chronology',()=>{
   expect(getSpot('story')?.building).toBeUndefined();
   expect(getSpot('story')?.audio.available).toBe(false);
  });
- it('marks the story narration as not produced yet',()=>{
-  expect(museumStory.narration.available).toBe(false);
+  it('provides three recorded tracks in picture order',()=>{
+   expect(museumStory.narration.available).toBe(true);
+   expect(museumStory.narration.tracks).toHaveLength(3);
+   museumStory.narration.tracks.forEach((url,index)=>expect(url).toContain(`museum-story-${index+1}.mp3`));
  });
 });

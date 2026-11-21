@@ -1,20 +1,42 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, LayoutList, BookOpen, ExternalLink, Volume2 } from 'lucide-react';
 import { museumStory } from '@/data/museum';
 import { useLang } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
+import { useExperience } from '@/lib/experience';
 
 export function MuseumStory({onNext}:{onNext:()=>void}) {
  const {t,tt}=useLang();
  const [index,setIndex]=useState(0);
- const [narrationOpen,setNarrationOpen]=useState(false);
+ const {muted}=useExperience();
+ const [narrationEnabled,setNarrationEnabled]=useState(false);
+ const [audioError,setAudioError]=useState(false);
+ const activated=useRef(false);
+ const audio=useRef<HTMLAudioElement|null>(null);
+ const audioSrc=museumStory.narration.tracks[index];
+ useEffect(()=>{
+  if(!narrationEnabled||!audioSrc)return;
+  const player=new Audio(audioSrc);
+  audio.current=player;
+  let disposed=false;
+  setAudioError(false);
+  const fail=()=>{if(!disposed)setAudioError(true);};
+  player.addEventListener('error',fail);
+  void player.play().catch(fail);
+  return ()=>{disposed=true;player.pause();player.removeEventListener('error',fail);player.removeAttribute('src');player.load();audio.current=null;};
+ },[narrationEnabled,audioSrc]);
+ useEffect(()=>{if(audio.current)audio.current.muted=muted;},[muted,narrationEnabled,audioSrc]);
+ const toggleNarration=()=>{
+  if(!activated.current){activated.current=true;setIndex(0);}
+  setNarrationEnabled(value=>!value);
+ };
  const chapter=museumStory.chapters[index];
  if(!chapter)return null;
  return <section className="museum-story" aria-label={tt('박물관이 만들어진 이야기','How the Museum Began')}>
   <header className="story-heading"><p className="eyebrow">02 · {tt('박물관 이야기','Museum Story')}</p>
-   <div className="story-title-row"><h1 className="page-title">{tt('박물관이 만들어진 이야기','How the Museum Began')}</h1><Button variant="outline" className="story-narration-toggle" aria-expanded={narrationOpen} onClick={()=>setNarrationOpen(v=>!v)}><Volume2/>{tt('음성 해설','Audio narration')}</Button></div>
+   <div className="story-title-row"><h1 className="page-title">{tt('박물관이 만들어진 이야기','How the Museum Began')}</h1><Button variant={narrationEnabled?'default':'outline'} className="story-narration-toggle" aria-pressed={narrationEnabled} onClick={toggleNarration}><Volume2/>{narrationEnabled?tt('음성 해설 끄기','Turn off narration'):tt('음성 해설','Audio narration')}</Button></div>
    <p className="story-intro">{t(museumStory.summary)}</p>
-   {narrationOpen&&<p className="story-narration-note" role="status"><Volume2 aria-hidden="true"/>{tt('음성 나레이션 제작 예정','Audio narration to be produced')}</p>}
+   {narrationEnabled&&audioError&&<p className="story-narration-note" role="alert">{tt('음성을 재생하지 못했어요. 음성 해설을 껐다가 다시 켜 주세요.','Audio could not play. Turn narration off and on to try again.')}</p>}
   </header>
   <div className="story-chapter" key={chapter.id}>
    <figure className="story-figure"><img src={chapter.image} alt={t(chapter.alt)}/></figure>

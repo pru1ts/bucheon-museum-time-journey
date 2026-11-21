@@ -1,4 +1,5 @@
 # Tasks
+- [x] Connect the three uploaded story recordings to opt-in narration and verify chapter switching and playback cleanup.
 - [x] Stack each story picture above its explanation, retain sequential picture navigation, and remove the illustration disclaimer.
 - [x] Add child-friendly illustrated museum origin story from the uploaded HTML and verify bilingual/mobile reading.
 - [x] Convert building preview to lines, retain drag orbit, show only zoom/reset, and add supplied map annotations at approximate 3D anchors.

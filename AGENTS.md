@@ -38,4 +38,4 @@ use the editor.
 - GameSlot is the attraction integration boundary and completes via onComplete; do not put game logic in the ride route.
 - Shared visual styling is controlled by semantic tokens and the final theme section in src/styles.css so presentation updates do not alter route or experience logic.
 - BuildingPreview lazily loads its client-mounted R3F wireframe, with an image fallback; annotations use approximate data anchors and a DOM projection layer, avoiding nested React roots inside the canvas.
-- MuseumStory renders the story destination inside the existing guide step; its bilingual chapters, chronology, and illustration references stay in museum.ts to avoid diverging museum facts.
+- MuseumStory renders the story destination inside the existing guide step; bilingual chapters, chronology, illustrations and ordered narration tracks stay in museum.ts, while opt-in audio is owned and cleaned up by the mounted story so chapter changes never overlap recordings.

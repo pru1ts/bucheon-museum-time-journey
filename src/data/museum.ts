@@ -4,6 +4,9 @@ import buildingReference from '@/assets/building/museum-annotated.png.asset.json
 import storyDonation from '@/assets/story/donation.png.asset.json';
 import storyKiln from '@/assets/story/kiln.png.asset.json';
 import storyTogether from '@/assets/story/together.png.asset.json';
+import storyAudioOne from '@/assets/audio/museum-story-1.mp3.asset.json';
+import storyAudioTwo from '@/assets/audio/museum-story-2.mp3.asset.json';
+import storyAudioThree from '@/assets/audio/museum-story-3.mp3.asset.json';
 export const buildingPreview = { image:buildingReference.url, alt:{ko:'사용자가 제공한 박물관 건물 구조 도면',en:'Museum building drawing supplied by the user'} };
 export const facilitySource = 'https://www.bcmuseum.or.kr/ko/pages/facility';
 export const facilityDirectory = [
@@ -38,8 +41,7 @@ export type L10n = Record<Lang, string>;
 // Summarized from the user-supplied museum history HTML; illustrations are conceptual, not archival records.
 export const museumStory = {
  summary: {ko:'소중히 모은 물건을 나누는 마음에서 시작해, 여러 박물관이 한곳에 모였어요.',en:'It began with people sharing treasured collections. Later, several museums came together in one place.'},
- // Audio narration for this epilogue is not recorded yet; the story button reports it as production-pending.
- narration: { available: false },
+ narration: { available: true, tracks: [storyAudioOne.url, storyAudioTwo.url, storyAudioThree.url] },
  chapters: [
   {id:'donations',era:{ko:'2003–2004 · 기증과 시작',en:'2003–2004 · Sharing collections'},title:{ko:'소중한 물건을 함께 나눠요',en:'Treasures to share'},image:storyDonation.url,alt:{ko:'수집한 책과 찻잔, 수석을 아이들과 함께 살펴보며 기증하는 모습을 그린 설명 그림',en:'Conceptual illustration of a collector sharing books, porcelain and stones with children'},text:{ko:'오랫동안 모은 책, 예쁜 찻잔, 멋진 돌을 모두가 볼 수 있도록 나누었어요. 이런 기증이 교육·유럽자기·수석박물관의 바탕이 되었답니다.',en:'People shared books, pretty cups and beautiful stones they had collected for years. These donations helped the education, European porcelain and viewing stone museums begin.'},docent:{ko:'기증은 내가 아끼던 물건을 다른 사람들도 볼 수 있게 나누는 일이에요. 작은 나눔이 박물관의 시작이 되었지요!',en:'A donation means sharing something you treasure so others can enjoy it too. Sharing helped these museums begin!'}},
   {id:'onggi',era:{ko:'옛 점말 옹기가마터 · 2011',en:'Old Jeommal kiln site · 2011'},title:{ko:'옹기를 만들던 곳에 박물관이',en:'Where onggi stories live'},image:storyKiln.url,alt:{ko:'옛 옹기 제작 문화를 설명하는 가마와 항아리, 옹기 장인의 상상 그림',en:'Conceptual historical illustration of an onggi potter, jars and a kiln'},text:{ko:'여월동에는 옛 점말 옹기가마터와 관련된 이야기가 있어요. 2011년 문을 연 부천옹기박물관은 그곳의 옹기문화를 소개했어요.',en:'Yeowol-dong is connected to the old Jeommal onggi kiln site. Bucheon Onggi Museum opened in 2011 to introduce this pottery culture.'},docent:{ko:'옹기는 흙으로 빚어 가마에서 구운 그릇이에요. 지금 박물관이 있는 여월동에는 옹기를 만들던 옛 이야기가 남아 있어요.',en:'Onggi are pots shaped from clay and fired in a kiln. Yeowol-dong, where the museum stands today, has stories of this pottery-making past.'}},
