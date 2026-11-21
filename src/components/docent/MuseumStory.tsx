@@ -12,18 +12,19 @@ export function MuseumStory({onNext}:{onNext:()=>void}) {
  const [narrationEnabled,setNarrationEnabled]=useState(false);
  const [audioError,setAudioError]=useState(false);
  const activated=useRef(false);
- const audio=useRef<HTMLAudioElement|null>(null);
- const audioSrc=museumStory.narration.tracks[index];
+ const audio=useRef<HTMLVideoElement|null>(null);
+ const audioSrc=museumStory.videos[index];
  useEffect(()=>{
-  if(!narrationEnabled||!audioSrc)return;
-  const player=new Audio(audioSrc);
-  audio.current=player;
+  const player=audio.current;
+  if(!narrationEnabled||!audioSrc||!player)return;
+  player.src=audioSrc;
+  player.currentTime=0;
   let disposed=false;
   setAudioError(false);
   const fail=()=>{if(!disposed)setAudioError(true);};
   player.addEventListener('error',fail);
   void player.play().catch(fail);
-  return ()=>{disposed=true;player.pause();player.removeEventListener('error',fail);player.removeAttribute('src');player.load();audio.current=null;};
+  return ()=>{disposed=true;player.pause();player.removeEventListener('error',fail);player.removeAttribute('src');player.load();};
  },[narrationEnabled,audioSrc]);
  useEffect(()=>{if(audio.current)audio.current.muted=muted;},[muted,narrationEnabled,audioSrc]);
  const toggleNarration=()=>{
@@ -39,7 +40,7 @@ export function MuseumStory({onNext}:{onNext:()=>void}) {
    {narrationEnabled&&audioError&&<p className="story-narration-note" role="alert">{tt('음성을 재생하지 못했어요. 음성 해설을 껐다가 다시 켜 주세요.','Audio could not play. Turn narration off and on to try again.')}</p>}
   </header>
   <div className="story-chapter" key={chapter.id}>
-   <figure className="story-figure"><img src={chapter.image} alt={t(chapter.alt)}/></figure>
+   <figure className="story-figure"><video ref={audio} poster={chapter.image} playsInline preload="none" aria-label={t(chapter.alt)} /></figure>
    <div className="story-copy"><p className="eyebrow">{t(chapter.era)}</p><h2>{t(chapter.title)}</h2><p className="story-text">{t(chapter.text)}</p>
     <div className="story-controls"><Button variant="outline" size="icon" disabled={index===0} aria-label={tt('이전 이야기','Previous story')} onClick={()=>setIndex(i=>i-1)}><ChevronLeft/></Button><span aria-live="polite">{index+1} / {museumStory.chapters.length}</span><Button variant="outline" size="icon" disabled={index===museumStory.chapters.length-1} aria-label={tt('다음 이야기','Next story')} onClick={()=>setIndex(i=>i+1)}><ChevronRight/></Button></div>
    </div>

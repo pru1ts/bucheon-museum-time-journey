@@ -1,4 +1,5 @@
 # Tasks
+- [x] Animate all three museum story pictures, combine each with its original narration, and connect and verify story playback.
 - [x] Connect the three uploaded story recordings to opt-in narration and verify chapter switching and playback cleanup.
 - [x] Stack each story picture above its explanation, retain sequential picture navigation, and remove the illustration disclaimer.
 - [x] Add child-friendly illustrated museum origin story from the uploaded HTML and verify bilingual/mobile reading.
