@@ -21,6 +21,17 @@ import educationPhotoFour from '@/assets/education/gallery-04.asset.json';
 import educationIntroductionAudio from '@/assets/audio/education-introduction.mp3.asset.json';
 import educationPlan from '@/assets/education/official-plan.asset.json';
 import educationPlanDetail from '@/assets/education/plan-detail.asset.json';
+import educationExhibitOne from '@/assets/education/exhibit-01.webp.asset.json';
+import educationExhibitTwo from '@/assets/education/exhibit-02.webp.asset.json';
+import educationExhibitThree from '@/assets/education/exhibit-03.webp.asset.json';
+import educationExhibitFour from '@/assets/education/exhibit-04.webp.asset.json';
+import educationExhibitFive from '@/assets/education/exhibit-05.webp.asset.json';
+import educationExhibitSix from '@/assets/education/exhibit-06.webp.asset.json';
+import educationExhibitSeven from '@/assets/education/exhibit-07.webp.asset.json';
+import educationExhibitEight from '@/assets/education/exhibit-08.webp.asset.json';
+import educationExhibitNine from '@/assets/education/exhibit-09.webp.asset.json';
+import educationExhibitTen from '@/assets/education/exhibit-10.webp.asset.json';
+import educationExhibitEleven from '@/assets/education/exhibit-11.webp.asset.json';
 import { collectionImages } from './collectionImages';
 export const buildingPreview = { image:buildingReference.url, alt:{ko:'사용자가 제공한 박물관 건물 구조 도면',en:'Museum building drawing supplied by the user'} };
 export const facilitySource = 'https://www.bcmuseum.or.kr/ko/pages/facility';
@@ -172,7 +183,14 @@ const educationExhibitDescriptions:Record<string,L10n> = {
     "en": "This space recreates an elementary-school classroom from the past.\n\nThe exhibit features worn wooden desks and chairs, a blackboard, a faded Korean national flag, and a stove in the center of the classroom with lunch boxes placed on top.\n\nA school bell and sheet music also offer a glimpse of the classroom atmosphere in earlier times."
   }
 };
-export const educationExhibits:EducationExhibit[] = (educationSpot?.artifacts ?? []).map((a,i)=>{const anchor=educationPlanAnchors[i];return {id:a.id,titleKo:a.name.ko,titleEn:a.name.en,descriptionKo:educationExhibitDescriptions[a.id]?.ko??'',descriptionEn:educationExhibitDescriptions[a.id]?.en??'',images:[],collectionItems:[],displayOrder:i+1,officialSource:educationGallery.source,position:anchor?{x:((anchor[0]??220)-220)/480*100,y:((anchor[1]??60)-60)/270*100}:null};});
+// Uploaded collage panels follow the user's 1–11 exhibit numbering; badges are removed from the media.
+const educationExhibitPhotos:Record<string,string> = {
+ edu_1:educationExhibitOne.url, edu_2:educationExhibitTwo.url, edu_3:educationExhibitThree.url,
+ edu_4:educationExhibitFour.url, edu_5:educationExhibitFive.url, edu_6:educationExhibitSix.url,
+ edu_7:educationExhibitSeven.url, edu_8:educationExhibitEight.url, edu_9:educationExhibitNine.url,
+ edu_10:educationExhibitTen.url, edu_11:educationExhibitEleven.url,
+};
+export const educationExhibits:EducationExhibit[] = (educationSpot?.artifacts ?? []).map((a,i)=>{const anchor=educationPlanAnchors[i];const photo=educationExhibitPhotos[a.id];return {id:a.id,titleKo:a.name.ko,titleEn:a.name.en,descriptionKo:educationExhibitDescriptions[a.id]?.ko??'',descriptionEn:educationExhibitDescriptions[a.id]?.en??'',images:photo?[photo]:[],collectionItems:[],displayOrder:i+1,officialSource:educationGallery.source,position:anchor?{x:((anchor[0]??220)-220)/480*100,y:((anchor[1]??60)-60)/270*100}:null};});
 const educationObjectFacts:Record<number, {year:string;material:L10n; background:L10n;donation:L10n}> = {
  1751:{year:'1899',material:{ko:'지류',en:'Paper'},background:{ko:'전통적인 지리지에서 학생 교육을 위한 근대 지리 교과서로 전환되는 과정을 보여줍니다. 국한문 혼용체로 서술되었으며, 학부편집국이 간행한 대한전도가 수록되어 있습니다.',en:'It shows the transition from traditional geographical records to modern geography textbooks for students. Written in mixed Korean and Chinese characters, it includes the Daehan Jeondo map issued by the Ministry of Education’s editorial bureau.'},donation:{ko:'민경남 · 2003년 4월 29일 기증',en:'Donated by Min Gyeong-nam on 29 April 2003'}},
  1753:{year:'1949',material:{ko:'지류',en:'Paper'},background:{ko:'1946년부터 제1차 교육과정이 제정·공포되기 전인 1954년까지는 교수요목기입니다. 이 책은 당시 국내 학자와 교육자가 저술한 중등 교과서 중 하나입니다.',en:'The syllabus period lasted from 1946 until the first national curriculum was established and promulgated in 1954. This is one of the secondary-school textbooks written by Korean scholars and educators during that period.'},donation:{ko:'민경남 · 2003년 부천시에 일괄 기증',en:'Part of Min Gyeong-nam’s collection donated to Bucheon in 2003'}},
