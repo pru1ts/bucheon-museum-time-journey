@@ -606,3 +606,9 @@ main[data-spot=porcelain]::before,main[data-spot=porcelain]::after { display:non
 /* Numbered exhibit titles: smaller type */
 .education-exhibit-title { font-size:26px !important; line-height:1.3; }
 @media (max-width:767px) { .education-exhibit-title { font-size:22px !important; } }
+
+/* Exhibit descriptions: readable paragraphs below compact numbered titles. */
+.education-exhibit-description { display:grid; gap:16px; }
+.education-view .education-exhibit-description p { font-size:18px; line-height:1.8; }
+.education-view[data-text=large] .education-exhibit-description p { font-size:22px; }
+.education-view[data-text=large] .education-exhibit-title { font-size:26px !important; }

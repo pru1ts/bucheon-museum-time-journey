@@ -43,3 +43,5 @@ use the editor.
 - Education favorites use a versioned storage adapter and hydration-time browser reads, with synchronized updates and graceful storage failures, to support login-free persistence without a backend.
 - Education plan hotspots use pixel anchors from the official source image with a scrollable touch-sized overlay, so numbered links preserve supplied spatial placement on small screens.
 - Education introduction audio stays local to a mounted player with native playback controls and cleanup on leaving, so it does not continue over exhibit browsing.
+
+- Education exhibit descriptions are bilingual entries keyed by exhibit ID in museum.ts and rendered as separate paragraphs; this preserves supplied paragraph structure without mixing content into views.

@@ -125,7 +125,54 @@ export const educationGallery = {
  source:'https://www.bcmuseum.or.kr/ko/pages/exhi_permanent',
 };
 export const educationPlanAnchors = [[656,179],[603,109],[537,109],[401,138],[503,180],[554,206],[632,246],[634,286],[505,280],[305,252],[307,139]];
-export const educationExhibits:EducationExhibit[] = (educationSpot?.artifacts ?? []).map((a,i)=>{const anchor=educationPlanAnchors[i];return {id:a.id,titleKo:a.name.ko,titleEn:a.name.en,descriptionKo:'',descriptionEn:'',images:[],collectionItems:[],displayOrder:i+1,officialSource:educationGallery.source,position:anchor?{x:((anchor[0]??220)-220)/480*100,y:((anchor[1]??60)-60)/270*100}:null};});
+// Detailed descriptions supplied in the uploaded education exhibit document.
+const educationExhibitDescriptions:Record<string,L10n> = {
+  "edu_1": {
+    "ko": "우리나라의 교육은 삼국시대부터 발전해 왔습니다. 고구려에는 태학, 신라에는 국학이 설립되었으며, 고려시대에는 국자감과 향교 등의 교육기관이 운영되었습니다.\n\n조선시대에는 성균관, 향교, 서원, 서당 등을 중심으로 교육이 이루어졌습니다. 전시에서는 《동몽선습》, 《소학》, 《대학》, 《중용》 등의 전통 교재와 과거시험 답안지, 김홍도의 풍속화 〈서당〉 등을 살펴볼 수 있습니다.",
+    "en": "Education in Korea has developed since the Three Kingdoms period. Taehak was established in Goguryeo and Gukhak in Silla. During the Goryeo period, educational institutions such as Gukjagam and hyanggyo operated.\n\nDuring the Joseon period, education centered on Seonggyungwan, hyanggyo, seowon and seodang. The exhibit includes traditional textbooks such as Dongmong Seonseup, Sohak, Daehak and Jungyong, civil service examination answer sheets, and Kim Hong-do’s genre painting Seodang (Village School)."
+  },
+  "edu_2": {
+    "ko": "개항 이후 우리나라에는 새로운 교육제도와 근대식 학교가 등장했습니다. 원산학사와 육영공원 등의 학교가 설립되었으며, 국어와 외국어, 역사, 지리, 수학, 과학 등 다양한 과목을 가르쳤습니다.\n\n일제강점기에는 조선교육령이 시행되면서 우리나라의 교육제도와 학교생활에도 큰 변화가 일어났습니다. 전시에서는 《동국사략》, 《대한신지지》, 《보통학교 학도용 조선어독본》 등의 교과서와 일제강점기의 교육 관련 자료를 확인할 수 있습니다.",
+    "en": "After Korea opened its ports, new education systems and modern schools appeared. Schools such as Wonsan Haksa and Yugeong Gongwon were established, teaching Korean, foreign languages, history, geography, mathematics, science and other subjects.\n\nDuring the Japanese occupation, the Joseon Education Ordinances brought major changes to Korea’s education system and school life. The exhibit includes textbooks such as Dongguk Saryak, Daehan Sinjiji and the Korean Language Reader for Common School Students, along with education-related materials from this period."
+  },
+  "edu_3": {
+    "ko": "1945년 광복 이후 우리나라는 새로운 교육제도를 마련하기 시작했습니다. 그러나 1950년 한국전쟁이 발발하면서 학교와 교육시설은 큰 어려움을 겪었습니다.\n\n전쟁 중에는 천막과 노천교실, 임시 교실 등에서 수업이 이루어졌으며, 학생들에게 임시교과서가 보급되기도 했습니다. 전시에서는 전쟁 당시의 학교생활을 담은 사진과 1952년 발행된 전시 학생증, 임시교과서 등을 살펴볼 수 있습니다.",
+    "en": "After liberation in 1945, Korea began developing a new education system. However, the outbreak of the Korean War in 1950 caused great hardship for schools and educational facilities.\n\nDuring the war, lessons took place in tents, open-air classrooms and temporary classrooms, and emergency textbooks were distributed to students. The exhibit includes photographs of school life during the war, a wartime student identification card issued in 1952, and emergency textbooks."
+  },
+  "edu_4": {
+    "ko": "문방구는 과거 학생들이 학용품을 구입하던 익숙한 공간이었습니다.\n\n전시에서는 옛날 문방구의 모습을 재현한 공간을 만나볼 수 있습니다. 과거 학생들이 이용했던 문방구의 진열과 학용품을 통해 당시의 학교생활과 일상적인 모습을 살펴볼 수 있습니다.",
+    "en": "Stationery shops were familiar places where students bought their school supplies.\n\nThe exhibit recreates an old stationery shop. Its displays and school supplies offer a glimpse of students’ school life and everyday experiences in the past."
+  },
+  "edu_5": {
+    "ko": "시대가 변화하면서 학생들이 공부하는 공간과 학습환경도 달라졌습니다.\n\n1970년대 공부방에는 앉은뱅이책상과 사과 궤짝, 등잔불이 등장합니다. 1980년대에는 스탠드 조명과 벽지, 장판이 있는 공부방으로 변화했으며, 1990년대에는 침대와 책상, 연예인 포스터 등이 있는 개인적인 공부 공간이 나타납니다.\n\n시대별 공부방을 비교하며 당시 학생들의 생활환경을 살펴볼 수 있습니다.",
+    "en": "Students’ study spaces and learning environments changed over time.\n\nStudy rooms from the 1970s feature low desks, apple crates and oil lamps. In the 1980s, rooms changed to include desk lamps, wallpaper and floor coverings. By the 1990s, beds, desks and celebrity posters appeared in more personal study spaces.\n\nComparing these study rooms offers a glimpse of students’ living environments in each era."
+  },
+  "edu_6": {
+    "ko": "우리나라의 교육과정은 1954년 제1차 교육과정을 시작으로 여러 차례 개정되어 왔습니다.\n\n전시에서는 제1차부터 제7차 교육과정에 이르기까지 시대별 교과서의 변천사를 살펴볼 수 있습니다. 국어, 수학, 사회, 과학 등 다양한 과목의 교과서를 통해 시대에 따라 달라진 교육 내용과 교과서의 모습을 확인할 수 있습니다.",
+    "en": "Korea’s national curriculum has been revised several times since the first curriculum was introduced in 1954.\n\nThe exhibit traces changes in textbooks from the first through the seventh national curricula. Textbooks for Korean, mathematics, social studies, science and other subjects show how educational content and textbook design changed over time."
+  },
+  "edu_7": {
+    "ko": "부천의 교육은 지역의 성장과 함께 발전해 왔습니다.\n\n1924년 소사북보통학교(현 부천북초등학교), 1932년 오정공립보통학교(현 오정초등학교), 1949년 약대공립국민학교(현 약대초등학교) 등이 설립되었습니다.\n\n전시에서는 부천 지역 학교의 설립과 발전 과정, 학교 교지와 지역 관련 교과서 등을 살펴볼 수 있습니다. 또한 부천교육 발전에 기여한 몽당 한항길 선생과 신성우 신부에 관한 자료도 소개하고 있습니다.",
+    "en": "Education in Bucheon developed alongside the growth of the region.\n\nSchools established here include Sosa Buk Common School in 1924 (now Bucheon Buk Elementary School), Ojeong Public Common School in 1932 (now Ojeong Elementary School), and Yakdae Public Elementary School in 1949 (now Yakdae Elementary School).\n\nThe exhibit explores the founding and development of local schools through school magazines and textbooks related to the region. It also introduces materials about Han Hang-gil, known by the pen name Mongdang, and Father Sin Seong-u, who contributed to the development of education in Bucheon."
+  },
+  "edu_8": {
+    "ko": "성적표와 상장, 졸업장은 과거 학생들의 학교생활과 학업 기록을 보여주는 자료입니다.\n\n전시에서는 1942년 소사북공립국민학교 성적표와 1949년 성적통지표, 1950년 개근상장, 1957년 소사중학교 졸업장 등을 살펴볼 수 있습니다.\n\n또한 1966년 부천군 계수국민학교와 1971년 오정중학교 등의 졸업앨범을 통해 당시의 학교생활과 졸업 문화를 확인할 수 있습니다.",
+    "en": "Report cards, award certificates and diplomas record students’ school life and academic achievements in the past.\n\nThe exhibit includes a 1942 report card from Sosa Buk Public Elementary School, a 1949 report card, a 1950 perfect attendance award, and a 1957 diploma from Sosa Middle School.\n\nGraduation albums from schools such as Gyesu Elementary School in Bucheon County in 1966 and Ojeong Middle School in 1971 also offer a glimpse of school life and graduation traditions at the time."
+  },
+  "edu_9": {
+    "ko": "과거 학생들이 착용했던 교복을 경험할 수 있는 체험 공간입니다.\n\n전시에서는 약 50년 전 중학생들이 입었던 교복을 소개하고 있으며, 교복 입어보기 가상체험을 통해 과거의 교복 스타일을 경험할 수 있습니다.",
+    "en": "This hands-on space lets visitors experience school uniforms worn by students in the past.\n\nThe exhibit introduces uniforms worn by middle-school students about 50 years ago. A virtual uniform try-on experience allows visitors to explore these past styles."
+  },
+  "edu_10": {
+    "ko": "교육전시실의 열 번째 전시 코너입니다.\n\n현재 확인 가능한 공식 홈페이지와 공개된 현장 자료에서는 이 코너의 구체적인 전시물 및 체험 방식에 대한 상세 설명을 확인하지 못했습니다.",
+    "en": "This is the tenth exhibit corner in the Education Gallery.\n\nDetailed information about its specific exhibits and activities could not be confirmed from the currently available official website and publicly shared on-site materials."
+  },
+  "edu_11": {
+    "ko": "과거 국민학교 교실의 모습을 재현한 공간입니다.\n\n전시에서는 낡은 나무 책상과 걸상, 칠판, 빛바랜 태극기, 교실 중앙의 난로와 그 위에 올려놓은 도시락 등을 만나볼 수 있습니다.\n\n또한 학교 종과 악보 등을 통해 과거의 교실 풍경을 살펴볼 수 있습니다.",
+    "en": "This space recreates an elementary-school classroom from the past.\n\nThe exhibit features worn wooden desks and chairs, a blackboard, a faded Korean national flag, and a stove in the center of the classroom with lunch boxes placed on top.\n\nA school bell and sheet music also offer a glimpse of the classroom atmosphere in earlier times."
+  }
+};
+export const educationExhibits:EducationExhibit[] = (educationSpot?.artifacts ?? []).map((a,i)=>{const anchor=educationPlanAnchors[i];return {id:a.id,titleKo:a.name.ko,titleEn:a.name.en,descriptionKo:educationExhibitDescriptions[a.id]?.ko??'',descriptionEn:educationExhibitDescriptions[a.id]?.en??'',images:[],collectionItems:[],displayOrder:i+1,officialSource:educationGallery.source,position:anchor?{x:((anchor[0]??220)-220)/480*100,y:((anchor[1]??60)-60)/270*100}:null};});
 const educationObjectFacts:Record<number, {year:string;material:L10n; background:L10n;donation:L10n}> = {
  1751:{year:'1899',material:{ko:'지류',en:'Paper'},background:{ko:'전통적인 지리지에서 학생 교육을 위한 근대 지리 교과서로 전환되는 과정을 보여줍니다. 국한문 혼용체로 서술되었으며, 학부편집국이 간행한 대한전도가 수록되어 있습니다.',en:'It shows the transition from traditional geographical records to modern geography textbooks for students. Written in mixed Korean and Chinese characters, it includes the Daehan Jeondo map issued by the Ministry of Education’s editorial bureau.'},donation:{ko:'민경남 · 2003년 4월 29일 기증',en:'Donated by Min Gyeong-nam on 29 April 2003'}},
  1753:{year:'1949',material:{ko:'지류',en:'Paper'},background:{ko:'1946년부터 제1차 교육과정이 제정·공포되기 전인 1954년까지는 교수요목기입니다. 이 책은 당시 국내 학자와 교육자가 저술한 중등 교과서 중 하나입니다.',en:'The syllabus period lasted from 1946 until the first national curriculum was established and promulgated in 1954. This is one of the secondary-school textbooks written by Korean scholars and educators during that period.'},donation:{ko:'민경남 · 2003년 부천시에 일괄 기증',en:'Part of Min Gyeong-nam’s collection donated to Bucheon in 2003'}},
