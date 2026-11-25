@@ -45,7 +45,9 @@ describe('Education exhibit page layout', () => {
   });
 
   it('places the map and exhibit list button below the all exhibit list button', () => {
-    render(<EducationExhibitDetail exhibit={educationExhibits[0]} />);
+    const first = educationExhibits[0];
+    if (!first) throw new Error('no exhibits supplied');
+    render(<EducationExhibitDetail exhibit={first} />);
     const all = screen.getByText('전체 전시 목록');
     const map = screen.getByText('배치도와 전시 목록');
     const position = (node: HTMLElement) =>
