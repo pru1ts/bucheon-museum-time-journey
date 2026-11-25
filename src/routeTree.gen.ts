@@ -14,6 +14,9 @@ import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as QrRouteImport } from './routes/qr'
 import { Route as RideRouteImport } from './routes/ride'
 import { Route as DocentSpotIdRouteImport } from './routes/docent.$spotId'
+import { Route as EducationExploreRouteImport } from './routes/education.explore'
+import { Route as EducationExhibitsExhibitIdRouteImport } from './routes/education.exhibits.$exhibitId'
+import { Route as EducationObjectsObjectIdRouteImport } from './routes/education.objects.$objectId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +43,23 @@ const DocentSpotIdRoute = DocentSpotIdRouteImport.update({
   path: '/docent/$spotId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EducationExploreRoute = EducationExploreRouteImport.update({
+  id: '/education/explore',
+  path: '/education/explore',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EducationExhibitsExhibitIdRoute =
+  EducationExhibitsExhibitIdRouteImport.update({
+    id: '/education/exhibits/$exhibitId',
+    path: '/education/exhibits/$exhibitId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const EducationObjectsObjectIdRoute =
+  EducationObjectsObjectIdRouteImport.update({
+    id: '/education/objects/$objectId',
+    path: '/education/objects/$objectId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +67,9 @@ export interface FileRoutesByFullPath {
   '/qr': typeof QrRoute
   '/ride': typeof RideRoute
   '/docent/$spotId': typeof DocentSpotIdRoute
+  '/education/explore': typeof EducationExploreRoute
+  '/education/exhibits/$exhibitId': typeof EducationExhibitsExhibitIdRoute
+  '/education/objects/$objectId': typeof EducationObjectsObjectIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +77,9 @@ export interface FileRoutesByTo {
   '/qr': typeof QrRoute
   '/ride': typeof RideRoute
   '/docent/$spotId': typeof DocentSpotIdRoute
+  '/education/explore': typeof EducationExploreRoute
+  '/education/exhibits/$exhibitId': typeof EducationExhibitsExhibitIdRoute
+  '/education/objects/$objectId': typeof EducationObjectsObjectIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +88,41 @@ export interface FileRoutesById {
   '/qr': typeof QrRoute
   '/ride': typeof RideRoute
   '/docent/$spotId': typeof DocentSpotIdRoute
+  '/education/explore': typeof EducationExploreRoute
+  '/education/exhibits/$exhibitId': typeof EducationExhibitsExhibitIdRoute
+  '/education/objects/$objectId': typeof EducationObjectsObjectIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/feedback' | '/qr' | '/ride' | '/docent/$spotId'
+  fullPaths:
+    | '/'
+    | '/feedback'
+    | '/qr'
+    | '/ride'
+    | '/docent/$spotId'
+    | '/education/explore'
+    | '/education/exhibits/$exhibitId'
+    | '/education/objects/$objectId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/feedback' | '/qr' | '/ride' | '/docent/$spotId'
-  id: '__root__' | '/' | '/feedback' | '/qr' | '/ride' | '/docent/$spotId'
+  to:
+    | '/'
+    | '/feedback'
+    | '/qr'
+    | '/ride'
+    | '/docent/$spotId'
+    | '/education/explore'
+    | '/education/exhibits/$exhibitId'
+    | '/education/objects/$objectId'
+  id:
+    | '__root__'
+    | '/'
+    | '/feedback'
+    | '/qr'
+    | '/ride'
+    | '/docent/$spotId'
+    | '/education/explore'
+    | '/education/exhibits/$exhibitId'
+    | '/education/objects/$objectId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +131,9 @@ export interface RootRouteChildren {
   QrRoute: typeof QrRoute
   RideRoute: typeof RideRoute
   DocentSpotIdRoute: typeof DocentSpotIdRoute
+  EducationExploreRoute: typeof EducationExploreRoute
+  EducationExhibitsExhibitIdRoute: typeof EducationExhibitsExhibitIdRoute
+  EducationObjectsObjectIdRoute: typeof EducationObjectsObjectIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +173,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocentSpotIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/education/explore': {
+      id: '/education/explore'
+      path: '/education/explore'
+      fullPath: '/education/explore'
+      preLoaderRoute: typeof EducationExploreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/education/exhibits/$exhibitId': {
+      id: '/education/exhibits/$exhibitId'
+      path: '/education/exhibits/$exhibitId'
+      fullPath: '/education/exhibits/$exhibitId'
+      preLoaderRoute: typeof EducationExhibitsExhibitIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/education/objects/$objectId': {
+      id: '/education/objects/$objectId'
+      path: '/education/objects/$objectId'
+      fullPath: '/education/objects/$objectId'
+      preLoaderRoute: typeof EducationObjectsObjectIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +203,9 @@ const rootRouteChildren: RootRouteChildren = {
   QrRoute: QrRoute,
   RideRoute: RideRoute,
   DocentSpotIdRoute: DocentSpotIdRoute,
+  EducationExploreRoute: EducationExploreRoute,
+  EducationExhibitsExhibitIdRoute: EducationExhibitsExhibitIdRoute,
+  EducationObjectsObjectIdRoute: EducationObjectsObjectIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

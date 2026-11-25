@@ -39,3 +39,7 @@ use the editor.
 - Shared visual styling is controlled by semantic tokens and the final theme section in src/styles.css so presentation updates do not alter route or experience logic.
 - BuildingPreview lazily loads its client-mounted R3F wireframe, with an image fallback; annotations use approximate data anchors and a DOM projection layer, avoiding nested React roots inside the canvas.
 - MuseumStory renders inside the existing guide step; bilingual content and ordered media stay in museum.ts, and each opt-in chapter uses one mounted video with the original narration embedded, so picture and voice share a clock and chapter changes stop prior playback.
+- Education uses reusable frontend views and dedicated exhibit/object routes; verified content, media, optional relationships and coordinates remain in museum.ts so missing facts are never inferred by the UI.
+- Education favorites use a versioned storage adapter and hydration-time browser reads, with synchronized updates and graceful storage failures, to support login-free persistence without a backend.
+- Education plan hotspots use pixel anchors from the official source image with a scrollable touch-sized overlay, so numbered links preserve supplied spatial placement on small screens.
+- Education introduction audio stays local to a mounted player with native playback controls and cleanup on leaving, so it does not continue over exhibit browsing.

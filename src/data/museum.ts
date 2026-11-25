@@ -13,6 +13,14 @@ import storyAudioThree from '@/assets/audio/museum-story-3.mp3.asset.json';
 import storyVideoOne from '@/assets/story/video/museum-story-1.mp4.asset.json';
 import storyVideoTwo from '@/assets/story/video/museum-story-2.mp4.asset.json';
 import storyVideoThree from '@/assets/story/video/museum-story-3.mp4.asset.json';
+import educationPhotoOne from '@/assets/education/gallery-01.asset.json';
+import educationPhotoTwo from '@/assets/education/gallery-02.asset.json';
+import educationPhotoThree from '@/assets/education/gallery-03.asset.json';
+import educationPhotoFour from '@/assets/education/gallery-04.asset.json';
+import educationIntroductionAudio from '@/assets/audio/education-introduction.mp3.asset.json';
+import educationPlan from '@/assets/education/official-plan.asset.json';
+import educationPlanDetail from '@/assets/education/plan-detail.asset.json';
+import { collectionImages } from './collectionImages';
 export const buildingPreview = { image:buildingReference.url, alt:{ko:'사용자가 제공한 박물관 건물 구조 도면',en:'Museum building drawing supplied by the user'} };
 export const facilitySource = 'https://www.bcmuseum.or.kr/ko/pages/facility';
 export const facilityDirectory = [
@@ -98,6 +106,32 @@ export const spots: Spot[] = [
  { id:'story',name:{ko:'박물관이 만들어진 이야기',en:'How the Museum Began'},short:{ko:'박물관 이야기',en:'Museum Story'},closed:false,summary:museumStory.summary,lines:{ko:museumStory.chapters.map(c=>c.docent.ko),en:museumStory.chapters.map(c=>c.docent.en)},audio:{available:false,cues:{ko:[],en:[]}},artifacts:[],pin:{x:0,y:0}}
 ];
 export const getSpot = (id: string) => spots.find(s => s.id === id);
+// Pixel anchors follow the official numbered education plan, not measured building coordinates.
+export type EducationExhibit = { id:string; titleKo:string; titleEn:string; descriptionKo:string; descriptionEn:string; images:string[]; collectionItems:number[]; displayOrder:number; officialSource:string; position:null | {x:number;y:number} };
+export type EducationObject = { id:number; nameKo:string; nameEn:string; period:L10n; productionYear:string; dimensions:string; material:L10n; descriptionKo:string; descriptionEn:string; historicalBackground:L10n; donation:L10n; holding:L10n; images:string[]; exhibitionId:string; officialSource:string };
+const educationSpot = getSpot('edu');
+export const educationGallery = {
+ narration:educationIntroductionAudio.url,
+ title:{ko:'교육전시실',en:'Education Gallery'},
+ description:educationSpot?.summary ?? {ko:'',en:''},
+ location:{ko:'통합관 2층 · 교육전시실',en:'Integrated Building · 2F · Education Gallery'},
+ theme:{ko:'서당교육부터 7차 교육과정까지, 시대별 교육의 변천',en:'Changes in education, from seodang schooling to the 7th curriculum'},
+ images:[educationPhotoOne.url,educationPhotoTwo.url,educationPhotoThree.url,educationPhotoFour.url],
+ planImage:educationPlan.url,
+ planDetail:educationPlanDetail.url,
+ planLabel:{ko:'교육전시실 공식 배치도',en:'Official Education Gallery floor plan'},
+ planNotice:{ko:'교육전시실 · 통합관 2층',en:'Education Gallery · Integrated Building · 2F'},
+ source:'https://www.bcmuseum.or.kr/ko/pages/exhi_permanent',
+};
+export const educationPlanAnchors = [[656,179],[603,109],[537,109],[401,138],[503,180],[554,206],[632,246],[634,286],[505,280],[305,252],[307,139]];
+export const educationExhibits:EducationExhibit[] = (educationSpot?.artifacts ?? []).map((a,i)=>{const anchor=educationPlanAnchors[i];return {id:a.id,titleKo:a.name.ko,titleEn:a.name.en,descriptionKo:'',descriptionEn:'',images:[],collectionItems:[],displayOrder:i+1,officialSource:educationGallery.source,position:anchor?{x:((anchor[0]??220)-220)/480*100,y:((anchor[1]??60)-60)/270*100}:null};});
+const educationObjectFacts:Record<number, {year:string;material:L10n; background:L10n;donation:L10n}> = {
+ 1751:{year:'1899',material:{ko:'지류',en:'Paper'},background:{ko:'전통적인 지리지에서 학생 교육을 위한 근대 지리 교과서로 전환되는 과정을 보여줍니다. 국한문 혼용체로 서술되었으며, 학부편집국이 간행한 대한전도가 수록되어 있습니다.',en:'It shows the transition from traditional geographical records to modern geography textbooks for students. Written in mixed Korean and Chinese characters, it includes the Daehan Jeondo map issued by the Ministry of Education’s editorial bureau.'},donation:{ko:'민경남 · 2003년 4월 29일 기증',en:'Donated by Min Gyeong-nam on 29 April 2003'}},
+ 1753:{year:'1949',material:{ko:'지류',en:'Paper'},background:{ko:'1946년부터 제1차 교육과정이 제정·공포되기 전인 1954년까지는 교수요목기입니다. 이 책은 당시 국내 학자와 교육자가 저술한 중등 교과서 중 하나입니다.',en:'The syllabus period lasted from 1946 until the first national curriculum was established and promulgated in 1954. This is one of the secondary-school textbooks written by Korean scholars and educators during that period.'},donation:{ko:'민경남 · 2003년 부천시에 일괄 기증',en:'Part of Min Gyeong-nam’s collection donated to Bucheon in 2003'}},
+};
+export const educationObjects:EducationObject[] = (educationSpot?.highlights ?? []).map(h=>{const f=educationObjectFacts[h.id];return {id:h.id,nameKo:h.name.ko,nameEn:h.name.en,period:h.era,productionYear:f?.year??'',dimensions:h.size,material:f?.material??{ko:'',en:''},descriptionKo:h.desc.ko,descriptionEn:h.desc.en,historicalBackground:f?.background??{ko:'',en:''},donation:f?.donation??{ko:'',en:''},holding:museum.name,images:collectionImages[h.id]?[collectionImages[h.id]??'']:[],exhibitionId:'',officialSource:collectionUrl(h.id)};});
+export const getEducationExhibit=(id:string)=>educationExhibits.find(e=>e.id===id);
+export const getEducationObject=(id:string|number)=>educationObjects.find(o=>String(o.id)===String(id));
 export const audioPath = (id: string, lang: Lang) => `/audio/${id}_${lang}.mp3`;
 export const IDLE_SECONDS = 60;
 export const IDLE_COUNTDOWN_SECONDS = 10;

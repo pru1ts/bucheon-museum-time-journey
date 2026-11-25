@@ -1,4 +1,8 @@
 # Tasks
+- [x] Add the newly uploaded education introduction narration and verify playback.
+- [x] Use the newly supplied education floor plan and connect its verified numbered locations to exhibit details.
+- [x] Expand education gallery with connected exhibits, object details, search, local favorites and accessible photo controls; preserve other guides.
+- [x] Verify official media and positions; keep unverified fields empty and validate education flows.
 - [x] Connect uploaded viewing-stone narration with synchronized bilingual captions and verify playback.
 - [x] Animate all three museum story pictures, combine each with its original narration, and connect and verify story playback.
 - [x] Connect the three uploaded story recordings to opt-in narration and verify chapter switching and playback cleanup.
