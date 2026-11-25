@@ -594,3 +594,11 @@ main[data-spot=porcelain]::before,main[data-spot=porcelain]::after { display:non
 @keyframes gallery-slide-in { from { opacity:0;transform:scale(1.04); } to { opacity:1;transform:none; } }
 @media (max-width:767px) { .gallery-slides figure { aspect-ratio:4/3; } }
 @media (prefers-reduced-motion:reduce) { .gallery-slides img { animation:none; } }
+
+/* Exhibit corner buttons: compact size and type */
+.education-exhibit-link { min-height:56px; gap:10px; padding:8px 12px; font-size:16px; }
+.education-exhibit-link .spot-badge { width:32px; height:32px; font-size:14px; }
+.education-exhibit-link .min-w-0 { font-size:16px; line-height:1.35; }
+.education-exhibit-link .min-w-0 > span:last-child { font-size:13px; }
+.education-exhibit-link svg:last-child { width:18px; height:18px; }
+@media (max-width:767px) { .education-exhibit-link { padding:8px 10px; } }
