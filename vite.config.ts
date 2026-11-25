@@ -15,4 +15,15 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Local-only: Lovable Cloud assets live behind /__l5e and are not in the GitHub clone.
+  vite: {
+    server: {
+      proxy: {
+        "/__l5e": {
+          target: "https://bucheon-museum-time-journey.lovable.app",
+          changeOrigin: true,
+        },
+      },
+    },
+  },
 });
