@@ -15,14 +15,15 @@ describe('Docent start screen', () => {
     for (const s of spots) expect(screen.getAllByText(s.name.ko).length).toBeGreaterThan(0);
   });
 
-  it('marks only one gallery as the current location', () => {
+  it('shows no current-location badge', () => {
     render(<DocentStart here={spots[0]!} onStart={vi.fn()} onPick={vi.fn()} />);
-    expect(screen.getAllByText('현재 위치')).toHaveLength(1);
+    expect(screen.queryByText('현재 위치')).toBeNull();
   });
 
-  it('marks the first gallery as current when the visit starts there', () => {
+  it('numbers galleries in order', () => {
     render(<DocentStart here={spots[0]!} onStart={vi.fn()} onPick={vi.fn()} />);
-    expect(screen.getByText('현재 위치').closest('button')).toHaveTextContent(spots[0]!.name.ko);
+    expect(screen.getAllByText('01').map(e => e.closest('button')).find(b => b?.dataset['spot'])!).toHaveTextContent(spots[0]!.name.ko);
+    expect(screen.getAllByText('06').map(e => e.closest('button')).find(b => b?.dataset['spot'])!).toHaveTextContent(spots[5]!.name.ko);
   });
 
   it('starts the gallery the visitor taps', () => {

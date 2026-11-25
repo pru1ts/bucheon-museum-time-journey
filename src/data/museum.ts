@@ -150,3 +150,6 @@ export function directionLines(here: Spot, target: Spot, lang: Lang): string[] {
  lines.push(lang === 'ko' ? `${target.name.ko}으로 이동하세요.` : `Go to the ${target.name.en}.`);
  return lines;
 }
+// Official representative photos from bcmuseum.or.kr (exhi_permanent; story uses intro?tab=tab1 building image).
+const BCM_IMG='https://www.bcmuseum.or.kr/common/images/person/bg/';
+export const spotPhotos: Record<SpotId,string> = { hall:BCM_IMG+'exhibition/bg_1_3_03.jpg', edu:BCM_IMG+'exhibition/bg_1_5_01.jpg', onggi:BCM_IMG+'exhibition/bg_1_1_01_new.jpg', stone:BCM_IMG+'exhibition/bg_1_6_01.jpg', porcelain:BCM_IMG+'exhibition/bg_1_4_01.jpg', story:BCM_IMG+'bg_intro_img1_1.png' };
