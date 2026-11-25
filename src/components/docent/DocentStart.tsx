@@ -10,7 +10,7 @@ export function DocentStart({ here, onStart, onPick }: { here: Spot; onStart: ()
   return (
     <section className="split-layout">
       <div>
-        <div className="mx-auto w-full max-w-md"><GallerySlides /></div>
+        <div className="w-full"><GallerySlides /></div>
         <p className="mt-4 text-lg text-muted-foreground">{tt('아래 전시실을 누르면 그 전시실 해설이 바로 시작돼요.', 'Tap a gallery below to start its guide right away.')}</p>
       </div>
       <div className="explanation-panel">

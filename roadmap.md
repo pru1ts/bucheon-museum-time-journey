@@ -1,4 +1,6 @@
 # Tasks
+- [x] Generate a story-content illustration for the 'museum origin story' slideshow slide and verify it shows.
+- [x] Enlarge the QR docent photo slideshow and make it auto-advance with a pause control.
 - [x] Add the newly uploaded education introduction narration and verify playback.
 - [x] Use the newly supplied education floor plan and connect its verified numbered locations to exhibit details.
 - [x] Expand education gallery with connected exhibits, object details, search, local favorites and accessible photo controls; preserve other guides.

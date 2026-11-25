@@ -7,6 +7,7 @@ import buildingReference from '@/assets/building/museum-annotated.png.asset.json
 import storyDonation from '@/assets/story/donation.png.asset.json';
 import storyKiln from '@/assets/story/kiln.png.asset.json';
 import storyTogether from '@/assets/story/together.png.asset.json';
+import storySlide from '@/assets/story/slide.png.asset.json';
 import storyAudioOne from '@/assets/audio/museum-story-1.mp3.asset.json';
 import storyAudioTwo from '@/assets/audio/museum-story-2.mp3.asset.json';
 import storyAudioThree from '@/assets/audio/museum-story-3.mp3.asset.json';
@@ -152,4 +153,4 @@ export function directionLines(here: Spot, target: Spot, lang: Lang): string[] {
 }
 // Official representative photos from bcmuseum.or.kr (exhi_permanent; story uses intro?tab=tab1 building image).
 const BCM_IMG='https://www.bcmuseum.or.kr/common/images/person/bg/';
-export const spotPhotos: Record<SpotId,string> = { hall:BCM_IMG+'exhibition/bg_1_3_03.jpg', edu:BCM_IMG+'exhibition/bg_1_5_01.jpg', onggi:BCM_IMG+'exhibition/bg_1_1_01_new.jpg', stone:BCM_IMG+'exhibition/bg_1_6_01.jpg', porcelain:BCM_IMG+'exhibition/bg_1_4_01.jpg', story:BCM_IMG+'bg_intro_img1_1.png' };
+export const spotPhotos: Record<SpotId,string> = { hall:BCM_IMG+'exhibition/bg_1_3_03.jpg', edu:BCM_IMG+'exhibition/bg_1_5_01.jpg', onggi:BCM_IMG+'exhibition/bg_1_1_01_new.jpg', stone:BCM_IMG+'exhibition/bg_1_6_01.jpg', porcelain:BCM_IMG+'exhibition/bg_1_4_01.jpg', story:storySlide.url };
