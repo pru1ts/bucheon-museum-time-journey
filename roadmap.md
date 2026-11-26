@@ -1,4 +1,6 @@
 # Tasks
+- [ ] Extend education gallery browsing, search, favorites, object details, photo controls and narration to onggi; verify both galleries.
+- [ ] Connect supplied onggi corner photos, detailed descriptions and numbered floor plan (waiting for user materials).
 - [x] Split the supplied education collage into 11 images, remove numbered badges, connect each matching exhibit and verify display.
 - [x] Remove the top 'All exhibits' button, drop official exhibit links from education pages, and shrink exhibit corner buttons.
 - [x] Generate a story-content illustration for the 'museum origin story' slideshow slide and verify it shows.

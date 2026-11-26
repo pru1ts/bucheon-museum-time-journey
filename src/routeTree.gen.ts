@@ -15,8 +15,11 @@ import { Route as QrRouteImport } from './routes/qr'
 import { Route as RideRouteImport } from './routes/ride'
 import { Route as DocentSpotIdRouteImport } from './routes/docent.$spotId'
 import { Route as EducationExploreRouteImport } from './routes/education.explore'
+import { Route as OnggiExploreRouteImport } from './routes/onggi.explore'
 import { Route as EducationExhibitsExhibitIdRouteImport } from './routes/education.exhibits.$exhibitId'
 import { Route as EducationObjectsObjectIdRouteImport } from './routes/education.objects.$objectId'
+import { Route as OnggiExhibitsExhibitIdRouteImport } from './routes/onggi.exhibits.$exhibitId'
+import { Route as OnggiObjectsObjectIdRouteImport } from './routes/onggi.objects.$objectId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -48,6 +51,11 @@ const EducationExploreRoute = EducationExploreRouteImport.update({
   path: '/education/explore',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OnggiExploreRoute = OnggiExploreRouteImport.update({
+  id: '/onggi/explore',
+  path: '/onggi/explore',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EducationExhibitsExhibitIdRoute =
   EducationExhibitsExhibitIdRouteImport.update({
     id: '/education/exhibits/$exhibitId',
@@ -60,6 +68,16 @@ const EducationObjectsObjectIdRoute =
     path: '/education/objects/$objectId',
     getParentRoute: () => rootRouteImport,
   } as any)
+const OnggiExhibitsExhibitIdRoute = OnggiExhibitsExhibitIdRouteImport.update({
+  id: '/onggi/exhibits/$exhibitId',
+  path: '/onggi/exhibits/$exhibitId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnggiObjectsObjectIdRoute = OnggiObjectsObjectIdRouteImport.update({
+  id: '/onggi/objects/$objectId',
+  path: '/onggi/objects/$objectId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -68,8 +86,11 @@ export interface FileRoutesByFullPath {
   '/ride': typeof RideRoute
   '/docent/$spotId': typeof DocentSpotIdRoute
   '/education/explore': typeof EducationExploreRoute
+  '/onggi/explore': typeof OnggiExploreRoute
   '/education/exhibits/$exhibitId': typeof EducationExhibitsExhibitIdRoute
   '/education/objects/$objectId': typeof EducationObjectsObjectIdRoute
+  '/onggi/exhibits/$exhibitId': typeof OnggiExhibitsExhibitIdRoute
+  '/onggi/objects/$objectId': typeof OnggiObjectsObjectIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,8 +99,11 @@ export interface FileRoutesByTo {
   '/ride': typeof RideRoute
   '/docent/$spotId': typeof DocentSpotIdRoute
   '/education/explore': typeof EducationExploreRoute
+  '/onggi/explore': typeof OnggiExploreRoute
   '/education/exhibits/$exhibitId': typeof EducationExhibitsExhibitIdRoute
   '/education/objects/$objectId': typeof EducationObjectsObjectIdRoute
+  '/onggi/exhibits/$exhibitId': typeof OnggiExhibitsExhibitIdRoute
+  '/onggi/objects/$objectId': typeof OnggiObjectsObjectIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,8 +113,11 @@ export interface FileRoutesById {
   '/ride': typeof RideRoute
   '/docent/$spotId': typeof DocentSpotIdRoute
   '/education/explore': typeof EducationExploreRoute
+  '/onggi/explore': typeof OnggiExploreRoute
   '/education/exhibits/$exhibitId': typeof EducationExhibitsExhibitIdRoute
   '/education/objects/$objectId': typeof EducationObjectsObjectIdRoute
+  '/onggi/exhibits/$exhibitId': typeof OnggiExhibitsExhibitIdRoute
+  '/onggi/objects/$objectId': typeof OnggiObjectsObjectIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,8 +128,11 @@ export interface FileRouteTypes {
     | '/ride'
     | '/docent/$spotId'
     | '/education/explore'
+    | '/onggi/explore'
     | '/education/exhibits/$exhibitId'
     | '/education/objects/$objectId'
+    | '/onggi/exhibits/$exhibitId'
+    | '/onggi/objects/$objectId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,8 +141,11 @@ export interface FileRouteTypes {
     | '/ride'
     | '/docent/$spotId'
     | '/education/explore'
+    | '/onggi/explore'
     | '/education/exhibits/$exhibitId'
     | '/education/objects/$objectId'
+    | '/onggi/exhibits/$exhibitId'
+    | '/onggi/objects/$objectId'
   id:
     | '__root__'
     | '/'
@@ -121,8 +154,11 @@ export interface FileRouteTypes {
     | '/ride'
     | '/docent/$spotId'
     | '/education/explore'
+    | '/onggi/explore'
     | '/education/exhibits/$exhibitId'
     | '/education/objects/$objectId'
+    | '/onggi/exhibits/$exhibitId'
+    | '/onggi/objects/$objectId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -132,8 +168,11 @@ export interface RootRouteChildren {
   RideRoute: typeof RideRoute
   DocentSpotIdRoute: typeof DocentSpotIdRoute
   EducationExploreRoute: typeof EducationExploreRoute
+  OnggiExploreRoute: typeof OnggiExploreRoute
   EducationExhibitsExhibitIdRoute: typeof EducationExhibitsExhibitIdRoute
   EducationObjectsObjectIdRoute: typeof EducationObjectsObjectIdRoute
+  OnggiExhibitsExhibitIdRoute: typeof OnggiExhibitsExhibitIdRoute
+  OnggiObjectsObjectIdRoute: typeof OnggiObjectsObjectIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -180,6 +219,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EducationExploreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/onggi/explore': {
+      id: '/onggi/explore'
+      path: '/onggi/explore'
+      fullPath: '/onggi/explore'
+      preLoaderRoute: typeof OnggiExploreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/education/exhibits/$exhibitId': {
       id: '/education/exhibits/$exhibitId'
       path: '/education/exhibits/$exhibitId'
@@ -194,6 +240,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EducationObjectsObjectIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/onggi/exhibits/$exhibitId': {
+      id: '/onggi/exhibits/$exhibitId'
+      path: '/onggi/exhibits/$exhibitId'
+      fullPath: '/onggi/exhibits/$exhibitId'
+      preLoaderRoute: typeof OnggiExhibitsExhibitIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onggi/objects/$objectId': {
+      id: '/onggi/objects/$objectId'
+      path: '/onggi/objects/$objectId'
+      fullPath: '/onggi/objects/$objectId'
+      preLoaderRoute: typeof OnggiObjectsObjectIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -204,8 +264,11 @@ const rootRouteChildren: RootRouteChildren = {
   RideRoute: RideRoute,
   DocentSpotIdRoute: DocentSpotIdRoute,
   EducationExploreRoute: EducationExploreRoute,
+  OnggiExploreRoute: OnggiExploreRoute,
   EducationExhibitsExhibitIdRoute: EducationExhibitsExhibitIdRoute,
   EducationObjectsObjectIdRoute: EducationObjectsObjectIdRoute,
+  OnggiExhibitsExhibitIdRoute: OnggiExhibitsExhibitIdRoute,
+  OnggiObjectsObjectIdRoute: OnggiObjectsObjectIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
