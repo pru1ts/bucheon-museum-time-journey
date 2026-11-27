@@ -7,10 +7,11 @@ describe('Onggi gallery parity',()=>{
   expect(onggiExhibits.map(e=>e.id)).toEqual(['onggi1_1','onggi1_2','onggi1_3','onggi1_4','onggi1_5','onggi2_1','onggi2_2','onggi2_3','onggi2_4']);
   expect(onggiExhibits.map(e=>e.displayOrder)).toEqual([1,2,3,4,5,6,7,8,9]);
  });
- it('keeps missing corner media and coordinates unassigned',()=>{
-  expect(onggiExhibits.every(e=>e.images.length===0&&e.position===null&&e.collectionItems.length===0)).toBe(true);
-  expect(onggiGallery.planDetail).toBe('');
- });
+  it('places corners on the official room plans and marks shared photos as reference',()=>{
+   expect(onggiExhibits.map(e=>e.plan)).toEqual([0,0,0,0,0,1,1,1,1]);
+   expect(onggiExhibits.every(e=>e.position!==null&&e.referenceImages&&e.images.length===4)).toBe(true);
+   expect(onggiGallery.plans.map(p=>p.vr)).toEqual(['https://my.matterport.com/show/?m=ckQy8JMv3Xj','https://my.matterport.com/show/?m=TxszNY2dSqx']);
+  });
  it('reuses the existing introduction recording',()=>{expect(onggiGallery.narration).toBe(getSpot('onggi')?.audio.src);});
  it('includes the four existing collection photos and no invented publication years',()=>{
   expect(onggiObjects.map(o=>o.id)).toEqual([1118,1121,1754,1115]);
