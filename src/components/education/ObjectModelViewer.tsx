@@ -36,6 +36,19 @@ declare module 'react' {
   }
 }
 
+function canUseModelViewer(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof document !== 'undefined' &&
+    typeof customElements !== 'undefined' &&
+    !import.meta.env.SSR
+  );
+}
+
+/**
+ * Client-only GLB viewer. `@google/model-viewer` is loaded inside useEffect so
+ * SSR never evaluates the browser package (see vite SSR alias stub).
+ */
 export function ObjectModelViewer({ src, poster, alt }: ObjectModelViewerProps) {
   const { tt } = useLang();
   const viewer = useRef<ModelViewerElement | null>(null);
@@ -43,10 +56,24 @@ export function ObjectModelViewer({ src, poster, alt }: ObjectModelViewerProps) 
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
+    if (!canUseModelViewer()) return;
+
     let cancelled = false;
-    void import('@google/model-viewer').then(() => {
-      if (!cancelled) setReady(true);
-    });
+
+    void import('@google/model-viewer')
+      .then(async () => {
+        // customElements registration happens as a side effect of the package.
+        if (cancelled) return;
+        if (!customElements.get('model-viewer')) {
+          // Package registers on import; wait a tick if the define is deferred.
+          await customElements.whenDefined('model-viewer').catch(() => undefined);
+        }
+        if (!cancelled) setReady(true);
+      })
+      .catch((err) => {
+        console.error('[ObjectModelViewer] failed to load @google/model-viewer', err);
+      });
+
     return () => {
       cancelled = true;
     };

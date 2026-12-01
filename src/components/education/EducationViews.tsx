@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useEffect, useState, type ComponentType } from 'react';
 import { Bookmark, ChevronLeft, ChevronRight, Play, Map, Search, LayoutList, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { educationGallery, educationExhibits, educationObjects, museum, type EducationExhibit, type EducationObject } from '@/data/museum';
@@ -7,10 +7,40 @@ import { useLang } from '@/lib/i18n';
 import { useKioskSearch } from '@/lib/experience';
 import { searchEducation, useEducationPreferences } from '@/lib/education';
 import { PhotoGallery } from './PhotoGallery';
-import { ObjectModelViewer } from './ObjectModelViewer';
 import { EducationTools } from './EducationFrame';
 import { EducationMap } from './EducationMap';
 import { EducationNarration } from './EducationNarration';
+
+type ObjectModelViewerProps = {
+  src: string;
+  poster?: string;
+  alt: string;
+};
+
+/** Lazily mount the GLB viewer only after hydration so SSR never touches model-viewer. */
+function ClientObjectModelViewer(props: ObjectModelViewerProps) {
+  const [Viewer, setViewer] = useState<ComponentType<ObjectModelViewerProps> | null>(null);
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    let cancelled = false;
+    void import('./ObjectModelViewer').then((mod) => {
+      if (!cancelled) setViewer(() => mod.ObjectModelViewer);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  if (!Viewer) {
+    return props.poster ? (
+      <div className="education-model">
+        <div className="education-model-frame" data-loaded="false">
+          <img className="education-model-poster" src={props.poster} alt={props.alt} />
+        </div>
+      </div>
+    ) : null;
+  }
+  return <Viewer {...props} />;
+}
 
 function ExhibitLink({exhibit,current=false}:{exhibit:EducationExhibit;current?:boolean}) {
  const {tt,t}=useLang();const search=useKioskSearch();
@@ -65,7 +95,7 @@ export function EducationObjectDetail({object}:{object:EducationObject}) {
  const {tt,t}=useLang();const search=useKioskSearch();const {favorites,toggle}=useEducationPreferences();const name=t({ko:object.nameKo,en:object.nameEn||tt('번역 준비 중','Translation pending')});
  const facts=[{label:tt('제작 시기','Period'),value:t(object.period)},{label:tt('발행 연도','Publication year'),value:object.productionYear},{label:tt('크기','Dimensions'),value:object.dimensions},{label:tt('재질','Material'),value:t(object.material)},{label:tt('기증 정보','Donation'),value:t(object.donation)},{label:tt('소장','Collection held by'),value:t(object.holding)}];
  const media=object.modelSrc
-  ? <ObjectModelViewer src={object.modelSrc} {...(object.images[0]?{poster:object.images[0]}:{})} alt={name}/>
+  ? <ClientObjectModelViewer src={object.modelSrc} {...(object.images[0]?{poster:object.images[0]}:{})} alt={name}/>
   : <PhotoGallery images={object.images} label={name}/>;
  return <><p className="eyebrow">{t(educationGallery.title)} · {tt('소장품','Collection')}</p><div className="split-layout mt-6">{media}<div><h1 className="page-title">{name}</h1><Button variant="outline" className="mt-5" aria-pressed={favorites.includes(object.id)} onClick={()=>toggle(object.id)}><Bookmark fill={favorites.includes(object.id)?'currentColor':'none'}/>{favorites.includes(object.id)?tt('즐겨찾기 해제','Remove favorite'):tt('즐겨찾기 저장','Save favorite')}</Button><dl className="education-facts mt-6">{facts.filter(f=>f.value).map(f=><div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl><h2 className="text-2xl font-bold mt-6">{tt('유물 설명','Object description')}</h2><p className="mt-3">{t({ko:object.descriptionKo,en:object.descriptionEn||tt('번역 준비 중','Translation pending')})}</p>{t(object.historicalBackground)&&<><h2 className="text-2xl font-bold mt-6">{tt('역사적 배경','Historical background')}</h2><p className="mt-3">{t(object.historicalBackground)}</p></>}</div></div><Button asChild variant="outline" className="mt-6 w-full"><Link to="/education/explore" search={search}><LayoutList/>{tt('전체 전시와 소장품','All exhibits and objects')}</Link></Button></>;
 }
