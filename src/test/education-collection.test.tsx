@@ -38,13 +38,14 @@ const objectCards = () => screen.queryAllByText('유물 상세 보기').length;
 describe('Featured collection placement', () => {
   it('shows the featured collection on the narration introduction page', () => {
     render(<EducationHub onNext={vi.fn()} />);
-    expect(screen.getByText('대표 소장품')).toBeTruthy();
+    expect(screen.getByText('대표소장품(3D)')).toBeTruthy();
     expect(objectCards()).toBe(educationObjects.length);
   });
 
   it('keeps the featured collection off every exhibit browsing page', () => {
     for (const exhibit of educationExhibits) {
       render(<EducationExhibitDetail exhibit={exhibit} />);
+      expect(screen.queryByText('대표소장품(3D)')).toBeNull();
       expect(screen.queryByText('대표 소장품')).toBeNull();
       expect(screen.queryByText('교육전시실 대표 소장품')).toBeNull();
       expect(objectCards()).toBe(0);

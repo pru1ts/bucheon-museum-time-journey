@@ -1,12 +1,13 @@
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
-import { Bookmark, ChevronLeft, ChevronRight, Play, Map, Search, LayoutList } from 'lucide-react';
+import { Bookmark, ChevronLeft, ChevronRight, Play, Map, Search, LayoutList, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { educationGallery, educationExhibits, educationObjects, museum, type EducationExhibit, type EducationObject } from '@/data/museum';
 import { useLang } from '@/lib/i18n';
 import { useKioskSearch } from '@/lib/experience';
 import { searchEducation, useEducationPreferences } from '@/lib/education';
 import { PhotoGallery } from './PhotoGallery';
+import { ObjectModelViewer } from './ObjectModelViewer';
 import { EducationTools } from './EducationFrame';
 import { EducationMap } from './EducationMap';
 import { EducationNarration } from './EducationNarration';
@@ -21,7 +22,30 @@ export function ObjectCard({object}:{object:EducationObject}) {
 }
 export function EducationHub({onNext}:{onNext:()=>void}) {
  const {tt,t}=useLang();const search=useKioskSearch();const {large}=useEducationPreferences();
- return <section className="education-view" data-text={large?'large':'normal'}><EducationTools/><div className="split-layout"><div><PhotoGallery images={educationGallery.images} label={t(educationGallery.title)}/><EducationNarration/></div><div className="explanation-panel"><p className="eyebrow">02 · {tt('전시 안내','Gallery guide')}</p><h1 className="page-title">{t(educationGallery.title)}</h1><p className="mt-4">{t(educationGallery.location)}</p><p className="mt-4">{t(educationGallery.description)}</p><h2 className="text-2xl mt-6 font-bold">{tt('전시 주제','Exhibition theme')}</h2><p className="mt-3">{t(educationGallery.theme)}</p><h2 className="text-2xl mt-6 font-bold">{tt('관람 안내','Visitor information')}</h2><p className="mt-3">{t(museum.hours)}</p><p>{t(museum.fee)}</p><Button asChild size="lg" className="mt-6 w-full"><Link to="/education/exhibits/$exhibitId" params={{exhibitId:'edu_1'}} search={search}><Play/>{tt('전시 둘러보기 시작','Start exploring')}</Link></Button><Button asChild variant="outline" className="mt-3 w-full"><Link to="/education/explore" search={search}><LayoutList/>{tt('전체 전시 구성 보기','View all exhibit sections')}</Link></Button><Button asChild variant="outline" className="mt-3 w-full"><Link to="/education/explore" search={{...search,view:'map'}}><Map/>{tt('전시실 배치도','Gallery map')}</Link></Button><Button variant="secondary" className="mt-3 w-full" onClick={onNext}>{tt('다른 전시실','Other galleries')}</Button></div></div><section className="education-section"><h2>{tt('대표 소장품','Featured collection')}</h2><ul className="education-object-grid">{educationObjects.map(o=><ObjectCard key={o.id} object={o}/>)}</ul></section></section>;
+ return <section className="education-view" data-text={large?'large':'normal'}><EducationTools/><div className="split-layout"><div><PhotoGallery images={educationGallery.images} label={t(educationGallery.title)}/><EducationNarration/></div><div className="explanation-panel"><p className="eyebrow">02 · {tt('전시 안내','Gallery guide')}</p><h1 className="page-title">{t(educationGallery.title)}</h1><p className="mt-4">{t(educationGallery.location)}</p><p className="mt-4">{t(educationGallery.description)}</p><h2 className="text-2xl mt-6 font-bold">{tt('전시 주제','Exhibition theme')}</h2><p className="mt-3">{t(educationGallery.theme)}</p><h2 className="text-2xl mt-6 font-bold">{tt('관람 안내','Visitor information')}</h2><p className="mt-3">{t(museum.hours)}</p><p>{t(museum.fee)}</p><Button asChild size="lg" className="mt-6 w-full"><Link to="/education/exhibits/$exhibitId" params={{exhibitId:'edu_1'}} search={search}><Play/>{tt('전시 둘러보기 시작','Start exploring')}</Link></Button><Button asChild variant="outline" className="mt-3 w-full"><Link to="/education/explore" search={search}><LayoutList/>{tt('전체 전시 구성 보기','View all exhibit sections')}</Link></Button><Button asChild variant="outline" className="mt-3 w-full"><Link to="/education/explore" search={{...search,view:'map'}}><Map/>{tt('전시실 배치도','Gallery map')}</Link></Button><Button variant="secondary" className="mt-3 w-full" onClick={onNext}>{tt('다른 전시실','Other galleries')}</Button></div></div>
+ <section className="education-section" aria-labelledby="education-retro-title">
+  <h2 id="education-retro-title">{tt('체험 콘텐츠','Experience')}</h2>
+  <article className="education-retro-card">
+   <div className="education-retro-media" aria-hidden="true">
+    <img src="/assets/retro-personality/characters/playground_energizer.png" alt="" loading="lazy"/>
+    <img src="/assets/retro-personality/characters/stationery_explorer.png" alt="" loading="lazy"/>
+    <img src="/assets/retro-personality/characters/alley_leader.png" alt="" loading="lazy"/>
+   </div>
+   <div className="education-retro-copy">
+    <p className="eyebrow">{tt('독립 체험 · 8090 추억','Standalone experience · 8090 memories')}</p>
+    <h3>{tt('나의 8090 추억 성향 테스트','My 8090 Memory Personality Test')}</h3>
+    <p>{tt('15개의 질문으로 알아보는 나의 어린 시절 추억과 성향!','Discover your childhood memories and personality through 15 questions!')}</p>
+    <p className="education-retro-note">{tt('사진 촬영 없이 바로 시작할 수 있는 별도 체험입니다.','A separate experience you can start without taking photos.')}</p>
+    <Button asChild size="lg" className="mt-4">
+     <Link to="/retro-personality" search={search}>
+      <Sparkles/>
+      {tt('성향 테스트 시작하기','Start the personality test')}
+     </Link>
+    </Button>
+   </div>
+  </article>
+ </section>
+ <section className="education-section"><h2>{tt('대표소장품(3D)','Featured collection (3D)')}</h2><ul className="education-object-grid">{educationObjects.map(o=><ObjectCard key={o.id} object={o}/>)}</ul></section></section>;
 }
 export function EducationExplore({view,current}:{view:string;current?:string}) {
  const {tt,t,lang}=useLang();const search=useKioskSearch();const [query,setQuery]=useState('');const {favorites}=useEducationPreferences();const results=searchEducation(query,lang);const objects=view==='favorites'?results.objects.filter(o=>favorites.includes(o.id)):results.objects;
@@ -40,5 +64,8 @@ export function EducationExhibitDetail({exhibit}:{exhibit:EducationExhibit}) {
 export function EducationObjectDetail({object}:{object:EducationObject}) {
  const {tt,t}=useLang();const search=useKioskSearch();const {favorites,toggle}=useEducationPreferences();const name=t({ko:object.nameKo,en:object.nameEn||tt('번역 준비 중','Translation pending')});
  const facts=[{label:tt('제작 시기','Period'),value:t(object.period)},{label:tt('발행 연도','Publication year'),value:object.productionYear},{label:tt('크기','Dimensions'),value:object.dimensions},{label:tt('재질','Material'),value:t(object.material)},{label:tt('기증 정보','Donation'),value:t(object.donation)},{label:tt('소장','Collection held by'),value:t(object.holding)}];
- return <><p className="eyebrow">{t(educationGallery.title)} · {tt('소장품','Collection')}</p><div className="split-layout mt-6"><PhotoGallery images={object.images} label={name}/><div><h1 className="page-title">{name}</h1><Button variant="outline" className="mt-5" aria-pressed={favorites.includes(object.id)} onClick={()=>toggle(object.id)}><Bookmark fill={favorites.includes(object.id)?'currentColor':'none'}/>{favorites.includes(object.id)?tt('즐겨찾기 해제','Remove favorite'):tt('즐겨찾기 저장','Save favorite')}</Button><dl className="education-facts mt-6">{facts.filter(f=>f.value).map(f=><div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl><h2 className="text-2xl font-bold mt-6">{tt('유물 설명','Object description')}</h2><p className="mt-3">{t({ko:object.descriptionKo,en:object.descriptionEn||tt('번역 준비 중','Translation pending')})}</p>{t(object.historicalBackground)&&<><h2 className="text-2xl font-bold mt-6">{tt('역사적 배경','Historical background')}</h2><p className="mt-3">{t(object.historicalBackground)}</p></>}</div></div><Button asChild variant="outline" className="mt-6 w-full"><Link to="/education/explore" search={search}><LayoutList/>{tt('전체 전시와 소장품','All exhibits and objects')}</Link></Button></>;
+ const media=object.modelSrc
+  ? <ObjectModelViewer src={object.modelSrc} {...(object.images[0]?{poster:object.images[0]}:{})} alt={name}/>
+  : <PhotoGallery images={object.images} label={name}/>;
+ return <><p className="eyebrow">{t(educationGallery.title)} · {tt('소장품','Collection')}</p><div className="split-layout mt-6">{media}<div><h1 className="page-title">{name}</h1><Button variant="outline" className="mt-5" aria-pressed={favorites.includes(object.id)} onClick={()=>toggle(object.id)}><Bookmark fill={favorites.includes(object.id)?'currentColor':'none'}/>{favorites.includes(object.id)?tt('즐겨찾기 해제','Remove favorite'):tt('즐겨찾기 저장','Save favorite')}</Button><dl className="education-facts mt-6">{facts.filter(f=>f.value).map(f=><div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl><h2 className="text-2xl font-bold mt-6">{tt('유물 설명','Object description')}</h2><p className="mt-3">{t({ko:object.descriptionKo,en:object.descriptionEn||tt('번역 준비 중','Translation pending')})}</p>{t(object.historicalBackground)&&<><h2 className="text-2xl font-bold mt-6">{tt('역사적 배경','Historical background')}</h2><p className="mt-3">{t(object.historicalBackground)}</p></>}</div></div><Button asChild variant="outline" className="mt-6 w-full"><Link to="/education/explore" search={search}><LayoutList/>{tt('전체 전시와 소장품','All exhibits and objects')}</Link></Button></>;
 }

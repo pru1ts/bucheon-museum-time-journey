@@ -7,6 +7,7 @@ describe('Education content rules',()=>{
  it('uses the 11 numbered locations from the supplied official plan',()=>{expect(educationPlanAnchors).toEqual([[656,179],[603,109],[537,109],[401,138],[503,180],[554,206],[632,246],[634,286],[505,280],[305,252],[307,139]]);expect(educationExhibits.every(e=>e.position&&e.position.x>0&&e.position.x<100&&e.position.y>0&&e.position.y<100)).toBe(true);});
  it('hides unconfirmed school-bell material, year and donation',()=>{const bell=getEducationObject(1060);expect(bell?.material.ko).toBe('');expect(bell?.productionYear).toBe('');expect(bell?.donation.ko).toBe('');});
  it('stores verified paper material and publication years',()=>{expect(getEducationObject(1751)?.material.ko).toBe('지류');expect(getEducationObject(1751)?.productionYear).toBe('1899');expect(getEducationObject(1753)?.productionYear).toBe('1949');});
+ it('attaches the supplied GLB model only to the middle-school geography textbook',()=>{expect(getEducationObject(1753)?.modelSrc).toBe('/models/uri-nara.glb');expect(getEducationObject(1751)?.modelSrc).toBeUndefined();expect(getEducationObject(1060)?.modelSrc).toBeUndefined();});
  it('searches exhibit titles and object names in both languages',()=>{expect(searchEducation('공부방','ko').exhibits.map(e=>e.id)).toEqual(['edu_5']);expect(searchEducation('대한지지','ko').objects.map(o=>o.id)).toEqual([1751]);expect(searchEducation('SCHOOL BELL','en').objects.map(o=>o.id)).toEqual([1060]);expect(searchEducation('없는유물','ko').objects).toEqual([]);});
 });
 describe('Login-free favorites',()=>{

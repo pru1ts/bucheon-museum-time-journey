@@ -8,6 +8,21 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { loadEnv } from "vite";
+
+// Load non-VITE secrets (e.g. OPENAI_API_KEY) into process.env for local/server runtime only.
+// Do not put these into Vite `define` / import.meta.env — that would expose them to the browser.
+const loadedEnv = loadEnv(
+  process.env["NODE_ENV"] === "production" ? "production" : "development",
+  process.cwd(),
+  "",
+);
+for (const [key, value] of Object.entries(loadedEnv)) {
+  if (key.startsWith("VITE_")) continue;
+  if (process.env[key] === undefined) {
+    process.env[key] = value;
+  }
+}
 
 export default defineConfig({
   tanstackStart: {

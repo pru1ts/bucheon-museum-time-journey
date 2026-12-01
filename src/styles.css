@@ -364,6 +364,29 @@ main[data-spot=porcelain]::before { top:0; }
 .ride-pad button.press { background:#B23A2E; border-color:#B08A4A; }
 .ride-pad button:disabled { opacity:.45; }
 .ride-stage:has(.time-ride) .game-slot { padding:0; min-height:0; border-radius:16px; background:none; }
+.ride-stage:has(.ride-3d-root) .game-slot { padding:0; min-height:clamp(240px, 58dvh, 760px); border-radius:16px; background:none; overflow:hidden; }
+.ride-stage .ride-3d-root { width:100%; height:clamp(240px, 62dvh, 760px); min-height:clamp(220px, 52dvh, 760px); }
+@media (orientation:landscape) and (max-height:560px) {
+  .ride-stage:has(.ride-3d-root) .game-slot { min-height:min(100dvh - 150px, 360px); }
+  .ride-stage .ride-3d-root { height:min(100dvh - 150px, 360px); min-height:200px; }
+}
+.attraction-preview { position:relative; overflow:hidden; border-radius:20px; border:1px solid var(--border); background:#cfe0ef; min-height:300px; }
+.attraction-preview__video { display:block; width:100%; height:100%; object-fit:cover; background:#cfe0ef; }
+.attraction-preview--live .ride-3d-root { width:100%; height:100%; min-height:300px; }
+.attraction-preview--live .ride-3d-root #ride-intro,
+.attraction-preview--live .ride-3d-root #ride-chapter,
+.attraction-preview--live .ride-3d-root #subtitle,
+.attraction-preview--live .ride-3d-root .ride-btn,
+.attraction-preview--live .ride-3d-root .look-hint { display:none !important; }
+.attraction-preview__label { position:absolute; left:16px; bottom:14px; z-index:2; padding:4px 10px; border-radius:999px; background:oklch(0 0 0 / .55); color:#fff; font-size:14px; font-weight:600; pointer-events:none; }
+.attraction-preview--empty { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:var(--placeholder); color:var(--placeholder-foreground); }
+.attraction-preview__fallback { margin:0; padding:0 16px; text-align:center; font-size:15px; }
+.attraction-preview--look { touch-action:none; }
+.attraction-preview--look .attraction-preview__label { bottom:auto; top:14px; }
+.attraction-preview__look-ui { position:absolute; inset-inline:10px; bottom:12px; z-index:3; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:8px; pointer-events:none; }
+.attraction-preview__nudge { pointer-events:auto; width:44px; height:44px; border:1px solid oklch(1 0 0 / .35); border-radius:999px; background:oklch(0 0 0 / .45); color:#fff; display:grid; place-items:center; }
+.attraction-preview__nudge svg { width:22px; height:22px; }
+.attraction-preview__hint { margin:0; text-align:center; color:#fff; font-size:13px; font-weight:600; text-shadow:0 1px 8px oklch(0 0 0 / .55); pointer-events:none; }
 @media (prefers-reduced-motion: reduce) { .ride-pano { transition:none; } .ride-world.is-moving .ride-pano { animation:none; } }
 .highlight-card { padding:14px 14px 14px; }
 .highlight-thumb { width:96px; height:96px; flex:none; }
@@ -536,6 +559,23 @@ main[data-spot=porcelain]::before,main[data-spot=porcelain]::after { display:non
 .education-toolbar button,.education-toolbar a { flex:1 1 auto; }
 .education-section { margin-top:40px;padding-top:28px;border-top:1px solid var(--border); }
 .education-section > h2 { font-size:24px;line-height:1.4;margin-bottom:20px; }
+.education-retro-card {
+  display:grid; grid-template-columns:minmax(180px,280px) minmax(0,1fr); gap:24px; align-items:center;
+  border:1px solid var(--border); border-radius:16px; padding:22px; background:var(--card);
+}
+.education-retro-media {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; min-width:0;
+}
+.education-retro-media img {
+  width:100%; aspect-ratio:1; object-fit:contain; border-radius:12px; background:var(--secondary); border:1px solid var(--border);
+}
+.education-retro-copy h3 { font-size:26px; line-height:1.35; font-weight:800; margin-top:6px; }
+.education-retro-copy > p { margin-top:10px; font-size:17px; line-height:1.6; }
+.education-retro-note { color:var(--muted-foreground); font-size:15px !important; }
+@media (max-width:767px) {
+  .education-retro-card { grid-template-columns:1fr; padding:18px; }
+  .education-retro-copy h3 { font-size:22px; }
+}
 .education-exhibit-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
 .education-exhibit-link { display:flex;min-height:88px;height:auto;white-space:normal;text-align:left;padding:16px;gap:12px;width:100%; }
 .education-exhibit-link .spot-badge { width:48px;height:48px;flex:none;border-radius:8px; }
@@ -555,6 +595,12 @@ main[data-spot=porcelain]::before,main[data-spot=porcelain]::after { display:non
 .education-facts > div { display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--border); }
 .education-facts dt { color:var(--muted-foreground); }
 .education-gallery { width:100%;min-width:0; }
+.education-model { width:100%;min-width:0; }
+.education-model-frame { position:relative;width:100%;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--secondary);border:1px solid var(--border); }
+.education-model-poster { position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain;pointer-events:none; }
+.education-model-frame[data-loaded='true'] .education-model-poster { opacity:0;transition:opacity .25s ease; }
+.education-model-viewer { position:absolute;inset:0;width:100%;height:100%;background:transparent;--poster-color:transparent; }
+.education-model-hint { margin-top:12px;font-size:18px;line-height:1.5;color:var(--muted-foreground); }
 .education-photo-viewport { overflow:hidden;border-radius:8px;background:var(--secondary); }
 .education-photo-track { display:flex;touch-action:pan-y pinch-zoom; }
 .education-photo-slide { flex:0 0 100%;min-width:0; }
@@ -612,3 +658,85 @@ main[data-spot=porcelain]::before,main[data-spot=porcelain]::after { display:non
 .education-view .education-exhibit-description p { font-size:14px; line-height:1.8; }
 .education-view[data-text=large] .education-exhibit-description p { font-size:14px; }
 .education-view[data-text=large] .education-exhibit-title { font-size:26px !important; }
+
+/* 8090 retro personality quiz (scoped) */
+.retro-personality-page {
+  --retro-cream: #f6efe2;
+  --retro-paper: #fff8eb;
+  --retro-ink: #3b2a1c;
+  --retro-line: #2f2116;
+  --retro-accent: #d9772b;
+  --retro-sky: #7eb8d6;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,.55), transparent 28%),
+    radial-gradient(circle at 88% 8%, rgba(217,119,43,.12), transparent 24%),
+    linear-gradient(180deg, #f8f1e4 0%, var(--retro-cream) 55%, #efe4d2 100%);
+  color: var(--retro-ink);
+}
+.retro-personality { width:min(920px,100%); margin:0 auto; padding-bottom:28px; }
+.retro-card {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.35), transparent 40%),
+    var(--retro-paper);
+  border:3px solid var(--retro-line);
+  border-radius:28px;
+  box-shadow: 6px 6px 0 rgba(47,33,22,.18);
+  padding:28px 24px;
+}
+.retro-hero h1, .retro-result h2 { font-size:clamp(28px,4vw,40px); line-height:1.25; font-weight:800; color:var(--retro-ink); }
+.retro-eyebrow { font-size:14px; font-weight:700; letter-spacing:.04em; color:#8a6240; margin-bottom:8px; }
+.retro-subtitle { margin-top:8px; font-size:18px; font-weight:700; color:#6d4b32; }
+.retro-intro, .retro-description { margin-top:14px; font-size:17px; line-height:1.7; }
+.retro-bullets { margin:18px 0 0; padding-left:20px; display:grid; gap:8px; font-size:16px; }
+.retro-btn { min-height:56px; border-radius:999px; border:2px solid var(--retro-line) !important; font-weight:800; }
+.retro-btn-primary { background:var(--retro-accent) !important; color:#fffaf2 !important; }
+.retro-progress-row { display:grid; gap:10px; margin-bottom:18px; }
+.retro-progress { font-size:18px; font-weight:800; }
+.retro-progress-track { height:12px; border-radius:999px; background:#ead9c3; border:2px solid var(--retro-line); overflow:hidden; }
+.retro-progress-fill { height:100%; background:linear-gradient(90deg, var(--retro-sky), var(--retro-accent)); }
+.retro-question { font-size:clamp(22px,3vw,30px); line-height:1.4; font-weight:800; }
+.retro-options { margin-top:20px; display:grid; gap:12px; }
+.retro-option {
+  display:grid; grid-template-columns:64px 1fr; gap:14px; align-items:center;
+  text-align:left; width:100%; min-height:84px; padding:12px 14px;
+  border-radius:22px; border:3px solid var(--retro-line); background:#fffdf8;
+  box-shadow: 3px 3px 0 rgba(47,33,22,.12); cursor:pointer; transition:transform .15s ease, background .15s ease;
+}
+.retro-option:hover { transform:translateY(-1px); }
+.retro-option.is-selected { background:#ffe7c2; outline:3px solid var(--retro-accent); }
+.retro-option-icon {
+  width:64px; height:64px; border-radius:18px; border:2px solid var(--retro-line);
+  background:#f3e7d5; display:grid; place-items:center; overflow:hidden;
+}
+.retro-option-icon img { width:78%; height:78%; object-fit:contain; }
+.retro-option-label { font-size:17px; font-weight:700; line-height:1.45; }
+.retro-nav { margin-top:22px; display:flex; flex-wrap:wrap; gap:10px; }
+.retro-answered { margin-top:12px; font-size:14px; color:#7a5a3f; }
+.retro-result-media {
+  margin:12px auto 8px; width:min(360px,100%); aspect-ratio:1;
+  border:3px solid var(--retro-line); border-radius:28px; background:
+    linear-gradient(45deg,#efe4d2 25%,transparent 25%),
+    linear-gradient(-45deg,#efe4d2 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,#efe4d2 75%),
+    linear-gradient(-45deg,transparent 75%,#efe4d2 75%);
+  background-size:18px 18px; background-position:0 0,0 9px,9px -9px,-9px 0; overflow:hidden;
+}
+.retro-result-media img { width:100%; height:100%; object-fit:contain; display:block; }
+.retro-traits { margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; }
+.retro-trait {
+  display:inline-flex; align-items:center; min-height:36px; padding:6px 12px;
+  border-radius:999px; border:2px solid var(--retro-line); background:#fff; font-size:14px; font-weight:700;
+}
+.retro-trait-memory { background:#ffe9c8; }
+.retro-memories { margin-top:18px; }
+.retro-memories h3 { font-size:18px; font-weight:800; }
+.retro-download-fallback { margin-top:12px; font-size:14px; }
+.retro-download-fallback a { color:#8a4b1d; font-weight:700; text-decoration:underline; }
+@media (max-width:640px) {
+  .retro-card { padding:20px 16px; border-radius:22px; }
+  .retro-option { grid-template-columns:56px 1fr; gap:10px; min-height:76px; }
+  .retro-option-icon { width:56px; height:56px; }
+  .retro-option-label { font-size:15px; }
+  .retro-nav { flex-direction:column; }
+  .retro-nav .retro-btn { width:100%; }
+}

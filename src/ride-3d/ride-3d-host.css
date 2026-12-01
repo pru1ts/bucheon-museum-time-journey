@@ -1,0 +1,317 @@
+/* Scoped host styles for embedding the graphics ride inside /ride */
+.ride-3d-root {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: clamp(220px, 52dvh, 760px);
+  height: clamp(240px, 62dvh, 760px);
+  overflow: hidden;
+  background: #cfe0ef;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  touch-action: none;
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .ride-3d-root {
+    height: min(100dvh - 150px, 360px);
+    min-height: 200px;
+  }
+}
+
+.ride-3d-root *,
+.ride-3d-root *::before,
+.ride-3d-root *::after {
+  box-sizing: border-box;
+}
+
+.ride-3d-root canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+  cursor: grab;
+  z-index: 0;
+}
+
+.ride-3d-root canvas.dragging {
+  cursor: grabbing;
+}
+
+.ride-3d-root [hidden] {
+  display: none !important;
+}
+
+.ride-3d-root #subtitle {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: min(880px, 88%);
+  padding: 0.75rem 1.3rem 0.9rem;
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(19, 23, 20, 0.92), rgba(28, 26, 21, 0.82));
+  border: 1px solid rgba(252, 232, 193, 0.16);
+  box-shadow: 0 15px 48px rgba(22, 18, 14, 0.3);
+  color: #fff;
+  text-align: center;
+  pointer-events: none;
+  font-size: clamp(1.05rem, 2.5vw, 1.5rem);
+}
+
+.ride-3d-root #subtitle.show {
+  display: block;
+  pointer-events: auto;
+}
+
+.ride-3d-root.kiosk #subtitle {
+  font-size: clamp(1.3125rem, 3.125vw, 1.875rem);
+}
+
+.ride-3d-root #speaker {
+  margin: 0 0 0.35em;
+  font-size: 0.62em;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ride-3d-root #cue {
+  margin: 0;
+  font-size: 1em;
+  line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.ride-3d-root #debug {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 4;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre;
+  pointer-events: none;
+}
+
+.ride-3d-root .ride-btn {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  max-width: 90%;
+  padding: 0.95rem 1.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: #e9c780;
+  color: #29231a;
+  font: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.ride-3d-root .ride-btn:hover {
+  background: #f5d89c;
+}
+
+.ride-3d-root .ride-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.ride-3d-root .look-hint {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  max-width: min(35%, 10.5rem);
+  padding: 0.43rem 0.6rem;
+  border: 1px solid rgba(243, 227, 192, 0.25);
+  border-radius: 0.47rem;
+  background: rgba(23, 29, 27, 0.84);
+  color: #fff3db;
+  font-size: clamp(0.62rem, 1.65vw, 0.82rem);
+  font-weight: 650;
+  line-height: 1.23;
+  word-break: keep-all;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ride-3d-root #hint-left {
+  left: 12px;
+}
+
+.ride-3d-root #hint-right {
+  right: 12px;
+  text-align: right;
+}
+
+.ride-3d-root #hint-left::before {
+  content: "◀" / "";
+  color: #e9c780;
+}
+
+.ride-3d-root #hint-right::after {
+  content: "▶" / "";
+  color: #e9c780;
+}
+
+.ride-3d-root #exhibit-focus {
+  margin: 0.54rem 0 0;
+  color: #f1d7a4;
+  font-size: clamp(0.62rem, 1.55vw, 0.81rem);
+  word-break: keep-all;
+}
+
+.ride-3d-root #ride-intro {
+  position: absolute;
+  z-index: 5;
+  left: clamp(0.75rem, 7%, 7rem);
+  bottom: clamp(0.75rem, 8%, 8rem);
+  width: min(27rem, calc(100% - 1.5rem));
+  max-height: calc(100% - 1.5rem);
+  overflow: auto;
+  padding: clamp(0.9rem, 3.2%, 2.6rem);
+  background: linear-gradient(145deg, rgba(28, 33, 30, 0.95), rgba(29, 26, 22, 0.83));
+  border: 1px solid rgba(221, 203, 160, 0.35);
+  border-radius: 1rem;
+  color: #fff3db;
+  box-shadow: 0 1.5rem 5rem rgba(22, 26, 24, 0.42);
+}
+
+.ride-3d-root #ride-title {
+  margin: 0;
+  font-family: "Batang", "AppleMyungjo", serif;
+  font-size: clamp(1.35rem, 4.1vw, 3.05rem);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  line-height: 1.18;
+  max-width: 100%;
+}
+
+.ride-3d-root #ride-intro p {
+  margin: 0.95rem 0 1.5rem;
+  color: #e3dbca;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.ride-3d-root #ride-intro .ride-btn {
+  position: static;
+  transform: none;
+  max-width: 100%;
+  padding: 0.76rem 1.24rem;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.ride-3d-root #ride-chapter {
+  position: absolute;
+  z-index: 3;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  width: clamp(7.5rem, 18%, 13rem);
+  padding: 0.62rem 0.84rem 0.73rem;
+  border: 1px solid rgba(243, 227, 192, 0.26);
+  border-radius: 0.6rem;
+  background: rgba(23, 29, 27, 0.82);
+  color: #fff3db;
+  pointer-events: none;
+}
+
+.ride-3d-root #chapter-name {
+  margin: 0 0 0.44rem;
+  font-size: clamp(0.67rem, 1.6vw, 0.88rem);
+  font-weight: 650;
+  line-height: 1.32;
+  word-break: keep-all;
+}
+
+.ride-3d-root #chapter-progress {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border: 0;
+  border-radius: 3px;
+  appearance: none;
+  overflow: hidden;
+  background: #615d50;
+}
+
+.ride-3d-root #chapter-progress::-webkit-progress-bar {
+  background: #615d50;
+}
+
+.ride-3d-root #chapter-progress::-webkit-progress-value {
+  background: #e9c780;
+}
+
+.ride-3d-root #chapter-progress::-moz-progress-bar {
+  background: #e9c780;
+}
+
+@media (max-width: 540px) {
+  .ride-3d-root #ride-intro {
+    left: 50%;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: min(27rem, calc(100% - 1.2rem));
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .ride-3d-root #ride-intro {
+    left: max(0.75rem, env(safe-area-inset-left));
+    bottom: max(0.5rem, env(safe-area-inset-bottom));
+    transform: none;
+    width: min(22rem, calc(100% - 1.5rem));
+    padding: 0.75rem 1rem;
+  }
+
+  .ride-3d-root #ride-intro p {
+    margin: 0.45rem 0 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .ride-3d-root #subtitle {
+    bottom: 3%;
+    width: min(880px, 92%);
+    padding: 0.5rem 0.9rem;
+    font-size: clamp(0.92rem, 2.2vw, 1.2rem);
+  }
+}
+
+
+/* Compact muted loop used by AttractionPreview / capture */
+.ride-3d-root.ride-preview {
+  min-height: 100%;
+  height: 100%;
+}
+.ride-3d-root.ride-preview #ride-intro,
+.ride-3d-root.ride-preview #ride-chapter,
+.ride-3d-root.ride-preview #subtitle,
+.ride-3d-root.ride-preview #replay-btn,
+.ride-3d-root.ride-preview .look-hint,
+.ride-3d-root.ride-preview #debug {
+  display: none !important;
+}

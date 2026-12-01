@@ -26,6 +26,7 @@ vi.mock('@/lib/education', async (importOriginal) => {
   };
 });
 vi.mock('@/components/education/PhotoGallery', () => ({ PhotoGallery: () => <div /> }));
+vi.mock('@/components/education/ObjectModelViewer', () => ({ ObjectModelViewer: () => <div data-testid="object-model-viewer" /> }));
 vi.mock('@/components/education/EducationNarration', () => ({ EducationNarration: () => <div /> }));
 vi.mock('@/components/education/EducationMap', () => ({ EducationMap: () => <div /> }));
 

@@ -120,7 +120,11 @@ export const spots: Spot[] = [
 export const getSpot = (id: string) => spots.find(s => s.id === id);
 // Pixel anchors follow the official numbered education plan, not measured building coordinates.
 export type EducationExhibit = { id:string; titleKo:string; titleEn:string; descriptionKo:string; descriptionEn:string; images:string[]; collectionItems:number[]; displayOrder:number; officialSource:string; position:null | {x:number;y:number} };
-export type EducationObject = { id:number; nameKo:string; nameEn:string; period:L10n; productionYear:string; dimensions:string; material:L10n; descriptionKo:string; descriptionEn:string; historicalBackground:L10n; donation:L10n; holding:L10n; images:string[]; exhibitionId:string; officialSource:string };
+export type EducationObject = { id:number; nameKo:string; nameEn:string; period:L10n; productionYear:string; dimensions:string; material:L10n; descriptionKo:string; descriptionEn:string; historicalBackground:L10n; donation:L10n; holding:L10n; images:string[]; exhibitionId:string; officialSource:string; modelSrc?:string };
+// Optional GLB paths for education objects that have a supplied 3D model.
+const educationObjectModels: Partial<Record<number, string>> = {
+ 1753: '/models/uri-nara.glb',
+};
 const educationSpot = getSpot('edu');
 export const educationGallery = {
  narration:educationIntroductionAudio.url,
@@ -195,7 +199,7 @@ const educationObjectFacts:Record<number, {year:string;material:L10n; background
  1751:{year:'1899',material:{ko:'지류',en:'Paper'},background:{ko:'전통적인 지리지에서 학생 교육을 위한 근대 지리 교과서로 전환되는 과정을 보여줍니다. 국한문 혼용체로 서술되었으며, 학부편집국이 간행한 대한전도가 수록되어 있습니다.',en:'It shows the transition from traditional geographical records to modern geography textbooks for students. Written in mixed Korean and Chinese characters, it includes the Daehan Jeondo map issued by the Ministry of Education’s editorial bureau.'},donation:{ko:'민경남 · 2003년 4월 29일 기증',en:'Donated by Min Gyeong-nam on 29 April 2003'}},
  1753:{year:'1949',material:{ko:'지류',en:'Paper'},background:{ko:'1946년부터 제1차 교육과정이 제정·공포되기 전인 1954년까지는 교수요목기입니다. 이 책은 당시 국내 학자와 교육자가 저술한 중등 교과서 중 하나입니다.',en:'The syllabus period lasted from 1946 until the first national curriculum was established and promulgated in 1954. This is one of the secondary-school textbooks written by Korean scholars and educators during that period.'},donation:{ko:'민경남 · 2003년 부천시에 일괄 기증',en:'Part of Min Gyeong-nam’s collection donated to Bucheon in 2003'}},
 };
-export const educationObjects:EducationObject[] = (educationSpot?.highlights ?? []).map(h=>{const f=educationObjectFacts[h.id];return {id:h.id,nameKo:h.name.ko,nameEn:h.name.en,period:h.era,productionYear:f?.year??'',dimensions:h.size,material:f?.material??{ko:'',en:''},descriptionKo:h.desc.ko,descriptionEn:h.desc.en,historicalBackground:f?.background??{ko:'',en:''},donation:f?.donation??{ko:'',en:''},holding:museum.name,images:collectionImages[h.id]?[collectionImages[h.id]??'']:[],exhibitionId:'',officialSource:collectionUrl(h.id)};});
+export const educationObjects:EducationObject[] = (educationSpot?.highlights ?? []).map(h=>{const f=educationObjectFacts[h.id];const modelSrc=educationObjectModels[h.id];return {id:h.id,nameKo:h.name.ko,nameEn:h.name.en,period:h.era,productionYear:f?.year??'',dimensions:h.size,material:f?.material??{ko:'',en:''},descriptionKo:h.desc.ko,descriptionEn:h.desc.en,historicalBackground:f?.background??{ko:'',en:''},donation:f?.donation??{ko:'',en:''},holding:museum.name,images:collectionImages[h.id]?[collectionImages[h.id]??'']:[],exhibitionId:'',officialSource:collectionUrl(h.id),...(modelSrc?{modelSrc}:{})};});
 export const getEducationExhibit=(id:string)=>educationExhibits.find(e=>e.id===id);
 export const getEducationObject=(id:string|number)=>educationObjects.find(o=>String(o.id)===String(id));
 export const audioPath = (id: string, lang: Lang) => `/audio/${id}_${lang}.mp3`;
