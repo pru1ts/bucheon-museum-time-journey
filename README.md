@@ -31,11 +31,9 @@ Three.js 기반 3D 타임라이드를 통해 가상 공간에서 역사 체험�
    - 3D 모델을 활용한 대표 유물 관람
 
 ### 서비스 및 저장소
-- **서비스 URL:** https://bucheon-museum-time-journey-oznqq7jfc-pru1ts.vercel.app/
-- **GitHub:** https://github.com/pru1ts/bucheon-museum-time-journey
-- 시연 영상: [YouTube 시연 영상 보기]()
+- **서비스 URL:** https://bucheon-museum-time-journey-bbsoaa19o-pru1ts.vercel.app/
+- 시연 영상: [YouTube 시연 영상 보기](https://youtu.be/7kNP8TvJK9Q)
 - **개발 브랜치:** `feature/graphics-upgrade-final`
-- **시연 영상:** [2분 이내 영상 제작 후 링크 추가]
 
 ※ 현재 서비스 URL은 Vercel Preview 배포 주소입니다.
 
