@@ -1,0 +1,771 @@
+{
+  "title": "나의 8090 추억 캐릭터 테스트",
+  "subtitle": "15개의 질문으로 만나는 나의 어린 시절 성향",
+  "intro": "그 시절 내가 좋아했던 놀이와 추억을 떠올리며 가장 나다운 답을 골라 보세요.",
+  "questionCount": 15,
+  "choicesPerQuestion": 3,
+  "types": [
+    {
+      "id": "energy",
+      "name": "운동장 에너자이저",
+      "subtitle": "뛰어놀수록 행복한 활력파",
+      "description": "가만히 있기보다 몸을 움직이며 새로운 놀이에 뛰어드는 타입이에요. 친구들과 어울릴 때 에너지가 더 커지고, 먼저 도전하며 분위기를 밝게 만들어요.",
+      "traits": [
+        "활동적",
+        "도전적",
+        "에너지 넘침"
+      ],
+      "image": "/assets/retro-personality/characters/playground_energizer.png",
+      "tiePriority": 1
+    },
+    {
+      "id": "explorer",
+      "name": "문방구 탐험가",
+      "subtitle": "작은 발견에도 설레는 호기심 대장",
+      "description": "새로운 물건과 이야기에 관심이 많아요. 문방구의 장난감부터 만화책까지 구경하며 나만의 재미를 발견하는 걸 좋아해요.",
+      "traits": [
+        "호기심 많음",
+        "새로운 것 선호",
+        "수집하는 재미"
+      ],
+      "image": "/assets/retro-personality/characters/stationery_explorer.png",
+      "tiePriority": 2
+    },
+    {
+      "id": "leader",
+      "name": "골목대장 리더",
+      "subtitle": "친구들과 함께할 때 빛나는 중심 인물",
+      "description": "친구들과 어울리는 걸 좋아하고 놀이를 먼저 제안하는 편이에요. 의견을 나누고 함께 움직이며 모두가 즐거운 순간을 만드는 데 강점이 있어요.",
+      "traits": [
+        "사교적",
+        "주도적",
+        "의리와 협동"
+      ],
+      "image": "/assets/retro-personality/characters/alley_leader.png",
+      "tiePriority": 3
+    },
+    {
+      "id": "sentimental",
+      "name": "감성 수집가",
+      "subtitle": "소소한 순간을 오래 간직하는 추억 수집가",
+      "description": "만화와 음악, 일기처럼 마음에 남는 것을 소중히 여겨요. 혼자만의 시간도 즐기고 작은 순간에서 특별한 의미를 발견하는 감성적인 타입이에요.",
+      "traits": [
+        "감수성 풍부",
+        "상상력",
+        "추억을 소중히"
+      ],
+      "image": "/assets/retro-personality/characters/memory_collector.png",
+      "tiePriority": 4
+    },
+    {
+      "id": "diligent",
+      "name": "모범생 노력파",
+      "subtitle": "차근차근 해내는 믿음직한 계획가",
+      "description": "해야 할 일을 꼼꼼하게 챙기고 차근차근 해내는 편이에요. 책임감이 있고 약속을 잘 지키며, 주변 사람에게 믿음을 주는 타입이에요.",
+      "traits": [
+        "성실함",
+        "계획적",
+        "책임감"
+      ],
+      "image": "/assets/retro-personality/characters/diligent_student.png",
+      "tiePriority": 5
+    },
+    {
+      "id": "snack",
+      "name": "먹거리 마니아",
+      "subtitle": "문방구 앞 작은 행복을 아는 미식가",
+      "description": "새로운 간식과 익숙한 군것질을 즐기는 타입이에요. 쫀드기와 달고나처럼 소소한 즐거움을 잘 발견하고, 함께 나눠 먹는 시간도 좋아해요.",
+      "traits": [
+        "먹는 즐거움",
+        "소소한 행복",
+        "취향 확실"
+      ],
+      "image": "/assets/retro-personality/characters/snack_lover.png",
+      "tiePriority": 6
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "학교 수업이 끝나면 가장 먼저 하고 싶었던 일은?",
+      "options": [
+        {
+          "id": "a",
+          "label": "친구들과 운동장으로 뛰어가기",
+          "primaryType": "energy",
+          "secondaryType": "leader",
+          "memoryTag": "운동장",
+          "icon": "⚽",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q01-a.svg"
+        },
+        {
+          "id": "b",
+          "label": "문방구에 들러 구경하기",
+          "primaryType": "explorer",
+          "secondaryType": "snack",
+          "memoryTag": "문방구",
+          "icon": "🏪",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q01-b.svg"
+        },
+        {
+          "id": "c",
+          "label": "집에 가서 만화나 TV 보기",
+          "primaryType": "sentimental",
+          "secondaryType": "diligent",
+          "memoryTag": "만화와 TV",
+          "icon": "📺",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q01-c.svg"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "prompt": "쉬는 시간에 나는 주로 무엇을 했을까?",
+      "options": [
+        {
+          "id": "a",
+          "label": "친구들과 술래잡기나 공놀이",
+          "primaryType": "leader",
+          "secondaryType": "energy",
+          "memoryTag": "쉬는 시간 놀이",
+          "icon": "🏃",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q02-a.svg"
+        },
+        {
+          "id": "b",
+          "label": "딱지·구슬·장난감 놀이",
+          "primaryType": "explorer",
+          "secondaryType": "leader",
+          "memoryTag": "딱지와 구슬",
+          "icon": "🪀",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q02-b.svg"
+        },
+        {
+          "id": "c",
+          "label": "조용히 책을 읽거나 그림 그리기",
+          "primaryType": "diligent",
+          "secondaryType": "sentimental",
+          "memoryTag": "책과 그림",
+          "icon": "📖",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q02-c.svg"
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "prompt": "문방구에 가면 가장 먼저 눈길이 가는 것은?",
+      "options": [
+        {
+          "id": "a",
+          "label": "쫀드기·아폴로 같은 불량식품",
+          "primaryType": "snack",
+          "secondaryType": "explorer",
+          "memoryTag": "추억의 불량식품",
+          "icon": "🍬",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q03-a.svg"
+        },
+        {
+          "id": "b",
+          "label": "딱지·팽이·구슬 같은 장난감",
+          "primaryType": "explorer",
+          "secondaryType": "leader",
+          "memoryTag": "장난감과 구슬",
+          "icon": "🎯",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q03-b.svg"
+        },
+        {
+          "id": "c",
+          "label": "스티커·공책·예쁜 필기구",
+          "primaryType": "diligent",
+          "secondaryType": "sentimental",
+          "memoryTag": "스티커와 공책",
+          "icon": "✏️",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q03-c.svg"
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "prompt": "친구들 사이에서 나는 어떤 역할이었을까?",
+      "options": [
+        {
+          "id": "a",
+          "label": "놀이를 먼저 제안하고 이끄는 편",
+          "primaryType": "leader",
+          "secondaryType": "energy",
+          "memoryTag": "놀이를 이끄는 나",
+          "icon": "👑",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q04-a.svg"
+        },
+        {
+          "id": "b",
+          "label": "친구들을 웃게 하고 분위기를 띄우는 편",
+          "primaryType": "energy",
+          "secondaryType": "leader",
+          "memoryTag": "분위기 메이커",
+          "icon": "😄",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q04-b.svg"
+        },
+        {
+          "id": "c",
+          "label": "친구 이야기를 잘 들어주고 챙기는 편",
+          "primaryType": "sentimental",
+          "secondaryType": "diligent",
+          "memoryTag": "친구를 챙기는 마음",
+          "icon": "💛",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q04-c.svg"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "prompt": "친구들과 가장 좋아했던 놀이는?",
+      "options": [
+        {
+          "id": "a",
+          "label": "축구·줄넘기·술래잡기",
+          "primaryType": "energy",
+          "secondaryType": "leader",
+          "memoryTag": "운동장 놀이",
+          "icon": "⚽",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q05-a.svg"
+        },
+        {
+          "id": "b",
+          "label": "딱지치기·구슬치기·팽이 돌리기",
+          "primaryType": "explorer",
+          "secondaryType": "leader",
+          "memoryTag": "골목 놀이",
+          "icon": "🪀",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q05-b.svg"
+        },
+        {
+          "id": "c",
+          "label": "만화책 보기·그림 그리기·역할 놀이",
+          "primaryType": "sentimental",
+          "secondaryType": "explorer",
+          "memoryTag": "만화와 상상 놀이",
+          "icon": "🎨",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q05-c.svg"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "prompt": "가장 좋아했던 간식은?",
+      "options": [
+        {
+          "id": "a",
+          "label": "달고나·뽑기·아폴로 같은 달콤한 간식",
+          "primaryType": "snack",
+          "secondaryType": "sentimental",
+          "memoryTag": "달콤한 간식",
+          "icon": "🍭",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q06-a.svg"
+        },
+        {
+          "id": "b",
+          "label": "떡볶이·어묵·핫도그 같은 든든한 간식",
+          "primaryType": "snack",
+          "secondaryType": "leader",
+          "memoryTag": "학교 앞 분식",
+          "icon": "🍢",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q06-b.svg"
+        },
+        {
+          "id": "c",
+          "label": "새로 나온 과자나 신기한 간식",
+          "primaryType": "explorer",
+          "secondaryType": "snack",
+          "memoryTag": "새로운 과자",
+          "icon": "🍪",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q06-c.svg"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "prompt": "주말이나 쉬는 날에 가장 하고 싶었던 일은?",
+      "options": [
+        {
+          "id": "a",
+          "label": "친구들과 밖에서 신나게 놀기",
+          "primaryType": "leader",
+          "secondaryType": "energy",
+          "memoryTag": "주말의 바깥놀이",
+          "icon": "🛝",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q07-a.svg"
+        },
+        {
+          "id": "b",
+          "label": "TV·만화·비디오 즐기기",
+          "primaryType": "sentimental",
+          "secondaryType": "explorer",
+          "memoryTag": "주말의 만화 시간",
+          "icon": "📺",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q07-b.svg"
+        },
+        {
+          "id": "c",
+          "label": "문방구나 시장 구경하기",
+          "primaryType": "explorer",
+          "secondaryType": "snack",
+          "memoryTag": "시장 구경",
+          "icon": "🛍️",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q07-c.svg"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "prompt": "학교에서 가장 좋아했던 시간은?",
+      "options": [
+        {
+          "id": "a",
+          "label": "체육 시간",
+          "primaryType": "energy",
+          "secondaryType": "diligent",
+          "memoryTag": "체육 시간",
+          "icon": "🏀",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q08-a.svg"
+        },
+        {
+          "id": "b",
+          "label": "미술·음악 시간",
+          "primaryType": "sentimental",
+          "secondaryType": "explorer",
+          "memoryTag": "미술과 음악",
+          "icon": "🎵",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q08-b.svg"
+        },
+        {
+          "id": "c",
+          "label": "도서관이나 만들기·실습 시간",
+          "primaryType": "diligent",
+          "secondaryType": "explorer",
+          "memoryTag": "책과 만들기",
+          "icon": "📚",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q08-c.svg"
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "prompt": "그때 가장 갖고 싶었던 물건은?",
+      "options": [
+        {
+          "id": "a",
+          "label": "자전거나 축구공",
+          "primaryType": "energy",
+          "secondaryType": "leader",
+          "memoryTag": "자전거와 공",
+          "icon": "🚲",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q09-a.svg"
+        },
+        {
+          "id": "b",
+          "label": "만화책·게임기·장난감",
+          "primaryType": "explorer",
+          "secondaryType": "leader",
+          "memoryTag": "만화와 장난감",
+          "icon": "🕹️",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q09-b.svg"
+        },
+        {
+          "id": "c",
+          "label": "일기장·카세트·예쁜 필기구",
+          "primaryType": "sentimental",
+          "secondaryType": "diligent",
+          "memoryTag": "일기와 카세트",
+          "icon": "📼",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q09-c.svg"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "prompt": "새로운 놀이가 생기면 나는?",
+      "options": [
+        {
+          "id": "a",
+          "label": "규칙을 몰라도 일단 먼저 해보기",
+          "primaryType": "explorer",
+          "secondaryType": "energy",
+          "memoryTag": "새로운 도전",
+          "icon": "🚀",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q10-a.svg"
+        },
+        {
+          "id": "b",
+          "label": "친구들을 모아 함께 해보기",
+          "primaryType": "leader",
+          "secondaryType": "energy",
+          "memoryTag": "친구들과 함께",
+          "icon": "🤝",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q10-b.svg"
+        },
+        {
+          "id": "c",
+          "label": "규칙을 살펴보고 천천히 시작하기",
+          "primaryType": "diligent",
+          "secondaryType": "explorer",
+          "memoryTag": "차근차근 시작하기",
+          "icon": "📝",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q10-c.svg"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "prompt": "좋아했던 TV 프로그램은 어떤 종류였을까?",
+      "options": [
+        {
+          "id": "a",
+          "label": "스포츠·모험·액션 프로그램",
+          "primaryType": "energy",
+          "secondaryType": "leader",
+          "memoryTag": "스포츠와 모험",
+          "icon": "📡",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q11-a.svg"
+        },
+        {
+          "id": "b",
+          "label": "코미디·만화 프로그램",
+          "primaryType": "explorer",
+          "secondaryType": "sentimental",
+          "memoryTag": "코미디와 만화",
+          "icon": "📺",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q11-b.svg"
+        },
+        {
+          "id": "c",
+          "label": "음악·드라마 프로그램",
+          "primaryType": "sentimental",
+          "secondaryType": "diligent",
+          "memoryTag": "음악과 드라마",
+          "icon": "🎶",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q11-c.svg"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "prompt": "친구와 의견이 다를 때 나는?",
+      "options": [
+        {
+          "id": "a",
+          "label": "내 생각을 솔직하게 말하는 편",
+          "primaryType": "leader",
+          "secondaryType": "energy",
+          "memoryTag": "솔직한 표현",
+          "icon": "💬",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q12-a.svg"
+        },
+        {
+          "id": "b",
+          "label": "서로의 이야기를 듣고 타협점을 찾는 편",
+          "primaryType": "sentimental",
+          "secondaryType": "leader",
+          "memoryTag": "서로의 이야기",
+          "icon": "🫶",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q12-b.svg"
+        },
+        {
+          "id": "c",
+          "label": "상황을 지켜보고 차분히 생각하는 편",
+          "primaryType": "diligent",
+          "secondaryType": "sentimental",
+          "memoryTag": "차분한 판단",
+          "icon": "🧩",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q12-c.svg"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "prompt": "학급 행사나 소풍을 준비할 때 나는?",
+      "options": [
+        {
+          "id": "a",
+          "label": "앞에 나서서 진행하거나 친구들을 모으기",
+          "primaryType": "leader",
+          "secondaryType": "energy",
+          "memoryTag": "행사 진행",
+          "icon": "🎤",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q13-a.svg"
+        },
+        {
+          "id": "b",
+          "label": "포스터·꾸미기·사진 등 분위기 만들기",
+          "primaryType": "sentimental",
+          "secondaryType": "explorer",
+          "memoryTag": "꾸미기와 기록",
+          "icon": "📷",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q13-b.svg"
+        },
+        {
+          "id": "c",
+          "label": "준비물과 일정을 꼼꼼하게 챙기기",
+          "primaryType": "diligent",
+          "secondaryType": "leader",
+          "memoryTag": "꼼꼼한 준비",
+          "icon": "📋",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q13-c.svg"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "prompt": "고장 난 물건이 있으면 나는?",
+      "options": [
+        {
+          "id": "a",
+          "label": "어떻게 된 건지 직접 살펴보고 고쳐보기",
+          "primaryType": "explorer",
+          "secondaryType": "diligent",
+          "memoryTag": "호기심과 손재주",
+          "icon": "🔧",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q14-a.svg"
+        },
+        {
+          "id": "b",
+          "label": "친구나 가족과 함께 해결하기",
+          "primaryType": "leader",
+          "secondaryType": "explorer",
+          "memoryTag": "함께 해결하기",
+          "icon": "🧰",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q14-b.svg"
+        },
+        {
+          "id": "c",
+          "label": "차근차근 방법을 찾아 신중하게 해결하기",
+          "primaryType": "diligent",
+          "secondaryType": "explorer",
+          "memoryTag": "차근차근 해결",
+          "icon": "🛠️",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q14-c.svg"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "prompt": "지금도 가장 그리운 8090년대의 추억은?",
+      "options": [
+        {
+          "id": "a",
+          "label": "친구들과 운동장에서 뛰놀던 시간",
+          "primaryType": "energy",
+          "secondaryType": "leader",
+          "memoryTag": "운동장에서의 추억",
+          "icon": "⚽",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q15-a.svg"
+        },
+        {
+          "id": "b",
+          "label": "문방구와 불량식품, 장난감",
+          "primaryType": "snack",
+          "secondaryType": "explorer",
+          "memoryTag": "문방구와 군것질",
+          "icon": "🍬",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q15-b.svg"
+        },
+        {
+          "id": "c",
+          "label": "TV·만화·음악과 조용했던 오후",
+          "primaryType": "sentimental",
+          "secondaryType": "diligent",
+          "memoryTag": "그 시절의 오후",
+          "icon": "📻",
+          "score": {
+            "primary": 2,
+            "secondary": 1
+          },
+          "iconAsset": "/assets/retro-personality/option-icons/q15-c.svg"
+        }
+      ]
+    }
+  ],
+  "resultRules": {
+    "primaryScore": 2,
+    "secondaryScore": 1,
+    "tieBreak": "총점 동률이면 primary 선택 횟수가 많은 유형을 선택한다. 다시 동률이면 15번 문항의 primaryType을 우선하고, 그래도 동률이면 유형 tiePriority 순서로 결정한다.",
+    "personalization": "선택한 15개 옵션의 memoryTag를 중복 제거하고 최대 4개까지 결과 화면의 '내가 고른 추억' 칩으로 표시한다.",
+    "note": "이 테스트는 의학적·심리학적 진단이 아니라 추억과 취향을 바탕으로 한 오락용 성향 콘텐츠이다. 결과 문구는 단정적 판단이 아닌 가벼운 성향 설명으로 표현한다."
+  }
+}
