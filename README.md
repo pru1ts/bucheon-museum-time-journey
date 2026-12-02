@@ -25,7 +25,249 @@
 
 4. /feedback: 2문항(해설이 이해하기 쉬웠나요? 1~5점 / 조작이 쉬웠나요? 1~5점)과 한 줄 의견. 제출하면 localStorage에 저장하고 감사 화면. /ride 04와 /docent 05에서 링크.
 5. /qr: 4개 공간의 QR 코드를 이름과 함께 인쇄용으로 나열(qrcode 라이브러리).
+# 부천 타임라이드 – 디지털 도슨트
 
+## 1. 프로젝트 소개
+
+**부천 타임라이드**는 부천시립박물관의 역사 체험과 실제 전시 관람을 연결하는 웹 기반 디지털 도슨트 서비스입니다.
+
+3D 타임라이드를 통해 가상 공간에서 역사 체험을 제공하고, QR 디지털 도슨트를 통해 실제 전시실의 정보와 유물 해설을 탐색할 수 있도록 구성했습니다.
+
+- **대상 사용자:** 박물관 관람객
+- **서비스 형태:** 웹 브라우저 기반 디지털 관람 서비스
+- **주요 기능**
+  - Three.js 기반 3D 타임라이드
+  - QR 코드 기반 전시실 디지털 도슨트
+  - 건물 및 층별 전시실 정보 안내
+  - 전시실 위치 지도
+  - 유물 3D 모델 뷰어
+
+**서비스 및 저장소**
+- 서비스 URL: https://bucheon-museum-time-journey-oznqq7jfc-pru1ts.vercel.app/
+- GitHub: https://github.com/pru1ts/bucheon-museum-time-journey
+- 시연 영상: [제작 후 링크 추가]
+
+※ 현재 서비스 URL은 Vercel Preview 배포 주소입니다.
+
+## 2. 실행 환경 및 설치 방법
+
+### 필요한 환경
+- Node.js 및 npm
+- 최신 웹 브라우저
+- 인터넷 연결
+- WebGL을 지원하는 브라우저 환경
+
+### 로컬 실행
+
+최종 개발 브랜치를 기준으로 저장소를 내려받습니다.
+
+```bash
+git clone -b feature/graphics-upgrade-final --single-branch https://github.com/pru1ts/bucheon-museum-time-journey.git
+
+cd bucheon-museum-time-journey
+
+npm install --legacy-peer-deps
+
+npm run dev
+```
+
+실행 후 터미널에 표시되는 로컬 주소로 접속합니다.
+
+### 빌드 확인
+
+```bash
+npm run build
+```
+
+### 현장 운영 환경
+- 3D 타임라이드: 가로형 태블릿 또는 키오스크 화면 권장
+- QR 디지털 도슨트: 관람객 개인 스마트폰
+- 입력 방식: 터치 및 마우스 조작
+- 안정적인 인터넷 연결 및 WebGL 지원 환경 필요
+
+※ 실제 박물관 현장 설치와 장시간 운영 검증은 추가 확인이 필요합니다.
+
+## 3. 개발 기술 및 프로젝트 구조
+
+### 사용 기술
+
+| 구분 | 기술 |
+|---|---|
+| 프론트엔드 | React 19 |
+| 웹 프레임워크 | TanStack Start / Router |
+| 개발 및 빌드 | Vite |
+| 3D 그래픽스 | Three.js |
+| React 기반 3D | React Three Fiber |
+| 3D 모델 뷰어 | Google model-viewer |
+| 배포 | Vercel |
+| 버전 관리 | GitHub |
+
+정확한 패키지 버전은 `package.json`과 `package-lock.json`을 참고합니다.
+
+### 주요 폴더 및 파일
+
+```text
+src/
+├── data/
+│   └── museum.ts
+│
+├── components/
+│   ├── building/
+│   │   └── BuildingPreview.tsx
+│   │
+│   └── docent/
+│       └── FloorPlan.tsx
+│
+├── routes/
+│   ├── docent.$spotId.tsx
+│   └── ...
+│
+└── ride-3d/
+    └── main.js
+```
+
+**주요 파일 역할**
+
+- `museum.ts`: 전시실, 유물, 건물 및 층별 시설 데이터 관리
+- `BuildingPreview.tsx`: 건물별 층 및 시설 목록 표시
+- `FloorPlan.tsx`: 전시실 위치 지도 표시
+- `docent.$spotId.tsx`: QR 도슨트 화면 및 단계별 콘텐츠 관리
+- `ride-3d/main.js`: Three.js 기반 3D 타임라이드 실행 모듈
+
+## 4. 3D 타임라이드 실행 구조
+
+React 웹 서비스와 독립적인 Three.js 3D 모듈을 연결하여 실행합니다.
+
+```text
+React 웹 서비스
+      ↓
+GraphicsTimeRide
+      ↓
+mountTimeRide()
+      ↓
+Three.js / WebGL
+      ↓
+3D 타임라이드 실행
+      ↓
+ride-complete 이벤트
+      ↓
+React onComplete 처리
+      ↓
+QR 디지털 도슨트 연결
+```
+
+### 주요 그래픽스 구현
+
+- Three.js 기반 3D 장면 및 오브젝트 구성
+- 카메라 Y축 회전을 이용한 좌우 시점 조작
+- WebGL 기반 브라우저 실시간 렌더링
+- 타임라이드 완료 이벤트와 QR 도슨트 연동
+- WebGL 실행 실패 시 2D 화면 대체
+- 화면 종료 시 GPU 및 렌더링 관련 자원 정리
+
+## 5. 데이터 흐름 및 화면 구성
+
+### 박물관 데이터 관리
+
+전시실 및 시설 정보는 `src/data/museum.ts`에서 관리합니다.
+
+- `facilityDirectory`: 건물별 층 및 시설 정보
+- `spots`: 전시실별 도슨트 콘텐츠와 위치 정보
+
+시설 정보는 다음과 같은 계층 구조로 구성됩니다.
+
+```text
+박물관
+ ├── 옹기관
+ │    ├── 1층
+ │    └── 2층
+ │
+ └── 통합관
+      ├── 1층
+      └── 2층
+```
+
+### 주요 서비스 경로
+
+| 경로 | 기능 |
+|---|---|
+| `/` | 메인 화면 |
+| `/ride` | 3D 타임라이드 |
+| `/docent/hall` | QR 디지털 도슨트 |
+| `/qr` | QR 코드 안내 |
+| `/feedback` | 사용자 의견 수집 |
+
+## 6. 기능 수정 방법
+
+| 수정 목적 | 관련 파일 및 데이터 |
+|---|---|
+| 전시실 및 유물 정보 수정 | `src/data/museum.ts` |
+| 건물 및 층별 시설 추가 | `facilityDirectory` |
+| 전시실별 도슨트 정보 수정 | `spots` |
+| 전시실 위치 지도 수정 | `src/components/docent/FloorPlan.tsx` |
+| 층별 시설 목록 수정 | `src/components/building/BuildingPreview.tsx` |
+| QR 도슨트 화면 수정 | `src/routes/docent.$spotId.tsx` |
+| 3D 타임라이드 수정 | `src/ride-3d/main.js` |
+
+### 시설 추가 예시
+
+`facilityDirectory`에서 해당 건물과 층을 찾아 `rooms` 배열에 시설 정보를 추가합니다.
+
+```typescript
+{
+  number: 11,
+  name: {
+    ko: '새 전시실',
+    en: 'New Exhibition Gallery'
+  }
+}
+```
+
+실제 시설 번호와 위치는 박물관의 최신 시설 정보를 확인한 후 입력해야 합니다.
+
+## 7. 알려진 한계
+
+현재 프로젝트는 웹 기반 디지털 관람 서비스의 구현 및 배포를 완료했으나, 다음과 같은 추가 검증이 필요합니다.
+
+- 실제 관람객 대상 사용성 테스트 결과 부족
+- 실제 박물관 현장 설치 및 장시간 운영 검증 필요
+- 모바일 기기 및 브라우저별 WebGL 성능 차이
+- 전체 타임라이드 재생과 이벤트 연결에 대한 지속적인 검증
+- 실제 전시실 위치 및 동선 정보의 현장 대조 필요
+
+### 향후 개선 방향
+- 실제 관람객 대상 사용성 테스트 진행
+- 다양한 모바일 기기 및 브라우저 환경 최적화
+- 실제 전시 동선 및 안내 정보 개선
+- 3D 렌더링 성능 및 안정성 향상
+
+## 8. 자료 출처 및 라이선스
+
+프로젝트에 사용한 이미지, 3D 모델, 음원, 폰트 및 외부 라이브러리의 출처와 이용 조건은 `CREDITS.md`에 정리합니다.
+
+기관 자료와 외부 저작물은 사용 권한 및 라이선스를 확인한 후 사용합니다.
+
+## 9. 팀 및 기여
+
+- **팀명:** 컴퓨터그래픽스 7조
+- **프로젝트명:** 부천 타임라이드 – 디지털 도슨트
+- **GitHub:** https://github.com/pru1ts/bucheon-museum-time-journey
+
+### 팀원별 기여
+
+- 황지원: 기획 및 제작, 자료조사 & ppt 제작
+- 김유형: 기획 및 제작, 발표
+- 홍채연: 기획 및 제작, 발표
+
+
+### 개발 및 협업 도구
+- ChatGPT: 프로젝트 기획 및 콘텐츠 구성 보조
+- Lovable: 초기 웹 서비스 구성
+- Cursor: 코드 수정, 기능 개선 및 통합
+- GitHub: 소스 코드 버전 관리
+- Vercel: Preview 배포 및 웹 환경 검증
+
+※ 각 도구의 실제 사용 내역과 기여 범위는 팀원별로 구체화합니다.
 [디자인]
 - 차분한 한지 느낌: 바탕 #F6F2E9, 주색 깊은 청록 #1F4D47, 포인트 금색 #B08A4A, 글자 #1E2B28. 카드, 큰 버튼, 단순한 선 아이콘 중심. 이모지 금지.
 - 재사용 컴포넌트로 분리: SpotCard, DocentBubble, ProgressBar, LangToggle.
