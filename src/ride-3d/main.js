@@ -18,6 +18,12 @@ import { configureSurfaceDetail, surfaceMaterial } from './graphics/MaterialMana
 import { graphicsQuality, PostProcessing } from './graphics/PostProcessing.js';
 import { applyMeshShadows, ShadowManager } from './graphics/ShadowManager.js';
 import { createRideSky } from './graphics/shaders/sky.js';
+import {
+  initRidePerf,
+  ridePerfBeginFrame,
+  ridePerfContext,
+  ridePerfEndFrame,
+} from './graphics/RidePerf.js';
 
 
 /**
@@ -29,6 +35,7 @@ import { createRideSky } from './graphics/shaders/sky.js';
 export function mountTimeRide(root, options = {}) {
 const params = new URLSearchParams(location.search);
 const debug = params.get('debug') === '1' || options.debug === true;
+const debugPerf = params.get('debugPerf') === '1';
 const kiosk = params.get('kiosk') === '1' || options.kiosk === true;
 const embedded = options.embedded === true;
 const lookPreview = options.lookPreview === true;
@@ -40,6 +47,7 @@ const lookPreviewElapsed = Number.isFinite(options.lookPreviewElapsed)
   : 2.5;
 const quality = graphicsQuality(params.get('quality') || options.quality || (preview ? 'low' : null));
 configureSurfaceDetail(quality.name !== 'low');
+initRidePerf({ enabled: debugPerf, quality: quality.name });
 
 const mountRoot = root instanceof HTMLElement ? root : document.body;
 const q = (sel) => mountRoot.querySelector(sel);
@@ -1356,7 +1364,17 @@ function renderFrame(dt) {
   shadows.update(camHere, camAhead, renderer, graphicsTime, refreshShadows);
   refreshShadows = false;
   updateDebug(elapsed, u);
-  post.render(envManager.glowVisible || (stopIndex === 3 && elapsed > stopDuration * 0.59));
+  const glowVisible = envManager.glowVisible || (stopIndex === 3 && elapsed > stopDuration * 0.59);
+  post.render(glowVisible);
+  if (debugPerf) {
+    const active = envManager.segments.find((seg) => seg.group.visible && seg.weight > 0.08);
+    ridePerfContext({
+      u,
+      stopIndex,
+      activeSeg: active?.id || stops[stopIndex]?.id || `stop-${stopIndex}`,
+      glow: !!glowVisible,
+    });
+  }
 }
 
 let rideDisposed = false;
@@ -1364,9 +1382,13 @@ let rideDisposed = false;
 function tick(now) {
   if (rideDisposed) return;
   requestAnimationFrame(tick);
+  if (debugPerf) ridePerfBeginFrame(now);
   const dt = Math.min(0.05, (now - lastFrame) / 1000);
   lastFrame = now;
-  if (document.hidden) return;
+  if (document.hidden) {
+    if (debugPerf) ridePerfEndFrame();
+    return;
+  }
 
   if (playing && !paused && !lookPreview) {
     const elapsed = readElapsed();
@@ -1377,6 +1399,7 @@ function tick(now) {
         freezeClock();
         stopElapsed = stopDuration;
         renderFrame(dt);
+        if (debugPerf) ridePerfEndFrame();
         finishRide();
         return;
       }
@@ -1386,6 +1409,7 @@ function tick(now) {
   }
 
   renderFrame(dt);
+  if (debugPerf) ridePerfEndFrame();
 }
 
 function togglePause() {
@@ -1615,6 +1639,7 @@ function disposeObject3D(rootObj) {
 const dispose = () => {
   if (rideDisposed) return;
   rideDisposed = true;
+  try { initRidePerf({ enabled: false, quality: quality.name }); } catch {}
   try { listenerAbort.abort(); } catch {}
   try {
     playing = false;

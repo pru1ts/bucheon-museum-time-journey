@@ -90,7 +90,44 @@ export class Segment {
     };
   }
 
+  /**
+   * Drop built meshes so the segment can be rebuilt on re-entry.
+   * Shared MeshStandard/Physical materials (MaterialManager cache) are kept.
+   */
+  release() {
+    this.group.traverse((object) => {
+      if (object.geometry) {
+        try {
+          object.geometry.dispose();
+        } catch {
+          /* ignore */
+        }
+      }
+      const materials = object.material
+        ? Array.isArray(object.material)
+          ? object.material
+          : [object.material]
+        : [];
+      for (const material of materials) {
+        if (!material) continue;
+        // Unique shader/particle materials only — never dispose shared surface mats.
+        if (material.isShaderMaterial || material.isRawShaderMaterial) {
+          try {
+            material.dispose();
+          } catch {
+            /* ignore */
+          }
+        }
+      }
+    });
+    this.group.clear();
+    this._built = false;
+    this._weight = 0;
+    this._active = false;
+    this.group.visible = false;
+  }
+
   dispose() {
-    // 세그먼트는 라이드 동안 유지. 필요 시 확장.
+    this.release();
   }
 }

@@ -33,6 +33,7 @@ Three.js 기반 3D 타임라이드를 통해 가상 공간에서 역사 체험�
 ### 서비스 및 저장소
 - **서비스 URL:** https://bucheon-museum-time-journey-oznqq7jfc-pru1ts.vercel.app/
 - **GitHub:** https://github.com/pru1ts/bucheon-museum-time-journey
+- 시연 영상: [YouTube 시연 영상 보기]()
 - **개발 브랜치:** `feature/graphics-upgrade-final`
 - **시연 영상:** [2분 이내 영상 제작 후 링크 추가]
 
@@ -64,12 +65,6 @@ cd bucheon-museum-time-journey
 npm install
 
 npm run dev
-```
-
-터미널에 표시되는 로컬 주소로 접속합니다.
-
-```text
-http://localhost:8080/
 ```
 
 ### 2-3. 프로덕션 빌드 확인
@@ -312,16 +307,16 @@ React 웹 서비스와 독립적인 Three.js 모듈을 연결하여 3D 타임라
 
 | 팀원 | 담당 업무 |
 |---|---|
-| 황지원 | 디지털 도슨트 기획 및 제작, 자료조사, PPT 제작 |
-| 김유형 | 디지털 도슨트 기획 및 제작, 발표 |
-| 홍채연 | 디지털 도슨트 기획 및 제작, 발표 |
+| 황지원 | 디지털 도슨트 기획 및 제작(도슨트, 3D 유물 제작, 도자기 게임 제작), Lovable - cursor 연동, readme.md & credits.md 작성, 자료조사, PPT 제작 |
+| 김유형 | 디지털 도슨트 기획 및 제작(어트랙션 초안 기반 후반부 전체 제작), 발표 |
+| 홍채연 | 디지털 도슨트 기획 및 제작(어트랙션 기획 및 초안 제작), 발표 |
 
 ### 협업 및 개발 도구
 - **Lovable:** 초기 웹 서비스 구성
 - **Cursor:** 코드 수정, 기능 개선 및 서비스 통합
 - **ChatGPT:** 기획 및 콘텐츠 구성 보조, 코드 분석 및 문서 작성 보조
 - **GitHub:** 소스 코드 관리 및 협업
-- **Vercel:** Preview 배포 및 웹 환경 검증
+- **Vercel:** Preview 추가 코드 수정, 배포 및 웹 환경 검증
 
 ### 프로젝트 저장소
 

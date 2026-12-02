@@ -5,6 +5,7 @@ import { rideTime } from '../graphics/shaders/wind.js';
 import { createPhaseOneSegments } from './segments.js';
 import { SceneGrounding } from './SceneGrounding.js';
 import { clamp01, smoothstep } from './utils.js';
+import { isRidePerfEnabled, ridePerfAdd, ridePerfBuild, ridePerfTime } from '../graphics/RidePerf.js';
 
 const groundProfiles = [
   { shoulder: 0x9a9f92, path: 0xc5bca4, surface: 'paver', width: 3.05, uvScale: 3.6 },
@@ -16,6 +17,19 @@ const groundProfiles = [
   { shoulder: 0x8a9083, path: 0x777f80, surface: 'asphalt', width: 2.75, uvScale: 4 },
   { shoulder: 0x96988d, path: 0xd0c6af, surface: 'paver', width: 3.05, uvScale: 3.6 },
 ];
+
+/** How far ahead of the camera to start preparing the next segment. */
+const PRELOAD_AHEAD = 0.12;
+/** Overlap margin used when deciding a segment is near the camera. */
+const NEAR_MARGIN = 0.08;
+/** Must-build margin — scenery would pop in if skipped. */
+const URGENT_MARGIN = 0.02;
+/** Keep built segments this far behind before releasing GPU resources. */
+const RETIRE_BEHIND = 0.20;
+/** Max segment builds per update tick (preload). Urgent may still force one more. */
+const BUILD_BUDGET = 1;
+/** Max new grounding entries started per update tick (chunked work may continue). */
+const GROUND_ALIGN_BUDGET = 1;
 
 /**
  * 레일 진행도(u) 기준으로 시대 배경 세그먼트를 관리한다.
@@ -101,29 +115,86 @@ export class EnvironmentManager {
 
     for (const stop of options.stopGroups || []) this._grounding.register(stop);
 
-    // 초반 세그먼트는 즉시 빌드
-    this._ensureAround(0);
+    // 시작 구간은 로딩 시 한꺼번에 준비해도 괜찮다.
+    this._ensureAround(0, { budget: Infinity });
+    this._grounding.alignNear(0);
     this.update({ u: 0, dt: 0, paused: true, cameraPos: null });
   }
 
-  /** 전역 레일 진행도 u (0~1) */
+  /** 전역 레일 진행도 u (0~1) — 시크/점프용 동기 보장 */
   ensureForProgress(u) {
-    this._ensureAround(u);
+    this._ensureAround(u, { budget: Infinity });
     this._grounding.alignNear(u);
   }
 
-  _ensureAround(u) {
-    for (const seg of this.segments) {
-      if (this._builtIds.has(seg.id)) continue;
-      if (!seg.overlaps(u, 0.08)) continue;
+  _buildSegment(seg) {
+    if (this._builtIds.has(seg.id)) return;
+    if (isRidePerfEnabled()) {
+      const t0 = performance.now();
       seg.build(this._ctx);
-      this._grounding.register(seg.group);
-      applyMeshShadows(seg.group);
-      this._builtIds.add(seg.id);
+      ridePerfBuild(seg.id, performance.now() - t0);
+    } else {
+      seg.build(this._ctx);
     }
+    this._grounding.register(seg.group);
+    applyMeshShadows(seg.group);
+    this._builtIds.add(seg.id);
+  }
 
-    // 지나간 멀리 있는 세그먼트는 업데이트만 건너뛰고 메시는 유지
-    // (원하면 여기서 dispose 가능)
+  /**
+   * Build nearby / upcoming segments with a per-frame budget so multiple
+   * heavy `_build()` calls do not land on the same tick.
+   */
+  _ensureAround(u, { budget = BUILD_BUDGET } = {}) {
+    const run = () => {
+      const preloadU = Math.min(1, u + PRELOAD_AHEAD);
+      const candidates = [];
+      for (const seg of this.segments) {
+        if (this._builtIds.has(seg.id)) continue;
+        const urgent = seg.overlaps(u, URGENT_MARGIN);
+        const near = seg.overlaps(u, NEAR_MARGIN);
+        const preload = seg.overlaps(preloadU, NEAR_MARGIN);
+        if (!urgent && !near && !preload) continue;
+        // Prefer segments closest ahead of the camera.
+        const distance = Math.max(0, seg.start - u);
+        candidates.push({ seg, urgent, near, distance });
+      }
+
+      candidates.sort((a, b) => {
+        if (a.urgent !== b.urgent) return a.urgent ? -1 : 1;
+        if (a.near !== b.near) return a.near ? -1 : 1;
+        return a.distance - b.distance;
+      });
+
+      let built = 0;
+      for (const { seg, urgent } of candidates) {
+        if (built >= budget) {
+          // Allow one emergency build so the camera never enters empty scenery.
+          if (!urgent) break;
+          this._buildSegment(seg);
+          break;
+        }
+        this._buildSegment(seg);
+        built += 1;
+      }
+    };
+    ridePerfTime('EnvironmentManager._ensureAround', run);
+  }
+
+  /**
+   * Release segments far behind the camera so draw calls and GPU memory
+   * do not grow for the whole ride. Re-entry rebuilds via `_ensureAround`.
+   */
+  _retireFarSegments(u) {
+    for (const seg of this.segments) {
+      if (!this._builtIds.has(seg.id)) continue;
+      if (seg.end + RETIRE_BEHIND >= u) continue;
+      // Still overlapping the camera (e.g. long fade) — keep.
+      if (seg.overlaps(u, NEAR_MARGIN)) continue;
+      this._grounding.unregister(seg.group);
+      seg.release();
+      this._builtIds.delete(seg.id);
+    }
   }
 
   /**
@@ -136,37 +207,45 @@ export class EnvironmentManager {
    * @param {object|null} state.baseLight  stops.json 조명(보조 블렌드)
    */
   update(state) {
-    const u = clamp01(state.u ?? 0);
-    const dt = state.paused ? 0 : Math.max(0, state.dt || 0);
-    rideTime.value = state.time ?? 0;
-    this._lastU = u;
-    const current = Math.min(this.stopCount - 1, Math.floor(u * this.stopCount));
-    for (let i = 0; i < this.ground.length; i++) {
-      this.ground[i].visible = Math.abs(i - current) <= 1;
-    }
-
-    this._ensureAround(u);
-
-    // preload: 조금 앞 구간도 준비
-    this._ensureAround(Math.min(1, u + 0.06));
-    this._grounding.alignNear(u);
-
-    for (const seg of this.segments) {
-      if (!this._builtIds.has(seg.id)) continue;
-      const w = seg.computeWeight(u);
-      seg.setVisibility(w);
-      if (seg.group.visible) {
-        seg.update({
-          u,
-          dt,
-          paused: !!state.paused,
-          time: rideTime.value,
-          cameraPos: state.cameraPos,
-        });
+    const run = () => {
+      const u = clamp01(state.u ?? 0);
+      const dt = state.paused ? 0 : Math.max(0, state.dt || 0);
+      rideTime.value = state.time ?? 0;
+      this._lastU = u;
+      const current = Math.min(this.stopCount - 1, Math.floor(u * this.stopCount));
+      for (let i = 0; i < this.ground.length; i++) {
+        this.ground[i].visible = Math.abs(i - current) <= 1;
       }
-    }
 
-    this._applyAtmosphere(u, state.baseLight || null);
+      this._ensureAround(u, { budget: BUILD_BUDGET });
+      this._retireFarSegments(u);
+      // Prefer finishing grounding for newly built segments before they enter view.
+      if (isRidePerfEnabled()) {
+        const t0 = performance.now();
+        this._grounding.alignNear(u, GROUND_ALIGN_BUDGET);
+        ridePerfAdd('SceneGrounding.alignNear', performance.now() - t0);
+      } else {
+        this._grounding.alignNear(u, GROUND_ALIGN_BUDGET);
+      }
+
+      for (const seg of this.segments) {
+        if (!this._builtIds.has(seg.id)) continue;
+        const w = seg.computeWeight(u);
+        seg.setVisibility(w);
+        if (seg.group.visible) {
+          seg.update({
+            u,
+            dt,
+            paused: !!state.paused,
+            time: rideTime.value,
+            cameraPos: state.cameraPos,
+          });
+        }
+      }
+
+      this._applyAtmosphere(u, state.baseLight || null);
+    };
+    ridePerfTime('EnvironmentManager.update', run);
   }
 
   _applyAtmosphere(u, baseLight) {

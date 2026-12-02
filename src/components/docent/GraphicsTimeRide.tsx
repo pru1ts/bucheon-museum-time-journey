@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { useSearch } from '@tanstack/react-router';
 import { TimeRide } from './TimeRide';
 import '@/ride-3d/ride-3d-host.css';
+
+type GraphicsQuality = 'low' | 'medium' | 'high';
 
 function canUseWebGL(): boolean {
   try {
@@ -11,15 +14,22 @@ function canUseWebGL(): boolean {
   }
 }
 
+function resolveQuality(value: unknown): GraphicsQuality {
+  return value === 'low' || value === 'medium' || value === 'high' ? value : 'medium';
+}
+
 /**
  * Embeds the feature/graphics-upgrade Three.js rail ride inside GameSlot.
  * Falls back to the existing 2D TimeRide when WebGL/init fails.
  * Completes via `ride-complete` (3D) or TimeRide onComplete → shared QR handoff.
+ * Quality follows `?quality=low|medium|high` (default medium).
  */
 export function GraphicsTimeRide({ onComplete }: { onComplete: () => void }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const onCompleteRef = useRef(onComplete);
   const [useFallback, setUseFallback] = useState(false);
+  const search = useSearch({ strict: false }) as { quality?: string };
+  const quality = resolveQuality(search.quality);
 
   useEffect(() => {
     onCompleteRef.current = onComplete;
@@ -54,7 +64,7 @@ export function GraphicsTimeRide({ onComplete }: { onComplete: () => void }) {
         try {
           dispose = mountTimeRide(root, {
             kiosk: true,
-            quality: 'medium',
+            quality,
             embedded: true,
           });
         } catch (err) {
@@ -76,7 +86,7 @@ export function GraphicsTimeRide({ onComplete }: { onComplete: () => void }) {
         /* ignore dispose errors on unmount */
       }
     };
-  }, [useFallback]);
+  }, [useFallback, quality]);
 
   if (useFallback) {
     return <TimeRide onComplete={onComplete} />;
