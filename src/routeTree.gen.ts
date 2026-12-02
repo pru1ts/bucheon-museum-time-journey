@@ -12,8 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as QrRouteImport } from './routes/qr'
-import { Route as RideRouteImport } from './routes/ride'
 import { Route as RetroPersonalityRouteImport } from './routes/retro-personality'
+import { Route as RideRouteImport } from './routes/ride'
 import { Route as UniformCharacterRouteImport } from './routes/uniform-character'
 import { Route as DocentSpotIdRouteImport } from './routes/docent.$spotId'
 import { Route as EducationExploreRouteImport } from './routes/education.explore'
@@ -39,14 +39,14 @@ const QrRoute = QrRouteImport.update({
   path: '/qr',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RideRoute = RideRouteImport.update({
-  id: '/ride',
-  path: '/ride',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const RetroPersonalityRoute = RetroPersonalityRouteImport.update({
   id: '/retro-personality',
   path: '/retro-personality',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RideRoute = RideRouteImport.update({
+  id: '/ride',
+  path: '/ride',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UniformCharacterRoute = UniformCharacterRouteImport.update({
@@ -102,8 +102,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/feedback': typeof FeedbackRoute
   '/qr': typeof QrRoute
-  '/ride': typeof RideRoute
   '/retro-personality': typeof RetroPersonalityRoute
+  '/ride': typeof RideRoute
   '/uniform-character': typeof UniformCharacterRoute
   '/docent/$spotId': typeof DocentSpotIdRoute
   '/education/explore': typeof EducationExploreRoute
@@ -118,8 +118,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/feedback': typeof FeedbackRoute
   '/qr': typeof QrRoute
-  '/ride': typeof RideRoute
   '/retro-personality': typeof RetroPersonalityRoute
+  '/ride': typeof RideRoute
   '/uniform-character': typeof UniformCharacterRoute
   '/docent/$spotId': typeof DocentSpotIdRoute
   '/education/explore': typeof EducationExploreRoute
@@ -135,8 +135,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/feedback': typeof FeedbackRoute
   '/qr': typeof QrRoute
-  '/ride': typeof RideRoute
   '/retro-personality': typeof RetroPersonalityRoute
+  '/ride': typeof RideRoute
   '/uniform-character': typeof UniformCharacterRoute
   '/docent/$spotId': typeof DocentSpotIdRoute
   '/education/explore': typeof EducationExploreRoute
@@ -153,8 +153,8 @@ export interface FileRouteTypes {
     | '/'
     | '/feedback'
     | '/qr'
-    | '/ride'
     | '/retro-personality'
+    | '/ride'
     | '/uniform-character'
     | '/docent/$spotId'
     | '/education/explore'
@@ -169,8 +169,8 @@ export interface FileRouteTypes {
     | '/'
     | '/feedback'
     | '/qr'
-    | '/ride'
     | '/retro-personality'
+    | '/ride'
     | '/uniform-character'
     | '/docent/$spotId'
     | '/education/explore'
@@ -185,8 +185,8 @@ export interface FileRouteTypes {
     | '/'
     | '/feedback'
     | '/qr'
-    | '/ride'
     | '/retro-personality'
+    | '/ride'
     | '/uniform-character'
     | '/docent/$spotId'
     | '/education/explore'
@@ -202,8 +202,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FeedbackRoute: typeof FeedbackRoute
   QrRoute: typeof QrRoute
-  RideRoute: typeof RideRoute
   RetroPersonalityRoute: typeof RetroPersonalityRoute
+  RideRoute: typeof RideRoute
   UniformCharacterRoute: typeof UniformCharacterRoute
   DocentSpotIdRoute: typeof DocentSpotIdRoute
   EducationExploreRoute: typeof EducationExploreRoute
@@ -238,18 +238,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QrRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/ride': {
-      id: '/ride'
-      path: '/ride'
-      fullPath: '/ride'
-      preLoaderRoute: typeof RideRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/retro-personality': {
       id: '/retro-personality'
       path: '/retro-personality'
       fullPath: '/retro-personality'
       preLoaderRoute: typeof RetroPersonalityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ride': {
+      id: '/ride'
+      path: '/ride'
+      fullPath: '/ride'
+      preLoaderRoute: typeof RideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/uniform-character': {
@@ -322,8 +322,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FeedbackRoute: FeedbackRoute,
   QrRoute: QrRoute,
-  RideRoute: RideRoute,
   RetroPersonalityRoute: RetroPersonalityRoute,
+  RideRoute: RideRoute,
   UniformCharacterRoute: UniformCharacterRoute,
   DocentSpotIdRoute: DocentSpotIdRoute,
   EducationExploreRoute: EducationExploreRoute,
