@@ -90,7 +90,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   } => ({
     kiosk: Number(search['kiosk']) === 1 ? 1 : undefined,
     lang: search['lang'] === "ko" || search['lang'] === "en" ? search['lang'] : undefined,
-    step: Number(search['step']) >= 1 && Number(search['step']) <= 4 ? Number(search['step']) : undefined,
+    step: Number(search['step']) >= 1 && Number(search['step']) <= 5 ? Number(search['step']) : undefined,
     target: typeof search['target'] === "string" ? search['target'] : undefined,
     quality:
       search['quality'] === "low" || search['quality'] === "medium" || search['quality'] === "high"

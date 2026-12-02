@@ -659,6 +659,9 @@ main[data-spot=porcelain]::before,main[data-spot=porcelain]::after { display:non
 .education-view[data-text=large] .education-exhibit-description p { font-size:14px; }
 .education-view[data-text=large] .education-exhibit-title { font-size:26px !important; }
 
+.onggi-map-canvas { aspect-ratio:945/532;min-width:640px; }
+.education-reference-note { font-size:14px;color:var(--muted-foreground); }
+
 /* 8090 retro personality quiz (scoped) */
 .retro-personality-page {
   --retro-cream: #f6efe2;

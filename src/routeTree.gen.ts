@@ -12,14 +12,17 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as QrRouteImport } from './routes/qr'
-import { Route as RetroPersonalityRouteImport } from './routes/retro-personality'
 import { Route as RideRouteImport } from './routes/ride'
+import { Route as RetroPersonalityRouteImport } from './routes/retro-personality'
 import { Route as UniformCharacterRouteImport } from './routes/uniform-character'
 import { Route as DocentSpotIdRouteImport } from './routes/docent.$spotId'
 import { Route as EducationExploreRouteImport } from './routes/education.explore'
+import { Route as OnggiExploreRouteImport } from './routes/onggi.explore'
 import { Route as ApiUniformCharacterGenerateRouteImport } from './routes/api/uniform-character.generate'
 import { Route as EducationExhibitsExhibitIdRouteImport } from './routes/education.exhibits.$exhibitId'
 import { Route as EducationObjectsObjectIdRouteImport } from './routes/education.objects.$objectId'
+import { Route as OnggiExhibitsExhibitIdRouteImport } from './routes/onggi.exhibits.$exhibitId'
+import { Route as OnggiObjectsObjectIdRouteImport } from './routes/onggi.objects.$objectId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -36,14 +39,14 @@ const QrRoute = QrRouteImport.update({
   path: '/qr',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RetroPersonalityRoute = RetroPersonalityRouteImport.update({
-  id: '/retro-personality',
-  path: '/retro-personality',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const RideRoute = RideRouteImport.update({
   id: '/ride',
   path: '/ride',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RetroPersonalityRoute = RetroPersonalityRouteImport.update({
+  id: '/retro-personality',
+  path: '/retro-personality',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UniformCharacterRoute = UniformCharacterRouteImport.update({
@@ -59,6 +62,11 @@ const DocentSpotIdRoute = DocentSpotIdRouteImport.update({
 const EducationExploreRoute = EducationExploreRouteImport.update({
   id: '/education/explore',
   path: '/education/explore',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnggiExploreRoute = OnggiExploreRouteImport.update({
+  id: '/onggi/explore',
+  path: '/onggi/explore',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiUniformCharacterGenerateRoute =
@@ -79,46 +87,65 @@ const EducationObjectsObjectIdRoute =
     path: '/education/objects/$objectId',
     getParentRoute: () => rootRouteImport,
   } as any)
+const OnggiExhibitsExhibitIdRoute = OnggiExhibitsExhibitIdRouteImport.update({
+  id: '/onggi/exhibits/$exhibitId',
+  path: '/onggi/exhibits/$exhibitId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnggiObjectsObjectIdRoute = OnggiObjectsObjectIdRouteImport.update({
+  id: '/onggi/objects/$objectId',
+  path: '/onggi/objects/$objectId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/feedback': typeof FeedbackRoute
   '/qr': typeof QrRoute
-  '/retro-personality': typeof RetroPersonalityRoute
   '/ride': typeof RideRoute
+  '/retro-personality': typeof RetroPersonalityRoute
   '/uniform-character': typeof UniformCharacterRoute
   '/docent/$spotId': typeof DocentSpotIdRoute
   '/education/explore': typeof EducationExploreRoute
+  '/onggi/explore': typeof OnggiExploreRoute
   '/api/uniform-character/generate': typeof ApiUniformCharacterGenerateRoute
   '/education/exhibits/$exhibitId': typeof EducationExhibitsExhibitIdRoute
   '/education/objects/$objectId': typeof EducationObjectsObjectIdRoute
+  '/onggi/exhibits/$exhibitId': typeof OnggiExhibitsExhibitIdRoute
+  '/onggi/objects/$objectId': typeof OnggiObjectsObjectIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/feedback': typeof FeedbackRoute
   '/qr': typeof QrRoute
-  '/retro-personality': typeof RetroPersonalityRoute
   '/ride': typeof RideRoute
+  '/retro-personality': typeof RetroPersonalityRoute
   '/uniform-character': typeof UniformCharacterRoute
   '/docent/$spotId': typeof DocentSpotIdRoute
   '/education/explore': typeof EducationExploreRoute
+  '/onggi/explore': typeof OnggiExploreRoute
   '/api/uniform-character/generate': typeof ApiUniformCharacterGenerateRoute
   '/education/exhibits/$exhibitId': typeof EducationExhibitsExhibitIdRoute
   '/education/objects/$objectId': typeof EducationObjectsObjectIdRoute
+  '/onggi/exhibits/$exhibitId': typeof OnggiExhibitsExhibitIdRoute
+  '/onggi/objects/$objectId': typeof OnggiObjectsObjectIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/feedback': typeof FeedbackRoute
   '/qr': typeof QrRoute
-  '/retro-personality': typeof RetroPersonalityRoute
   '/ride': typeof RideRoute
+  '/retro-personality': typeof RetroPersonalityRoute
   '/uniform-character': typeof UniformCharacterRoute
   '/docent/$spotId': typeof DocentSpotIdRoute
   '/education/explore': typeof EducationExploreRoute
+  '/onggi/explore': typeof OnggiExploreRoute
   '/api/uniform-character/generate': typeof ApiUniformCharacterGenerateRoute
   '/education/exhibits/$exhibitId': typeof EducationExhibitsExhibitIdRoute
   '/education/objects/$objectId': typeof EducationObjectsObjectIdRoute
+  '/onggi/exhibits/$exhibitId': typeof OnggiExhibitsExhibitIdRoute
+  '/onggi/objects/$objectId': typeof OnggiObjectsObjectIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -126,54 +153,66 @@ export interface FileRouteTypes {
     | '/'
     | '/feedback'
     | '/qr'
-    | '/retro-personality'
     | '/ride'
+    | '/retro-personality'
     | '/uniform-character'
     | '/docent/$spotId'
     | '/education/explore'
+    | '/onggi/explore'
     | '/api/uniform-character/generate'
     | '/education/exhibits/$exhibitId'
     | '/education/objects/$objectId'
+    | '/onggi/exhibits/$exhibitId'
+    | '/onggi/objects/$objectId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/feedback'
     | '/qr'
-    | '/retro-personality'
     | '/ride'
+    | '/retro-personality'
     | '/uniform-character'
     | '/docent/$spotId'
     | '/education/explore'
+    | '/onggi/explore'
     | '/api/uniform-character/generate'
     | '/education/exhibits/$exhibitId'
     | '/education/objects/$objectId'
+    | '/onggi/exhibits/$exhibitId'
+    | '/onggi/objects/$objectId'
   id:
     | '__root__'
     | '/'
     | '/feedback'
     | '/qr'
-    | '/retro-personality'
     | '/ride'
+    | '/retro-personality'
     | '/uniform-character'
     | '/docent/$spotId'
     | '/education/explore'
+    | '/onggi/explore'
     | '/api/uniform-character/generate'
     | '/education/exhibits/$exhibitId'
     | '/education/objects/$objectId'
+    | '/onggi/exhibits/$exhibitId'
+    | '/onggi/objects/$objectId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FeedbackRoute: typeof FeedbackRoute
   QrRoute: typeof QrRoute
-  RetroPersonalityRoute: typeof RetroPersonalityRoute
   RideRoute: typeof RideRoute
+  RetroPersonalityRoute: typeof RetroPersonalityRoute
   UniformCharacterRoute: typeof UniformCharacterRoute
   DocentSpotIdRoute: typeof DocentSpotIdRoute
   EducationExploreRoute: typeof EducationExploreRoute
+  OnggiExploreRoute: typeof OnggiExploreRoute
   ApiUniformCharacterGenerateRoute: typeof ApiUniformCharacterGenerateRoute
   EducationExhibitsExhibitIdRoute: typeof EducationExhibitsExhibitIdRoute
   EducationObjectsObjectIdRoute: typeof EducationObjectsObjectIdRoute
+  OnggiExhibitsExhibitIdRoute: typeof OnggiExhibitsExhibitIdRoute
+  OnggiObjectsObjectIdRoute: typeof OnggiObjectsObjectIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -199,18 +238,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QrRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/retro-personality': {
-      id: '/retro-personality'
-      path: '/retro-personality'
-      fullPath: '/retro-personality'
-      preLoaderRoute: typeof RetroPersonalityRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/ride': {
       id: '/ride'
       path: '/ride'
       fullPath: '/ride'
       preLoaderRoute: typeof RideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/retro-personality': {
+      id: '/retro-personality'
+      path: '/retro-personality'
+      fullPath: '/retro-personality'
+      preLoaderRoute: typeof RetroPersonalityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/uniform-character': {
@@ -234,6 +273,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EducationExploreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/onggi/explore': {
+      id: '/onggi/explore'
+      path: '/onggi/explore'
+      fullPath: '/onggi/explore'
+      preLoaderRoute: typeof OnggiExploreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/uniform-character/generate': {
       id: '/api/uniform-character/generate'
       path: '/api/uniform-character/generate'
@@ -255,6 +301,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EducationObjectsObjectIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/onggi/exhibits/$exhibitId': {
+      id: '/onggi/exhibits/$exhibitId'
+      path: '/onggi/exhibits/$exhibitId'
+      fullPath: '/onggi/exhibits/$exhibitId'
+      preLoaderRoute: typeof OnggiExhibitsExhibitIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onggi/objects/$objectId': {
+      id: '/onggi/objects/$objectId'
+      path: '/onggi/objects/$objectId'
+      fullPath: '/onggi/objects/$objectId'
+      preLoaderRoute: typeof OnggiObjectsObjectIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -262,14 +322,17 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FeedbackRoute: FeedbackRoute,
   QrRoute: QrRoute,
-  RetroPersonalityRoute: RetroPersonalityRoute,
   RideRoute: RideRoute,
+  RetroPersonalityRoute: RetroPersonalityRoute,
   UniformCharacterRoute: UniformCharacterRoute,
   DocentSpotIdRoute: DocentSpotIdRoute,
   EducationExploreRoute: EducationExploreRoute,
+  OnggiExploreRoute: OnggiExploreRoute,
   ApiUniformCharacterGenerateRoute: ApiUniformCharacterGenerateRoute,
   EducationExhibitsExhibitIdRoute: EducationExhibitsExhibitIdRoute,
   EducationObjectsObjectIdRoute: EducationObjectsObjectIdRoute,
+  OnggiExhibitsExhibitIdRoute: OnggiExhibitsExhibitIdRoute,
+  OnggiObjectsObjectIdRoute: OnggiObjectsObjectIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

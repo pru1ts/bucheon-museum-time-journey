@@ -6,8 +6,9 @@ import { useLang } from '@/lib/i18n';
 import { useExperience } from '@/lib/experience';
 const EMPTY_CUES: number[] = [];
 export const cueIndex = (cues: number[], time: number) => cues.reduce((found, cue, i) => cue <= time ? i : found, 0);
-export function NarrationPlayer({subtitles,audioSrc,cues=EMPTY_CUES}:{subtitles:Record<Lang,string[]>;audioSrc?:string | undefined;cues?:number[]}) {
- const {lang,tt}=useLang(); const {started,muted,toggleMute}=useExperience();
+export function NarrationPlayer({subtitles,audioSrc,cues=EMPTY_CUES,nativeControls=false}:{subtitles:Record<Lang,string[]>;audioSrc?:string | undefined;cues?:number[];nativeControls?:boolean}) {
+ const {lang,tt}=useLang(); const {started,start,muted,toggleMute}=useExperience();
+ const renderedAudio=useRef<HTMLAudioElement|null>(null);
  const [captionLang,setCaptionLang]=useState<Lang>(lang);
  const [blocked,setBlocked]=useState(false);
  const lines=subtitles[captionLang];
@@ -16,7 +17,7 @@ export function NarrationPlayer({subtitles,audioSrc,cues=EMPTY_CUES}:{subtitles:
  useEffect(()=>{setIndex(0);setFailed(false);},[lineKey,audioSrc]);
  useEffect(()=>{
   if(!started||!audioSrc||failed)return;
-  const player = new Audio(audioSrc); audio.current=player; player.muted=muted;
+  const player = nativeControls?renderedAudio.current:new Audio(audioSrc);if(!player)return;audio.current=player; player.muted=muted;
   let disposed=false;
   const sync=()=>{if(cues.length)setIndex(cueIndex(cues,player.currentTime));};
   let frame=0;
@@ -25,7 +26,7 @@ export function NarrationPlayer({subtitles,audioSrc,cues=EMPTY_CUES}:{subtitles:
   const fail=()=>{if(!disposed)setFailed(true);}; player.addEventListener('timeupdate',sync);player.addEventListener('seeked',sync);player.addEventListener('error',fail);
   void player.play().catch(error=>{if(disposed)return;if(error instanceof DOMException&&error.name==='NotAllowedError')setBlocked(true);else fail();});
   return ()=>{disposed=true;cancelAnimationFrame(frame);player.pause();player.removeEventListener('timeupdate',sync);player.removeEventListener('seeked',sync);player.removeEventListener('error',fail);player.removeAttribute('src');player.load();audio.current=null;};
- },[audioSrc,started,failed,lineKey,cues]);
+ },[audioSrc,started,failed,lineKey,cues,nativeControls]);
  useEffect(()=>{if(audio.current)audio.current.muted=muted;},[muted]);
  useEffect(()=>{
   if(!started||(audioSrc&&!failed)||index>=lines.length-1)return;

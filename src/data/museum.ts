@@ -119,7 +119,7 @@ export const spots: Spot[] = [
 ];
 export const getSpot = (id: string) => spots.find(s => s.id === id);
 // Pixel anchors follow the official numbered education plan, not measured building coordinates.
-export type EducationExhibit = { id:string; titleKo:string; titleEn:string; descriptionKo:string; descriptionEn:string; images:string[]; collectionItems:number[]; displayOrder:number; officialSource:string; position:null | {x:number;y:number} };
+export type EducationExhibit = { id:string; titleKo:string; titleEn:string; descriptionKo:string; descriptionEn:string; images:string[]; collectionItems:number[]; displayOrder:number; officialSource:string; position:null | {x:number;y:number}; plan?:number; referenceImages?:boolean };
 export type EducationObject = { id:number; nameKo:string; nameEn:string; period:L10n; productionYear:string; dimensions:string; material:L10n; descriptionKo:string; descriptionEn:string; historicalBackground:L10n; donation:L10n; holding:L10n; images:string[]; exhibitionId:string; officialSource:string; modelSrc?:string };
 // Optional GLB paths for education objects that have a supplied 3D model.
 const educationObjectModels: Partial<Record<number, string>> = {
@@ -223,3 +223,45 @@ export function directionLines(here: Spot, target: Spot, lang: Lang): string[] {
 // Official representative photos from bcmuseum.or.kr (exhi_permanent; story uses intro?tab=tab1 building image).
 const BCM_IMG='https://www.bcmuseum.or.kr/common/images/person/bg/';
 export const spotPhotos: Record<SpotId,string> = { hall:BCM_IMG+'exhibition/bg_1_3_03.jpg', edu:BCM_IMG+'exhibition/bg_1_5_01.jpg', onggi:BCM_IMG+'exhibition/bg_1_1_01_new.jpg', stone:BCM_IMG+'exhibition/bg_1_6_01.jpg', porcelain:BCM_IMG+'exhibition/bg_1_4_01.jpg', story:storySlide.url };
+
+// Onggi reuses confirmed gallery/collection facts; no invented corner photos or coordinates.
+const onggiSpot = getSpot('onggi');
+const ONGGI_IMG=BCM_IMG+'exhibition/';
+// Pixel anchors on the official 945x532 plans; descriptions are only the supplied corner topics.
+const onggiCorners:Record<string,{plan:number;at:[number,number];ko:string;en:string}>={
+ onggi1_1:{plan:0,at:[291,173],ko:'부천 여월동의 옛 옹기 마을 점말의 역사를 소개합니다.\n\n조선 후기 옹기 생산과 마을의 생활문화, 부천의 지역적 역사와 옹기의 관계를 살펴봅니다.',en:'Introduces the history of Jeommal, the old onggi village in Yeowol-dong, Bucheon.\n\nExplore late Joseon onggi production, village life and culture, and the link between Bucheon’s local history and onggi.'},
+ onggi1_2:{plan:0,at:[173,178],ko:'시대에 따른 옹기의 변화를 보여줍니다.\n\n옹기의 형태와 제작 방식이 어떻게 달라졌는지 살펴봅니다.',en:'Shows how onggi changed over time.\n\nSee how the forms and making methods of onggi changed.'},
+ onggi1_3:{plan:0,at:[237,124],ko:'다양한 옹기의 형태를 소개합니다.\n\n형태와 쓰임에 따라 옹기를 분류해 살펴봅니다.',en:'Presents the many forms of onggi.\n\nOnggi are classified by form and use.'},
+ onggi1_4:{plan:0,at:[337,86],ko:'옹기 제작에 사용되는 흙을 소개합니다.\n\n옹기를 빚고 완성하는 전통 제작 과정을 살펴봅니다.',en:'Introduces the clay used to make onggi.\n\nFollow the traditional process of shaping and finishing onggi.'},
+ onggi1_5:{plan:0,at:[350,167],ko:'옹기토의 특징과 옹기의 문양·장식을 소개합니다.\n\n유약의 역할, 가마의 소성 온도와 옹기의 특징을 살펴봅니다.',en:'Introduces the qualities of onggi clay and onggi patterns and decoration.\n\nLearn the role of glaze, kiln firing temperatures and how they shape onggi.'},
+ onggi2_1:{plan:1,at:[600,307],ko:'일상생활에서 사용된 다양한 옹기를 소개합니다.\n\n용도에 따른 형태와 특징을 살펴봅니다.',en:'Presents the many onggi used in daily life.\n\nSee how form and features follow each use.'},
+ onggi2_2:{plan:1,at:[734,304],ko:'우리나라 각 지역의 옹기 형태를 소개합니다.\n\n지역별 옹기의 차이와 특징을 살펴봅니다.',en:'Presents onggi forms from regions across Korea.\n\nCompare regional differences and features.'},
+ onggi2_3:{plan:1,at:[829,271],ko:'옹기와 발효식품의 관계를 소개합니다.\n\n전통 발효식품의 보관과 숙성, 옹기의 과학적 특성을 살펴봅니다.',en:'Explains the relationship between onggi and fermented foods.\n\nLearn about storing and aging traditional fermented foods and the scientific properties of onggi.'},
+ onggi2_4:{plan:1,at:[729,208],ko:'옹기와 관련된 체험 요소를 만날 수 있는 공간입니다.\n\n관람객이 직접 참여하는 콘텐츠로 구성되어 있습니다.',en:'A space with hands-on onggi activities.\n\nIt features content visitors can take part in.'},
+};
+export const onggiGallery = {
+ narration:onggiIntroductionAudio.url,
+ title:onggiSpot?.name??{ko:'옹기전시실',en:'Onggi Gallery'},
+ description:onggiSpot?.summary??{ko:'',en:''},
+ location:{ko:'옹기관 2층 · 옹기 1·2전시실',en:'Onggi Building · 2F · Onggi Galleries 1 & 2'},
+ theme:{ko:'점말의 옹기부터 제작과정, 생활·지역별 옹기와 발효과학까지',en:'From Jeommal and onggi making to everyday uses, regional pottery and fermentation science'},
+ images:[ONGGI_IMG+'bg_1_1_01_new.jpg',ONGGI_IMG+'bg_1_1_02.jpg',ONGGI_IMG+'bg_1_1_03.jpg',ONGGI_IMG+'bg_1_1_04.jpg'],
+ planImage:ONGGI_IMG+'bg_1_1_1map.png',planDetail:ONGGI_IMG+'bg_1_1_1map.png',
+ plans:[{label:{ko:'옹기 1전시실',en:'Onggi Gallery 1'},image:ONGGI_IMG+'bg_1_1_1map.png',vr:'https://my.matterport.com/show/?m=ckQy8JMv3Xj'},{label:{ko:'옹기 2전시실',en:'Onggi Gallery 2'},image:ONGGI_IMG+'bg_1_2_map_new.jpg',vr:'https://my.matterport.com/show/?m=TxszNY2dSqx'}],
+ planLabel:{ko:'옹기전시실 공식 배치도',en:'Official Onggi Gallery floor plans'},
+ planNotice:{ko:'옹기전시실 · 옹기관 2층 · 번호를 누르면 코너 안내로 이동해요.',en:'Onggi Galleries · Onggi Building · 2F · Tap a number to open that corner.'},
+ source:'https://www.bcmuseum.or.kr/ko/pages/exhi_permanent',
+};
+export const onggiExhibits:EducationExhibit[]=(onggiSpot?.artifacts??[]).map((a,i)=>({
+ id:a.id,titleKo:a.name.ko,titleEn:a.name.en,descriptionKo:onggiCorners[a.id]?.ko??'',descriptionEn:onggiCorners[a.id]?.en??'',
+ images:onggiGallery.images,referenceImages:true,collectionItems:[],displayOrder:i+1,officialSource:onggiGallery.source,
+ ...(onggiCorners[a.id]?{plan:onggiCorners[a.id]!.plan,position:{x:onggiCorners[a.id]!.at[0]/945*100,y:onggiCorners[a.id]!.at[1]/532*100}}:{position:null}),
+}));
+export const onggiObjects:EducationObject[]=(onggiSpot?.highlights??[]).map(h=>({
+ id:h.id,nameKo:h.name.ko,nameEn:h.name.en,period:h.era,productionYear:'',dimensions:h.size,
+ material:{ko:'',en:''},descriptionKo:h.desc.ko,descriptionEn:h.desc.en,
+ historicalBackground:{ko:'',en:''},donation:{ko:'',en:''},holding:museum.name,
+ images:collectionImages[h.id]?[collectionImages[h.id]??'']:[],exhibitionId:'',officialSource:collectionUrl(h.id),
+}));
+export const getOnggiExhibit=(id:string)=>onggiExhibits.find(e=>e.id===id);
+export const getOnggiObject=(id:string|number)=>onggiObjects.find(o=>String(o.id)===String(id));
